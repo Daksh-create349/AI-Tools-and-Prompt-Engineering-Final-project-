@@ -100,12 +100,10 @@ flowchart LR
 |---|---|
 | Three-page submission report | [PDF](documentation/submission/CityCare_Final_Report.pdf) · [Editable DOCX](documentation/submission/CityCare_Final_Report.docx) |
 | Expanded case-study report with AI concepts, diagrams and portal screenshots | [PDF](documentation/submission/CityCare_Expanded_Report.pdf) · [Editable DOCX](documentation/submission/CityCare_Expanded_Report.docx) |
-| Six-slide viva presentation with speaker notes | [Editable PPTX](documentation/submission/CityCare_Presentation.pptx) · [PDF](documentation/submission/CityCare_Presentation.pdf) |
+| Six-slide project presentation | [Editable PPTX](documentation/submission/CityCare_Presentation.pptx) · [PDF](documentation/submission/CityCare_Presentation.pdf) |
 | Problem canvas | [PDF](documentation/submission/CityCare_Problem_Canvas.pdf) · [DOCX](documentation/submission/CityCare_Problem_Canvas.docx) |
 | Complete prompt library | [PDF](documentation/submission/CityCare_Prompt_Library.pdf) · [DOCX](documentation/submission/CityCare_Prompt_Library.docx) · [Runnable templates](prompts/README.md) |
 | Technical handbook and evidence index | [PDF](documentation/submission/CityCare_Technical_Handbook.pdf) · [DOCX](documentation/submission/CityCare_Technical_Handbook.docx) |
-| Responsible AI review, demo and viva guide | [PDF](documentation/submission/CityCare_Responsible_AI_and_Demo.pdf) · [DOCX](documentation/submission/CityCare_Responsible_AI_and_Demo.docx) |
-| Original case-study brief | [Case Study 137](documentation/case_study_137_brief.txt) |
 | Student's professional project instructions | [Prompt log](promptlog.txt) |
 | Requirements and evidence by phase | [Requirements](requirements.md) · [Progress](progress.md) |
 
@@ -172,7 +170,7 @@ API keys are needed only when sending a new case to a live model. Store optional
 2. **CCG-0039** shows obstructed pavement and people stepping into moving traffic. Explain why it became critical, received restricted handling and went to the duty officer.
 3. **CCG-0317** shows a mosquito report with a ward but no usable site. Explain the medium urgency and the request for a public landmark.
 
-Then open **Urgency analytics**. Switch between **urgent count** and **urgent share** and compare the reference and prediction views. The [demo and viva guide](documentation/submission/CityCare_Responsible_AI_and_Demo.pdf) provides a longer walkthrough.
+Then open **Urgency analytics**. Switch between **urgent count** and **urgent share** and compare the reference and prediction views.
 
 ## How the four stages work
 
@@ -299,9 +297,14 @@ The genuine officer decisions are in the [30-case approval record](evaluation/pr
 
 ## Responsible use and deployment decision
 
-**Go for a supervised academic demo using synthetic data.** Real public deployment would require independent local evaluation, appropriate handling of personal data and demonstrated operational safeguards. The prototype enforces an officer release gate, a multilingual transparency statement and restricted review for sensitive cases. The photo credit and license appear in the portal and the responsible-use review. The documentation discloses how AI supported the project and how the project owner performed the approvals.
+**Go for a supervised academic demonstration with synthetic data.** Public deployment would require independent local evaluation, safeguards for personal data and evidence that the workflow is safe for real service use.
 
-[Responsible AI and demo guide](documentation/submission/CityCare_Responsible_AI_and_Demo.pdf)
+| Control | Implementation and evidence |
+|---|---|
+| Language and ward fairness | Compare group accuracy and matched complaints. Use these findings to improve the workflow within the synthetic study. [Fairness audit](documentation/validation_fairness_audit.md) |
+| Privacy | Screen submissions for contact-like information. Send synthetic complaints to configured providers and keep reference labels local. [Model integration notes](documentation/model_integration.md) |
+| Copyright | Credit the Rajwada Palace photo and its CC BY-SA 3.0 license in the portal. [Image credits](documentation/portal_frontend.md) |
+| Human oversight and transparency | Route sensitive cases for restricted review, disclose how the reply was prepared and release the exact saved revision only after officer approval. [Approval controls](documentation/backend_api.md#gates-and-approval) |
 
 ## Folder map
 
@@ -316,7 +319,7 @@ City Care/
 ├── documentation/
 │   ├── diagrams/     Editable Mermaid files and rendered workflow and architecture
 │   ├── screenshots/  Original screenshots from the running portal
-│   └── submission/   Reports, presentation, canvas, handbook, prompt library and demo guide
+│   └── submission/   Reports, presentation, canvas, handbook and prompt library
 ├── README.md         Start here
 ├── promptlog.txt     Full professional user prompts from the project
 ├── requirements.md  Requirements and linked evidence
@@ -333,5 +336,3 @@ npm --prefix frontend run build
 ```
 
 For live development, run `backend.main:app` for a fresh database and start Vite with `npm --prefix frontend run dev`. To reproduce the saved charts, install Matplotlib in the evaluation environment, then run `python -m evaluation.operations.build`, `python -m evaluation.reliability.score --plots` or `python -m evaluation.productivity.build` from the project root. These builders read saved evidence. Check the corresponding evaluation guide before starting a new provider run.
-
-For a viva, be ready to explain why the model does not choose departments, how the current draft digest is tied to a decision, and why repeated outputs may still be wrong. To demonstrate a prompt edit, work on a new version and test a few development cases before touching holdout data. See the [viva guide](documentation/submission/CityCare_Responsible_AI_and_Demo.pdf).

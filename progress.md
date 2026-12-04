@@ -183,9 +183,9 @@ The main prompt development comparison and 60-case held-out model benchmark are 
 
 ## 4 December 2026 — Submission preparation
 
-- Completed the responsible AI review, evidence index, demo and viva guide, and a three-page final report. The submission documents provide DOCX and PDF versions with monochrome text and tables. Diagrams and charts retain color for legibility.
+- Completed the responsible-use review, evidence index and three-page final report. The submission documents provide DOCX and PDF versions with monochrome text and tables. Diagrams and charts retain color for legibility.
 - Verified the 30 approved artifacts and preserved the [final rubric scores](evaluation/productivity/approved_artifact_scores_30.csv) separately from the original validation. The final audit rated 16 correct and 14 partly correct. The latter still use a routine pending-review acknowledgment after reply approval.
-- Prepared a credential-free replay package with a synthetic SQLite snapshot and built frontend. The submission retains the original brief, exact prompts, datasets, audit CSVs and figures.
+- Prepared a credential-free replay package with a synthetic SQLite snapshot and built frontend. The submission retains the exact prompts, datasets, audit CSVs and figures.
 - Verified the extracted ZIP starts the packaged local demo, serves the built frontend, loads the saved approved tickets and exports the evaluation data. All 25 backend tests passed in the extracted project.
 - The owner deferred the independent manual productivity study. Independent blind student labels and the separate 66-case cohort's pending draft reviews are disclosed in the submission.
 
@@ -200,7 +200,7 @@ The main prompt development comparison and 60-case held-out model benchmark are 
 - Expanded the root README into a reviewer guide with demo setup, architecture, diagrams, glossary, evaluation results and links to supporting files. Recorded all 16 substantive project prompts in promptlog.txt and verified the README's local links.
 - Preserved the current project in its existing folders and moved the earlier ZIP to the ignored local archive. No new ZIP was produced.
 
-## 4 December 2026 — Expanded case study and viva presentation
+## 4 December 2026 — Expanded case study and project presentation
 
 - Created the [16-page expanded case study](documentation/submission/CityCare_Expanded_Report.pdf) in DOCX and PDF. It follows the supplied cover and index structure and explains the AI concepts, application, model experiments, operational findings and officer approval evidence. The full-color ITM logo, seven genuine portal screenshots, architecture and workflow diagrams, and measured charts accompany the monochrome report text and tables.
 - Created the [editable six-slide presentation](documentation/submission/CityCare_Presentation.pptx) and matching [PDF](documentation/submission/CityCare_Presentation.pdf). The deck covers the problem, solution, method and findings between an introduction and a thank-you slide. The editable deck includes notes for all six slides.
