@@ -1,0 +1,4 @@
+﻿source,label,total,low,medium,high,critical,unavailable,urgent,urgent_pct,urgent_pct_known
+reference,Owner-approved reference,60,13,17,20,10,0,30,50.0,50.0
+benchmark_ai,Selected-model prediction,60,16,14,21,9,0,30,50.0,50.0
+portal_ai,Portal QA prediction,60,14,15,18,11,2,29,48.33,50.0

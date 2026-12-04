@@ -1,0 +1,3 @@
+﻿case_id,historical_active_queue,expected_saved_route_queue,verified_live_queue,live_status,result,officer_decision_recorded_by_repair
+CCG-0087,Central Sanitation Triage Desk,Faecal Sludge Services Unit,Faecal Sludge Services Unit,awaiting_review,restored and read back,no
+CCG-0018,Central Sanitation Triage Desk,Animal Carcass Removal Unit,Animal Carcass Removal Unit,awaiting_review,restored and read back,no

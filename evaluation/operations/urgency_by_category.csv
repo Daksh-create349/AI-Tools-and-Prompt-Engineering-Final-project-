@@ -1,0 +1,34 @@
+﻿source,category_code,category,total,low,medium,high,critical,unavailable,urgent,urgent_pct,urgent_pct_known,urgent_count_rank,urgent_pct_rank
+reference,missed_waste_collection,Missed waste collection,7,2,0,5,0,0,5,71.43,71.43,2,1
+reference,illegal_dumping,Illegal or unmanaged dumping,4,0,3,0,1,0,1,25.0,25.0,9,9
+reference,street_cleanliness,Street and public-space cleanliness,4,1,3,0,0,0,0,0.0,0.0,10,10
+reference,storm_drain_blockage,Storm drain blockage and rainwater ponding,8,3,0,5,0,0,5,62.5,62.5,2,3
+reference,sewer_overflow_or_blockage,Sewer overflow and blockage,9,0,3,2,4,0,6,66.67,66.67,1,2
+reference,septic_or_faecal_sludge,Septic tank and faecal sludge,8,3,2,0,3,0,3,37.5,37.5,5,8
+reference,public_toilet_service,Public toilet service,7,2,1,4,0,0,4,57.14,57.14,4,4
+reference,hazardous_waste,Hazardous waste and sharps,4,0,2,0,2,0,2,50.0,50.0,6,5
+reference,dead_animal_removal,Dead animal removal,4,2,0,2,0,0,2,50.0,50.0,6,5
+reference,pest_or_vector_activity,Pests and vectors,4,0,2,2,0,0,2,50.0,50.0,6,5
+reference,unclassified,Unclassified,1,0,1,0,0,0,0,0.0,0.0,10,10
+benchmark_ai,missed_waste_collection,Missed waste collection,7,2,0,5,0,0,5,71.43,71.43,2,1
+benchmark_ai,illegal_dumping,Illegal or unmanaged dumping,4,0,3,1,0,0,1,25.0,25.0,9,9
+benchmark_ai,street_cleanliness,Street and public-space cleanliness,4,3,1,0,0,0,0,0.0,0.0,10,10
+benchmark_ai,storm_drain_blockage,Storm drain blockage and rainwater ponding,8,3,0,5,0,0,5,62.5,62.5,2,3
+benchmark_ai,sewer_overflow_or_blockage,Sewer overflow and blockage,9,0,3,2,4,0,6,66.67,66.67,1,2
+benchmark_ai,septic_or_faecal_sludge,Septic tank and faecal sludge,8,3,2,0,3,0,3,37.5,37.5,5,8
+benchmark_ai,public_toilet_service,Public toilet service,7,3,0,4,0,0,4,57.14,57.14,4,4
+benchmark_ai,hazardous_waste,Hazardous waste and sharps,4,0,2,0,2,0,2,50.0,50.0,6,5
+benchmark_ai,dead_animal_removal,Dead animal removal,4,2,0,2,0,0,2,50.0,50.0,6,5
+benchmark_ai,pest_or_vector_activity,Pests and vectors,4,0,2,2,0,0,2,50.0,50.0,6,5
+benchmark_ai,unclassified,Unclassified,1,0,1,0,0,0,0,0.0,0.0,10,10
+portal_ai,missed_waste_collection,Missed waste collection,5,2,0,3,0,0,3,60.0,60.0,3,4
+portal_ai,illegal_dumping,Illegal or unmanaged dumping,4,0,3,0,1,0,1,25.0,25.0,9,9
+portal_ai,street_cleanliness,Street and public-space cleanliness,6,1,3,2,0,0,2,33.33,33.33,7,8
+portal_ai,storm_drain_blockage,Storm drain blockage and rainwater ponding,6,1,0,5,0,0,5,83.33,83.33,2,1
+portal_ai,sewer_overflow_or_blockage,Sewer overflow and blockage,9,0,3,2,4,0,6,66.67,66.67,1,3
+portal_ai,septic_or_faecal_sludge,Septic tank and faecal sludge,8,3,2,0,3,0,3,37.5,37.5,3,7
+portal_ai,public_toilet_service,Public toilet service,7,3,0,3,0,1,3,42.86,50.0,3,6
+portal_ai,hazardous_waste,Hazardous waste and sharps,4,0,1,1,2,0,3,75.0,75.0,3,2
+portal_ai,dead_animal_removal,Dead animal removal,4,2,0,1,0,1,1,25.0,33.33,9,9
+portal_ai,pest_or_vector_activity,Pests and vectors,4,0,2,1,1,0,2,50.0,50.0,7,5
+portal_ai,unclassified,Unclassified,3,2,1,0,0,0,0,0.0,0.0,11,11

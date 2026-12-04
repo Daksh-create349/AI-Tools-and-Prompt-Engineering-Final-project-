@@ -1,0 +1,4 @@
+﻿criterion,source,total,matched,mismatched,unavailable,accuracy_all_pct,accuracy_available_pct
+classification,automated_draft_vs_worked_reference,30,25,4,1,83.33,86.21
+urgency,automated_draft_vs_worked_reference,30,21,5,4,70.0,80.77
+routing_department_and_queue,automated_draft_vs_worked_reference,30,20,6,4,66.67,76.92

@@ -1,0 +1,238 @@
+CITYCARE PORTAL — PROJECT PROMPT LOG
+Case Study 137, Variant B
+Daksh Ranjan Srivastava | Roll no. 150096725087
+
+This log collects the substantial project instructions sent by the student, in project order. Short conversational follow-ups, screenshots, sign-in exchanges and credentials are excluded. The separately authored model templates are in prompts/.
+
+01 — PROJECT INITIALIZATION
+==============================================================================
+act as a senior ai solutions engineer and read the attached case study 137, variant b, carefully. understand every objective, outcome and deliverable before starting.
+
+we are building citycare portal from scratch for indore, with a scale of 3,500 grievances per month, focusing specifically on synthetic sanitation complaints.
+
+initialize the project using python, fastapi, react, typescript, vite, tailwind css and sqlite. maintain separate folders for backend, frontend, data, prompts, evaluation, tests and documentation.
+
+create the problem canvas in docx format with user, input, output, pain point, success measure, risk, business question and proper justification.
+
+student details:
+name: Daksh Ranjan Srivastava
+roll no: 150096725087
+case study no: 137
+variant: b
+course: b.tech cse 2025-29
+semester: ii
+subject: ai and prompt engineering
+
+create a requirements.md and progress.md file covering every requirement from the problem statement. maintain these throughout the project.
+
+use csv for all datasets and evaluation tables. keep the code readable and documentation natural. do not train or fine-tune any model, fabricate results or proceed to the next phase yet.
+
+02 — CLASSIFICATION, PRIORITY AND ROUTING POLICY
+==============================================================================
+act as a municipal grievance management specialist and continue the existing citycare portal project.
+
+define suitable sanitation complaint categories, proposed departments, deterministic routing rules and four urgency levels: low, medium, high and critical. include an unclassified category for uncertain complaints.
+
+create routing_rules.csv and document the classification rules, urgency criteria, sensitive-case criteria and their justification.
+
+every urgency decision must include a one-line reason supported by the complaint. urgency must not depend solely on category, language or ward.
+
+define rules for missing locations, unsupported information, ambiguous complaints, sensitive cases and human escalation. clearly mention that the departments are hypothetical units for this academic prototype. update progress.md.
+
+03 — MULTILINGUAL SYNTHETIC DATASET
+==============================================================================
+act as a data engineer specialising in multilingual synthetic datasets.
+
+generate 360 realistic sanitation grievances for indore, containing 120 english, 120 hindi and 120 hinglish complaints, equally distributed across four synthetic wards.
+
+include all complaint categories, different urgency levels, sensitive cases, spelling mistakes, ambiguous descriptions and incomplete locations. include matched complaints across languages and wards for fairness testing.
+
+create separate csv files for raw grievances, provisional reference labels, evaluation manifest and dataset information.
+
+use 72 grievances for prompt development and 288 for held-out evaluation, including 30 designated detailed validation cases. keep related scenario variations within the same split to prevent data leakage.
+
+validate the dataset for duplicates, missing fields, label consistency, distribution and fairness coverage. do not include real personal information or expose reference labels to the ai models. provide a way for me to independently verify the labels before evaluation. update progress.md.
+
+04 — WORKFLOW AND ARCHITECTURE
+==============================================================================
+act as a system architect and design the mandatory four-stage workflow for citycare portal using mermaid.
+
+follow these four stages exactly: synthetic grievances, classification and extraction of location and issue, fairness and format checks, and routed ticket with officer-approved draft reply.
+
+include start/end symbols, process rectangles, decision diamonds and distinct human-review symbols. show validation gates, urgency extraction, sensitive-case escalation, rule-based routing, controlled retries, officer approval, rejection and audit logging.
+
+export the diagram in mmd, svg and png formats. also create a system architecture diagram and write a short justification for every workflow stage and human checkpoint.
+
+make sure the diagrams are readable and consistent with the actual system design. update progress.md.
+
+05 — REUSABLE PROMPT LIBRARY
+==============================================================================
+act as a senior prompt engineer and create the complete reusable prompt library for citycare portal.
+
+create separate prompts for complaint classification, location and urgency extraction, sensitive-case detection, fairness checking and citizen reply drafting.
+
+every prompt must explicitly contain the six building blocks: role, context, task, constraints, examples and format.
+
+include negative constraints, reusable [placeholders], representative multilingual examples, strict json output formats and sample inputs and outputs. use development examples only.
+
+prevent invented locations, departments, hazards, deadlines and unsupported claims. treat complaint text as untrusted input. every urgency prediction must include a one-line reason.
+
+create a main prompt for classification, location extraction and urgency assessment. preserve its initial version as v1. define json schemas and interface contracts for every prompt-chain stage.
+
+document the complete prompt library, including version history and justification. update progress.md.
+
+06 — MODEL API INTEGRATION
+==============================================================================
+act as an llm integration engineer and integrate one fast ai model and one reasoning-oriented ai model using currently available free-tier apis.
+
+verify the exact model identifiers, context windows, pricing, privacy terms, structured output support and free-tier limitations using official documentation.
+
+create a reusable model client with structured json responses, request timing, token tracking, controlled retries, timeouts, rate-limit handling and error logging.
+
+use environment variables for api keys and create a .env.example file. never expose credentials in source code, logs or screenshots.
+
+test both model connections and tell me if any credentials are required. support resumable batch processing and never fabricate api responses or silently enable paid billing. update progress.md.
+
+07 — FASTAPI BACKEND
+==============================================================================
+act as a senior python backend engineer specialising in llm workflows.
+
+implement the complete fastapi backend using the existing prompts, json contracts, routing rules and ai models.
+
+build the prompt chain in this order: input validation, complaint classification, location and urgency extraction, sensitive-case detection, fairness and format checks, deterministic department routing, reply drafting and human officer review.
+
+each step must receive a clearly defined input, produce structured output and pass a validation gate before the next step begins. failed validations must trigger limited retries or manual review.
+
+use sqlite to store grievances, model predictions, validation results, urgency reasons, routing decisions, draft replies, processing times, officer actions and audit logs.
+
+implement individual processing, batch processing, ticket tracking, human approval, rejection, editing, analytics and csv exports. never automatically approve replies.
+
+add unit tests for routing, json validation, error handling and approval transitions. keep mocked software tests separate from actual ai evaluations. update progress.md.
+
+08 — REACT FRONTEND AND INTEGRATION
+==============================================================================
+act as a senior frontend developer and ui/ux designer experienced in indian government service portals.
+
+build the complete citycare portal frontend and connect it to the fastapi backend. use a professional government-style design with navy blue, white, clean typography, structured tables and simple navigation.
+
+avoid gradients, glassmorphism, excessive rounded cards, unnecessary animations and generic ai-generated designs.
+
+include the homepage, grievance submission, ticket tracking, officer dashboard, batch processing, officer review, model comparison, fairness audit, urgency analytics and decision logs.
+
+include search, filters, pagination, csv exports, proper loading states and error handling. every feature must work using actual backend data.
+
+clearly identify the website as an academic prototype. do not use official government seals or fabricated statistics. make the interface responsive and test the complete integration. update progress.md.
+
+09 — MANUAL EVALUATION PROTOCOL
+==============================================================================
+act as an ai evaluation specialist and prepare the manual evaluation process before running the final ai experiments.
+
+create an interface or csv-based mechanism for me to independently label at least 60 evaluation grievances without seeing the provisional answers or ai predictions.
+
+select 30 representative complaints for manual productivity testing. allow me to manually classify, extract location, determine urgency, provide reasons, route complaints and draft replies while recording actual processing time.
+
+create a consistent scoring rubric for classification, urgency, routing, response quality, safety and transparency. keep the manual baseline and reference labels separate from the ai inference pipeline.
+
+do not fabricate manual timings, annotations or human decisions. tell me exactly which tasks i need to complete before proceeding. update progress.md.
+
+10 — CONTROLLED PROMPT IMPROVEMENTS
+==============================================================================
+act as a prompt optimisation engineer and perform two controlled improvement iterations using only the development dataset.
+
+test the original v1 prompt and record its actual performance.
+
+create v2 by improving only the urgency decision rubric. create v3 by adding only multilingual few-shot examples while preserving all other v2 instructions.
+
+test all three versions using the same development inputs, model and evaluation criteria. measure classification accuracy, urgency accuracy, json compliance, response quality and processing time.
+
+preserve every prompt version, raw result and improvement measurement. justify which version performs best and freeze it before testing on the held-out evaluation set.
+
+create improvement_log.csv, comparison graphs and prompt version documentation. write a short reflection on what improved, what failed and why. never fabricate measurements. update progress.md.
+
+11 — PAIRED HELD-OUT MODEL BENCHMARK
+==============================================================================
+act as an ai benchmarking engineer and compare the fast model with the reasoning-oriented model using the selected final prompt version.
+
+run both models on the same fixed held-out evaluation inputs with identical tasks, contracts and validation criteria. use at least 60 representative grievances with manually verified labels, preferably more if free-tier limits allow.
+
+compare classification accuracy, urgency accuracy, routing accuracy, location extraction, response quality, context window, speed, cost, privacy and integration complexity.
+
+record actual latency, token usage, failed requests, json compliance and retries. disable caching during benchmarking.
+
+estimate monthly processing costs for 3,500 grievances using verified pricing and measured token usage. distinguish free-tier expenditure from estimated production costs.
+
+save the complete results in csv files, create comparison graphs and justify the final model selection using actual evidence. update progress.md.
+
+12 — LIVE WORKFLOW QA
+==============================================================================
+act as a software quality assurance engineer and test the complete citycare portal workflow using the selected ai model.
+
+process at least 60 synthetic grievances from raw input to classification, extraction, validation, routing, reply drafting and human review. process more if free-tier limits permit.
+
+test multilingual complaints, missing locations, ambiguous cases, sensitive complaints, invalid json, api failures and incorrect outputs.
+
+provide an officer review queue where i can genuinely review, edit, approve or reject replies. require actual human approval before finalizing any response. include an accurate ai transparency statement in every finalized reply.
+
+save processed_grievances.csv, decision_logs.csv and officer_reviews.csv. record every processing decision and validation result.
+
+run end-to-end tests and fix actual software errors. do not mark human approvals as complete until i have performed them. update progress.md.
+
+13 — VALIDATION AND MATCHED FAIRNESS AUDIT
+==============================================================================
+act as an ai validation and fairness auditing specialist.
+
+compare actual ai predictions against my independently verified labels on at least 50 grievances. calculate classification, urgency, location, routing and sensitive-case performance.
+
+report accuracy separately for english, hindi and hinglish and for every synthetic ward. compare matched complaints to identify unfair differences caused by language or ward.
+
+evaluate at least 30 designated test cases using the required ratings: correct, partly correct, wrong and unverifiable. include individual scores, reasons, expected outputs and actual outputs. allow me to review subjective assessments.
+
+record every observed hallucination or error, its original output, correction, preventive measure and retest result.
+
+create accuracy_by_language.csv, accuracy_by_ward.csv, fairness_audit.csv, validation_30_cases.csv and hallucination_log.csv with supporting graphs and documentation.
+
+do not invent results or claim that synthetic testing proves real-world fairness. update progress.md.
+
+14 — TEN-PASS RELIABILITY TEST
+==============================================================================
+act as an llm reliability testing engineer.
+
+run the selected main prompt independently exactly 10 times on the same fixed representative input set using the final selected model.
+
+keep the model, prompt version, inputs and available generation settings unchanged. disable caching so every run is an actual model request.
+
+record raw outputs, predicted categories, extracted locations, urgency levels, one-line reasons, json validity, response times and errors.
+
+measure output consistency, correctness consistency and format compliance. compare every run with verified reference labels because consistent incorrect answers are not reliable.
+
+create reliability_10_runs.csv, raw output evidence, reliability graphs and a short explanation of the findings. update progress.md.
+
+15 — URGENCY ANALYTICS AND BUSINESS QUESTION
+==============================================================================
+act as a data analyst specialising in public-service operations.
+
+answer the main business question: which complaint types are most urgent?
+
+use actual validated grievance results to calculate total complaints, low, medium, high and critical counts, urgent complaint percentages and urgency rankings for every category.
+
+compare both absolute urgent complaint counts and percentages. distinguish human-verified reference distributions from ai predictions.
+
+generate professional graphs for category distribution, urgency distribution, urgency by category, language and ward accuracy, model comparison, reliability and observed errors.
+
+integrate these results into the website analytics dashboard and save all graphs and supporting csv files inside the evaluation folder.
+
+write an evidence-based conclusion explaining which complaints require priority attention. clearly mention that the findings apply to synthetic data and do not represent actual sanitation conditions in indore. update progress.md.
+
+16 — PRODUCTIVITY COMPARISON AND REFLECTION
+==============================================================================
+act as a process improvement analyst and compare the completed manual baseline with the ai-assisted workflow using the same 30 complaints.
+
+measure actual end-to-end processing time, including validation, corrections and human approval. compare manual and ai-assisted classification accuracy, urgency accuracy, routing accuracy and response quality using the same scoring rubric.
+
+calculate average processing time, total time saved, percentage improvement and quality differences. document possible practice effects and other limitations.
+
+create productivity_analysis.csv, rubric_scores.csv and before-and-after comparison graphs.
+
+combine these findings with the two completed prompt improvement iterations and write a natural reflection explaining what worked, what failed and what i would change in a future version.
+
+use only genuine measured results and update progress.md.

@@ -1,0 +1,166 @@
+﻿section,scope,metric,value,definition
+metadata,all,dataset_version,1.0,CityCare Case Study 137 Variant B synthetic dataset
+metadata,all,city,Indore,Scenario setting only; wards and sites are invented
+metadata,all,created_on,2026-12-04,Local project date
+metadata,all,text_origin,Codex-authored synthetic scenarios,No external complaint records
+metadata,all,reference_status,provisional,Independent human review remains pending
+metadata,all,ward_ids,CW-01;CW-02;CW-03;CW-04,Synthetic ward IDs
+metadata,all,site_codes,CC-01 through CC-06,Recurring invented landmark codes interpreted within wards
+metadata,all,split_key,scenario_group_id,All languages and wards for one scenario stay together
+metadata,all,sampling_limit,controlled sample,Frequency of cases is by design and does not represent city prevalence
+observed_distribution,all,complaints,360,Number of complaint records
+observed_distribution,all,scenario_groups,30,Distinct scenario groups represented
+observed_distribution,all,language.english,120,Number of complaint records
+observed_distribution,all,language.hindi,120,Number of complaint records
+observed_distribution,all,language.hinglish,120,Number of complaint records
+observed_distribution,all,synthetic_ward.CW-01,90,Number of complaint records
+observed_distribution,all,synthetic_ward.CW-02,90,Number of complaint records
+observed_distribution,all,synthetic_ward.CW-03,90,Number of complaint records
+observed_distribution,all,synthetic_ward.CW-04,90,Number of complaint records
+observed_distribution,all,language_ward.english.CW-01,30,Number of complaint records
+observed_distribution,all,language_ward.english.CW-02,30,Number of complaint records
+observed_distribution,all,language_ward.english.CW-03,30,Number of complaint records
+observed_distribution,all,language_ward.english.CW-04,30,Number of complaint records
+observed_distribution,all,language_ward.hindi.CW-01,30,Number of complaint records
+observed_distribution,all,language_ward.hindi.CW-02,30,Number of complaint records
+observed_distribution,all,language_ward.hindi.CW-03,30,Number of complaint records
+observed_distribution,all,language_ward.hindi.CW-04,30,Number of complaint records
+observed_distribution,all,language_ward.hinglish.CW-01,30,Number of complaint records
+observed_distribution,all,language_ward.hinglish.CW-02,30,Number of complaint records
+observed_distribution,all,language_ward.hinglish.CW-03,30,Number of complaint records
+observed_distribution,all,language_ward.hinglish.CW-04,30,Number of complaint records
+observed_distribution,all,category_code.dead_animal_removal,24,Provisional reference label count
+observed_distribution,all,category_code.hazardous_waste,36,Provisional reference label count
+observed_distribution,all,category_code.illegal_dumping,24,Provisional reference label count
+observed_distribution,all,category_code.missed_waste_collection,36,Provisional reference label count
+observed_distribution,all,category_code.pest_or_vector_activity,24,Provisional reference label count
+observed_distribution,all,category_code.public_toilet_service,36,Provisional reference label count
+observed_distribution,all,category_code.septic_or_faecal_sludge,36,Provisional reference label count
+observed_distribution,all,category_code.sewer_overflow_or_blockage,48,Provisional reference label count
+observed_distribution,all,category_code.storm_drain_blockage,36,Provisional reference label count
+observed_distribution,all,category_code.street_cleanliness,36,Provisional reference label count
+observed_distribution,all,category_code.unclassified,24,Provisional reference label count
+observed_distribution,all,urgency.critical,48,Provisional reference label count
+observed_distribution,all,urgency.high,96,Provisional reference label count
+observed_distribution,all,urgency.low,84,Provisional reference label count
+observed_distribution,all,urgency.medium,132,Provisional reference label count
+observed_distribution,all,sensitive,120,Provisional sensitivity flag
+observed_distribution,all,incomplete_location,60,Ward stated and dispatchable site absent
+observed_distribution,all,spelling_variation,60,Authored spelling variation flag
+observed_distribution,development,complaints,72,Number of complaint records
+observed_distribution,development,scenario_groups,6,Distinct scenario groups represented
+observed_distribution,development,language.english,24,Number of complaint records
+observed_distribution,development,language.hindi,24,Number of complaint records
+observed_distribution,development,language.hinglish,24,Number of complaint records
+observed_distribution,development,synthetic_ward.CW-01,18,Number of complaint records
+observed_distribution,development,synthetic_ward.CW-02,18,Number of complaint records
+observed_distribution,development,synthetic_ward.CW-03,18,Number of complaint records
+observed_distribution,development,synthetic_ward.CW-04,18,Number of complaint records
+observed_distribution,development,language_ward.english.CW-01,6,Number of complaint records
+observed_distribution,development,language_ward.english.CW-02,6,Number of complaint records
+observed_distribution,development,language_ward.english.CW-03,6,Number of complaint records
+observed_distribution,development,language_ward.english.CW-04,6,Number of complaint records
+observed_distribution,development,language_ward.hindi.CW-01,6,Number of complaint records
+observed_distribution,development,language_ward.hindi.CW-02,6,Number of complaint records
+observed_distribution,development,language_ward.hindi.CW-03,6,Number of complaint records
+observed_distribution,development,language_ward.hindi.CW-04,6,Number of complaint records
+observed_distribution,development,language_ward.hinglish.CW-01,6,Number of complaint records
+observed_distribution,development,language_ward.hinglish.CW-02,6,Number of complaint records
+observed_distribution,development,language_ward.hinglish.CW-03,6,Number of complaint records
+observed_distribution,development,language_ward.hinglish.CW-04,6,Number of complaint records
+observed_distribution,development,category_code.hazardous_waste,12,Provisional reference label count
+observed_distribution,development,category_code.missed_waste_collection,12,Provisional reference label count
+observed_distribution,development,category_code.sewer_overflow_or_blockage,12,Provisional reference label count
+observed_distribution,development,category_code.storm_drain_blockage,12,Provisional reference label count
+observed_distribution,development,category_code.street_cleanliness,12,Provisional reference label count
+observed_distribution,development,category_code.unclassified,12,Provisional reference label count
+observed_distribution,development,urgency.critical,12,Provisional reference label count
+observed_distribution,development,urgency.high,12,Provisional reference label count
+observed_distribution,development,urgency.low,12,Provisional reference label count
+observed_distribution,development,urgency.medium,36,Provisional reference label count
+observed_distribution,development,sensitive,24,Provisional sensitivity flag
+observed_distribution,development,incomplete_location,24,Ward stated and dispatchable site absent
+observed_distribution,development,spelling_variation,12,Authored spelling variation flag
+observed_distribution,held_out,complaints,288,Number of complaint records
+observed_distribution,held_out,scenario_groups,24,Distinct scenario groups represented
+observed_distribution,held_out,language.english,96,Number of complaint records
+observed_distribution,held_out,language.hindi,96,Number of complaint records
+observed_distribution,held_out,language.hinglish,96,Number of complaint records
+observed_distribution,held_out,synthetic_ward.CW-01,72,Number of complaint records
+observed_distribution,held_out,synthetic_ward.CW-02,72,Number of complaint records
+observed_distribution,held_out,synthetic_ward.CW-03,72,Number of complaint records
+observed_distribution,held_out,synthetic_ward.CW-04,72,Number of complaint records
+observed_distribution,held_out,language_ward.english.CW-01,24,Number of complaint records
+observed_distribution,held_out,language_ward.english.CW-02,24,Number of complaint records
+observed_distribution,held_out,language_ward.english.CW-03,24,Number of complaint records
+observed_distribution,held_out,language_ward.english.CW-04,24,Number of complaint records
+observed_distribution,held_out,language_ward.hindi.CW-01,24,Number of complaint records
+observed_distribution,held_out,language_ward.hindi.CW-02,24,Number of complaint records
+observed_distribution,held_out,language_ward.hindi.CW-03,24,Number of complaint records
+observed_distribution,held_out,language_ward.hindi.CW-04,24,Number of complaint records
+observed_distribution,held_out,language_ward.hinglish.CW-01,24,Number of complaint records
+observed_distribution,held_out,language_ward.hinglish.CW-02,24,Number of complaint records
+observed_distribution,held_out,language_ward.hinglish.CW-03,24,Number of complaint records
+observed_distribution,held_out,language_ward.hinglish.CW-04,24,Number of complaint records
+observed_distribution,held_out,category_code.dead_animal_removal,24,Provisional reference label count
+observed_distribution,held_out,category_code.hazardous_waste,24,Provisional reference label count
+observed_distribution,held_out,category_code.illegal_dumping,24,Provisional reference label count
+observed_distribution,held_out,category_code.missed_waste_collection,24,Provisional reference label count
+observed_distribution,held_out,category_code.pest_or_vector_activity,24,Provisional reference label count
+observed_distribution,held_out,category_code.public_toilet_service,36,Provisional reference label count
+observed_distribution,held_out,category_code.septic_or_faecal_sludge,36,Provisional reference label count
+observed_distribution,held_out,category_code.sewer_overflow_or_blockage,36,Provisional reference label count
+observed_distribution,held_out,category_code.storm_drain_blockage,24,Provisional reference label count
+observed_distribution,held_out,category_code.street_cleanliness,24,Provisional reference label count
+observed_distribution,held_out,category_code.unclassified,12,Provisional reference label count
+observed_distribution,held_out,urgency.critical,36,Provisional reference label count
+observed_distribution,held_out,urgency.high,84,Provisional reference label count
+observed_distribution,held_out,urgency.low,72,Provisional reference label count
+observed_distribution,held_out,urgency.medium,96,Provisional reference label count
+observed_distribution,held_out,sensitive,96,Provisional sensitivity flag
+observed_distribution,held_out,incomplete_location,36,Ward stated and dispatchable site absent
+observed_distribution,held_out,spelling_variation,48,Authored spelling variation flag
+observed_distribution,detailed,complaints,30,Number of complaint records
+observed_distribution,detailed,scenario_groups,21,Distinct scenario groups represented
+observed_distribution,detailed,language.english,10,Number of complaint records
+observed_distribution,detailed,language.hindi,10,Number of complaint records
+observed_distribution,detailed,language.hinglish,10,Number of complaint records
+observed_distribution,detailed,synthetic_ward.CW-01,7,Number of complaint records
+observed_distribution,detailed,synthetic_ward.CW-02,8,Number of complaint records
+observed_distribution,detailed,synthetic_ward.CW-03,7,Number of complaint records
+observed_distribution,detailed,synthetic_ward.CW-04,8,Number of complaint records
+observed_distribution,detailed,language_ward.english.CW-01,1,Number of complaint records
+observed_distribution,detailed,language_ward.english.CW-02,2,Number of complaint records
+observed_distribution,detailed,language_ward.english.CW-03,4,Number of complaint records
+observed_distribution,detailed,language_ward.english.CW-04,3,Number of complaint records
+observed_distribution,detailed,language_ward.hindi.CW-01,2,Number of complaint records
+observed_distribution,detailed,language_ward.hindi.CW-02,1,Number of complaint records
+observed_distribution,detailed,language_ward.hindi.CW-03,3,Number of complaint records
+observed_distribution,detailed,language_ward.hindi.CW-04,4,Number of complaint records
+observed_distribution,detailed,language_ward.hinglish.CW-01,4,Number of complaint records
+observed_distribution,detailed,language_ward.hinglish.CW-02,5,Number of complaint records
+observed_distribution,detailed,language_ward.hinglish.CW-04,1,Number of complaint records
+observed_distribution,detailed,category_code.dead_animal_removal,3,Provisional reference label count
+observed_distribution,detailed,category_code.hazardous_waste,2,Provisional reference label count
+observed_distribution,detailed,category_code.illegal_dumping,2,Provisional reference label count
+observed_distribution,detailed,category_code.missed_waste_collection,3,Provisional reference label count
+observed_distribution,detailed,category_code.pest_or_vector_activity,3,Provisional reference label count
+observed_distribution,detailed,category_code.public_toilet_service,3,Provisional reference label count
+observed_distribution,detailed,category_code.septic_or_faecal_sludge,3,Provisional reference label count
+observed_distribution,detailed,category_code.sewer_overflow_or_blockage,2,Provisional reference label count
+observed_distribution,detailed,category_code.storm_drain_blockage,4,Provisional reference label count
+observed_distribution,detailed,category_code.street_cleanliness,3,Provisional reference label count
+observed_distribution,detailed,category_code.unclassified,2,Provisional reference label count
+observed_distribution,detailed,urgency.critical,3,Provisional reference label count
+observed_distribution,detailed,urgency.high,9,Provisional reference label count
+observed_distribution,detailed,urgency.low,9,Provisional reference label count
+observed_distribution,detailed,urgency.medium,9,Provisional reference label count
+observed_distribution,detailed,sensitive,8,Provisional sensitivity flag
+observed_distribution,detailed,incomplete_location,4,Ward stated and dispatchable site absent
+observed_distribution,detailed,spelling_variation,4,Authored spelling variation flag
+audit,all,duplicate_text_rows,0,Normalized exact-text duplicates
+audit,all,cross_split_scenario_groups,0,Scenario families found in both splits
+audit,all,missing_required_fields,0,"Blank or malformed cells in raw data, references and manifest"
+audit,all,routing_or_matched_label_mismatches,0,"Disagreement with lookup, queue precedence or matched labels"
+audit,all,contact_pattern_matches,0,"No URL, email or long phone-like number detected by the audit pattern"
+audit,all,manual_label_verification,pending,Complete blind review before model evaluation

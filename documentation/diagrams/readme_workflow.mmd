@@ -1,0 +1,66 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "Arial, sans-serif"
+  markdownAutoWrap: false
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "16px"
+    lineColor: "#4C6278"
+    edgeLabelBackground: "#FFFFFF"
+    clusterBkg: "#FFFFFF"
+    clusterBorder: "#A8B9C8"
+  flowchart:
+    curve: linear
+    htmlLabels: false
+    wrappingWidth: 310
+    nodeSpacing: 20
+    rankSpacing: 22
+---
+flowchart LR
+    accTitle: CityCare grievance flowchart
+    accDescr: A synthetic complaint passes intake, AI triage, and validation. An officer resolves manual holds and must approve a current draft before it appears in ticket tracking.
+
+    subgraph PREP["Intake and assessment"]
+        direction TB
+        START([Start]) --> INTAKE["1 · Synthetic grievances"]
+        INTAKE --> INPUT{"Intake valid?"}
+        INPUT -->|No| STOP([Intake blocked])
+        INPUT -->|Yes| TRIAGE["2 · Classify and extract<br/>Issue, location, urgency and evidence"]
+        TRIAGE --> CHECK["3 · Fairness and format checks"]
+        CHECK --> PASS{"Checks pass?"}
+        PASS -->|Retry available| RETRY["Retry once"]
+        RETRY --> CHECK
+        PASS -->|Manual hold| HOLD{{Officer resolves the case}}
+        PASS -->|Yes| READY["Assessment ready"]
+        HOLD -->|Resolved| READY
+    end
+
+    subgraph REVIEW["Routing and officer decision"]
+        direction TB
+        ROUTE["4 · Route and draft<br/>Apply CSV rules and validate reply"]
+        ROUTE -->|On hold| HOLDREPLY{{Officer reviews the hold}}
+        HOLDREPLY -->|Draft ready| OFFICER
+        ROUTE -->|Draft ready| OFFICER{{Officer reviews current draft}}
+        OFFICER --> DECIDE{"Officer decision"}
+        DECIDE -->|Return| EDIT["Revise and recheck"]
+        EDIT --> OFFICER
+        DECIDE -->|Reject| WITHHOLD([Reply withheld])
+        DECIDE -->|Approve| RELEASE([Reply visible in tracking])
+    end
+
+    PREP -->|Validated case| REVIEW
+
+    classDef terminal fill:#E8F1F8,stroke:#315C83,color:#102840,stroke-width:1.5px
+    classDef stage fill:#F2F6FA,stroke:#456986,color:#102840,stroke-width:1.5px
+    classDef decision fill:#FFF4DE,stroke:#93712F,color:#3D2C13,stroke-width:1.5px
+    classDef human fill:#E4F2EE,stroke:#38786A,color:#133D35,stroke-width:1.8px
+    classDef held fill:#F8EAEC,stroke:#A35F6B,color:#5A2931,stroke-width:1.5px
+    classDef action fill:#FFFFFF,stroke:#59758C,color:#102840,stroke-width:1.3px
+    class START,RELEASE terminal
+    class INTAKE,TRIAGE,CHECK,ROUTE stage
+    class INPUT,PASS,DECIDE decision
+    class HOLD,HOLDREPLY,OFFICER human
+    class STOP,WITHHOLD held
+    class RETRY,EDIT,READY action

@@ -1,0 +1,7 @@
+﻿source,reference_urgent,predicted_urgent,complaints
+benchmark_ai,no,no,30
+benchmark_ai,yes,yes,30
+portal_ai,no,no,29
+portal_ai,no,yes,1
+portal_ai,yes,unavailable,2
+portal_ai,yes,yes,28

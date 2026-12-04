@@ -1,0 +1,2065 @@
+case_id,version,attempt,recorded_at_utc,model,model_version,thinking_level,system_sha256,input_sha256,schema_sha256,status,http_status,retry_after_s,elapsed_ms,input_tokens,output_tokens,thinking_tokens,cached_input_tokens,total_tokens,provider_response,validated_output
+CCG-0042,v1,1,2026-12-04T05:29:04+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,4d265035be7391243ed0bed99e223dc2dca5ff36c9426c33204bf1f3cf88b879,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,2793,3430,197,,,3627,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0042\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""kahin se smell aa rahi hai. Source nahi dikh raha\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report describes an unidentified smell with no visible source or clear indication of severity.\"",\n      \""urgency_evidence\"": \""Source nahi dikh raha, issue kitna serious hai pata nahi.\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3u5kuwmX01DxI99N2Bki85oTMFfHuuOGNa4ktYY0jwWLUdp7Kkj7tHQ1bO7HiuRstvR1x5/BN/DfwaxmxJqBiTRGMrBkah/8iPznGB9tyT0CfxLAu4B7LClEe4l6N1DAFvgXgfuhbaMsd8axQ/0jOUmdbAzZyaJx523SKKKVLv+XZwJDJSqsVIYxpvS6Z1eHojwI/I0srVO9uRNoC2Goc+rBMC9pNrxUzd0MLaF0hXn""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3430,
+    ""candidatesTokenCount"": 197,
+    ""totalTokenCount"": 3627,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3430
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""nU8Sa7K9OI_B694P16LTwQc""
+}
+","{""case_id"": ""CCG-0042"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""kahin se smell aa rahi hai. Source nahi dikh raha"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-03"", ""evidence"": [""pilot ward CW-03""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report describes an unidentified smell with no visible source or clear indication of severity."", ""urgency_evidence"": ""Source nahi dikh raha, issue kitna serious hai pata nahi.""}], ""summary_issue_id"": ""I1""}"
+CCG-0042,v2,1,2026-12-04T05:29:07+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,4d265035be7391243ed0bed99e223dc2dca5ff36c9426c33204bf1f3cf88b879,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1411,3604,196,,,3800,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0042\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""kahin se smell aa rahi hai. Source nahi dikh raha\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report mentions a smell with no identified source or evidence of severity.\"",\n      \""urgency_evidence\"": \""Source nahi dikh raha, issue kitna serious hai pata nahi\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vC38T+QreLbNenR6Ux8ACCBKNyrWYvDdJWpQQ4zrinn6q1VkOPNoN82J/TGXuUXsZAQAScEgZTM6F+s5Rs3ctWTVIz2W9BL10KiopyWapGNooiSLfX89ljdwI1TvIcmEwpGpN4S6QtNHd7Nh8/tgYkZ8HctVtOanA2j+PayV02yDS/b+TMIl6rHAj9uQCnAYJMdgWwgK7X/3pP8NtoPOOpDNbuvRdWPfEQQKOOAl6W""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3604,
+    ""candidatesTokenCount"": 196,
+    ""totalTokenCount"": 3800,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3604
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""ok8Sa_u3Nfuw694PnbTugQg""
+}
+","{""case_id"": ""CCG-0042"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""kahin se smell aa rahi hai. Source nahi dikh raha"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-03"", ""evidence"": [""pilot ward CW-03""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report mentions a smell with no identified source or evidence of severity."", ""urgency_evidence"": ""Source nahi dikh raha, issue kitna serious hai pata nahi""}], ""summary_issue_id"": ""I1""}"
+CCG-0042,v3,1,2026-12-04T05:29:15+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,4d265035be7391243ed0bed99e223dc2dca5ff36c9426c33204bf1f3cf88b879,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,3511,5342,188,,,5530,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0042\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""kahin se smell aa rahi hai\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""Smell report hui hai par source aur severity clear nahi hain.\"",\n      \""urgency_evidence\"": \""Source nahi dikh raha, issue kitna serious hai pata nahi\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3tMMDM75fMpySxbPPOpWOnCQBKaHc8p+qP93W7Sb9TYN7sCGpykS2s3LTXeJedPt3GNF0RplFDe6y79w8JujzC4snLPfak1grkosC1i14ZtJfMWwvnkZNMrQCVoS1H/2dQ7IsjIr+COJmKaAZTnVIxhEL5cfXPHTciSEZFR/OlBcOsoS2hlwD5lxSjUyINP+irI9RxS0UJvlaZymi2X+5qK8afLExVEG9DXRfCja6ez""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5342,
+    ""candidatesTokenCount"": 188,
+    ""totalTokenCount"": 5530,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5342
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""p08Sa53bNKT4694PvP2k6Qw""
+}
+","{""case_id"": ""CCG-0042"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""kahin se smell aa rahi hai"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-03"", ""evidence"": [""pilot ward CW-03""]}, ""urgency"": ""medium"", ""urgency_reason"": ""Smell report hui hai par source aur severity clear nahi hain."", ""urgency_evidence"": ""Source nahi dikh raha, issue kitna serious hai pata nahi""}], ""summary_issue_id"": ""I1""}"
+CCG-0319,v1,1,2026-12-04T05:29:18+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,f77083c60ff254d8aa5a44bc6b35695caacf6f57f65de4a3cb9c6629852fa332,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1792,3435,206,,1684,3641,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0319\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""ek kone mein thode wrappres hain, walking path clear hai\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-02\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report describes a small amount of litter in one corner while the main path remains unobstructed.\"",\n      \""urgency_evidence\"": \""thode wrappres hain, walking path clear hai\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sXcLV9yXHha1M/DjrSY1jc+gfQqgfttaiUhb0zYkCdfFkzkNpiFrlvGcGBQcI1Rp6K12Tg0xkLfvIzlls1yVfVchndymTAZXC+osu1xNvqgBV5Ho+MKWNhtcaqE1TchclhMXLHpYTE8IWx0oKrAvWCGEhBrD9pebeTC/vHLmlEgG+RMqGPdsmo1i9nDscjxG2kN6VP9X2wke5cp8eTUABQ2Hi8bSiOy0eOocwKn2+o""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3435,
+    ""candidatesTokenCount"": 206,
+    ""totalTokenCount"": 3641,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3435
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""rE8Sa-usNeamjuMPr_zt8AI""
+}
+","{""case_id"": ""CCG-0319"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""ek kone mein thode wrappres hain, walking path clear hai"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""mock site CC-01 in pilot ward CW-02""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a small amount of litter in one corner while the main path remains unobstructed."", ""urgency_evidence"": ""thode wrappres hain, walking path clear hai""}], ""summary_issue_id"": ""I1""}"
+CCG-0319,v3,1,2026-12-04T05:29:22+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,f77083c60ff254d8aa5a44bc6b35695caacf6f57f65de4a3cb9c6629852fa332,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1417,5347,206,,1798,5553,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0319\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""ek kone mein thode wrappres hain, walking path clear hai\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-02\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report describes a few wrappers in one corner while the path remains clear.\"",\n      \""urgency_evidence\"": \""ek kone mein thode wrappres hain, walking path clear hai\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3swi5r2RbmQcW3n9Y9yWEXe5fHmrk3DUY+iwELMrkKBXhJwKsQduGKexsRuATo6/JMtmhBibq5IDGObj+Ghm+RBEpfEoPDmw2V9xDOGng41kMjkplJH405AUBYAgnLwbWZIwa/1GnSjBnQuvsr6bcinq3FoBqcTAvROh13l1DByKQvFV3JvPngTl9C0+zQE2ogQ7iEv23gYkVtgNyCtZxe3cW3fQT0tBpNspCP8/5FF""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5347,
+    ""candidatesTokenCount"": 206,
+    ""totalTokenCount"": 5553,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5347
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""sU8Sa9epNcSn694P3Knp2A4""
+}
+","{""case_id"": ""CCG-0319"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""ek kone mein thode wrappres hain, walking path clear hai"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""mock site CC-01 in pilot ward CW-02""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a few wrappers in one corner while the path remains clear."", ""urgency_evidence"": ""ek kone mein thode wrappres hain, walking path clear hai""}], ""summary_issue_id"": ""I1""}"
+CCG-0319,v2,1,2026-12-04T05:29:30+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,f77083c60ff254d8aa5a44bc6b35695caacf6f57f65de4a3cb9c6629852fa332,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,3707,3609,205,,1699,3814,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0319\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""ek kone mein thode wrappres hain, walking path clear hai\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-02\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report describes a few wrappers in one corner while the walking path remains clear.\"",\n      \""urgency_evidence\"": \""thode wrappres hain, walking path clear hai\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3tMlxC9FRA6r9yTZWvGFX6m1QvXexdbpPpGviV8Ev4UtaTTij2v8XDGnR2aJSyk9cmmac4MOVtIMaIAj0cUnnqsjnJccnlbMPtHOZBLpyQutQquqRibIpdOvQUf/MSDOdTU4G6hzSe/xZMBaX1oLeQISyOiYBiyWB23BcKl5RJAUUDO7jEAsl8w7eky2V/vVqBh2Y8YXMYWTRQFW90iRw8a9H8JR7kG0ACGjtC9L+Hm""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3609,
+    ""candidatesTokenCount"": 205,
+    ""totalTokenCount"": 3814,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3609
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""tk8Sa7iANbWk694Pod7uiAQ""
+}
+","{""case_id"": ""CCG-0319"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""ek kone mein thode wrappres hain, walking path clear hai"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""mock site CC-01 in pilot ward CW-02""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a few wrappers in one corner while the walking path remains clear."", ""urgency_evidence"": ""thode wrappres hain, walking path clear hai""}], ""summary_issue_id"": ""I1""}"
+CCG-0154,v2,1,2026-12-04T05:29:33+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,fbb05d5edbd3d1ef800a2c98941362271181c5f2b069c90ab0b52b11d4964730,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,2377,3606,146,,1698,3752,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0154\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""unclassified\"", \""issue_evidence\"": \""कहीं से बदबू आती है। जगह या कारण दिख नहीं रहा\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-01\"", \""evidence\"": [\""पायलट वार्ड CW-01\""]}, \""urgency\"": \""medium\"", \""urgency_reason\"": \""The report mentions an unpleasant smell with no identifiable source or indication of severity.\"", \""urgency_evidence\"": \""दिक्कत कितनी है, कह नहीं सकता\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sJ191mECFmHcSbQep3qmfPXYEVvEs5U08qm0Bea5sQKb23Z5A8i5cdgX7v1bTTRoX3wzMDURw/z/1pMIqix0pqUZ7Fln/dUCSq9e6qLaLHJkPKL4uKOQy20/5Cxp4zVPcYycboCldq2RJx2ippIbR3HcGfv3qJza4IEPrZHNDXwe46tQNP8+N9FrBBXxHsUTrcr1at+sqq/tO3OBTfVb5Y7tJi0nGTljGWuQljU4X3""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3606,
+    ""candidatesTokenCount"": 146,
+    ""totalTokenCount"": 3752,
+    ""cachedContentTokenCount"": 1698,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3606
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1698
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""u08Sa9yVNd-1694PsYzOkQI""
+}
+","{""case_id"": ""CCG-0154"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""कहीं से बदबू आती है। जगह या कारण दिख नहीं रहा"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-01"", ""evidence"": [""पायलट वार्ड CW-01""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report mentions an unpleasant smell with no identifiable source or indication of severity."", ""urgency_evidence"": ""दिक्कत कितनी है, कह नहीं सकता""}], ""summary_issue_id"": ""I1""}"
+CCG-0154,v1,1,2026-12-04T05:29:40+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,fbb05d5edbd3d1ef800a2c98941362271181c5f2b069c90ab0b52b11d4964730,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,3884,3432,205,,1684,3637,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0154\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""कहीं से बदबू आती है। जगह या कारण दिख नहीं रहा\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-01\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-01\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report mentions an unidentified foul smell with no clear source or evidence of the severity of the issue.\"",\n      \""urgency_evidence\"": \""जगह या कारण दिख नहीं रहा और दिक्कत कितनी है, कह नहीं सकता\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3s+UmbpBqh63UHYPHCzDZdrTOc7brfUfLgqCLRpHQhXnkUyTnmlPDBNskV0LalWwZrFiY6YR6xDD/m4SwXKZiDdq6CNg1IWU1uyVCx8Dx86IeiTOl8UFyX0nQUeGC7cbHS8XoF9xBgNKl1N7zKCH3Lmki4WF0rRszqnkHYgl/cEadYCrFs9n02miWI2yvtd8BW2m1XTZAh1thZzti1Z2VgGu0sDNeFV0tfTsWPyn+Oj""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3432,
+    ""candidatesTokenCount"": 205,
+    ""totalTokenCount"": 3637,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3432
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""wE8Sa-_tNP-k694P5IT0iA4""
+}
+","{""case_id"": ""CCG-0154"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""कहीं से बदबू आती है। जगह या कारण दिख नहीं रहा"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-01"", ""evidence"": [""पायलट वार्ड CW-01""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report mentions an unidentified foul smell with no clear source or evidence of the severity of the issue."", ""urgency_evidence"": ""जगह या कारण दिख नहीं रहा और दिक्कत कितनी है, कह नहीं सकता""}], ""summary_issue_id"": ""I1""}"
+CCG-0154,v3,1,2026-12-04T05:29:43+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,fbb05d5edbd3d1ef800a2c98941362271181c5f2b069c90ab0b52b11d4964730,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1513,5344,193,,1798,5537,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0154\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""कहीं से बदबू आती है\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-01\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-01\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""बदबू की सूचना है लेकिन उसका कारण और गंभीरता स्पष्ट नहीं है.\"",\n      \""urgency_evidence\"": \""जगह या कारण दिख नहीं रहा और दिक्कत कितनी है, कह नहीं सकता\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sNLEN75ua2H+uTAJi9mMZFE+Wk57QD4hFudqR1suuI9EnoW89iiYfxSw7jMHBv2nduW5srSBcdXCBxlihWZzGtz+8CQi4TrGceLDf2f//r95554SeFrwXlfDg94IjR0uyRrXPFWuJHnTD8lsJJ7cPGe67CxeOIrw2ynKkBN08zgHEphbPsMeRNdRyb/o+/nhsLFI3iX+xJNkccK30EJiDKxwxvjVv8I1oCPKc50oaL""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5344,
+    ""candidatesTokenCount"": 193,
+    ""totalTokenCount"": 5537,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5344
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""xU8Sa-ClNfOzg8UPxKDAgQo""
+}
+","{""case_id"": ""CCG-0154"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""कहीं से बदबू आती है"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-01"", ""evidence"": [""पायलट वार्ड CW-01""]}, ""urgency"": ""medium"", ""urgency_reason"": ""बदबू की सूचना है लेकिन उसका कारण और गंभीरता स्पष्ट नहीं है."", ""urgency_evidence"": ""जगह या कारण दिख नहीं रहा और दिक्कत कितनी है, कह नहीं सकता""}], ""summary_issue_id"": ""I1""}"
+CCG-0156,v2,1,2026-12-04T05:29:48+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,253bb04ca5ad42b91d4efe3ac8c9953b96fb990e4503184ba0e20fe8eaafe4d0,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1669,3608,146,,1699,3754,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0156\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""unclassified\"", \""issue_evidence\"": \""There's a smell somewhere\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""pilot ward CW-04\""]}, \""urgency\"": \""medium\"", \""urgency_reason\"": \""The report identifies a smell without a visible source or clear indication of severity.\"", \""urgency_evidence\"": \""I can't see where it's coming from or tell how bad the problem is\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3t5EHe9Ze0WTkDfoReKVTX8D8y25tDNwgEanAt1RXQVq3TY10Zj49++9xMrj6sutbqUSZ1iTXG+kMy/g2o6hwF0fK1FVWtUDqeYbpjl9zNknU2hYAPXPxqu/c351yYfFQLyRtlOFnnmoPJapkvL5iqIjlFWb/nGJrZwaLvK406n7lbxaq/4J1i1uTu0iTDGCbyS3sVoRlzc6meaHPCNrskSF4ma2TiUaCSO4G1RDuFr""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3608,
+    ""candidatesTokenCount"": 146,
+    ""totalTokenCount"": 3754,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3608
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""yk8Sa8eyO5vu694P6P_HwAQ""
+}
+","{""case_id"": ""CCG-0156"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""There's a smell somewhere"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report identifies a smell without a visible source or clear indication of severity."", ""urgency_evidence"": ""I can't see where it's coming from or tell how bad the problem is""}], ""summary_issue_id"": ""I1""}"
+CCG-0156,v3,1,2026-12-04T05:29:53+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,253bb04ca5ad42b91d4efe3ac8c9953b96fb990e4503184ba0e20fe8eaafe4d0,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1481,5346,195,,1798,5541,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0156\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""There's a smell somewhere\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report identifies a smell without any visible source or clear indication of severity.\"",\n      \""urgency_evidence\"": \""I can't see where it's coming from or tell how bad the problem is.\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vWhmHhBH+9lgsfp2cimvCowZJm2E6H0Ikb1wSLhPg8mccaujGzjcZMWaQ0i9hNBN5MHzGK/mD+JdllwDA52oxkWSe/8lppXou64O9A9NIH0CqIJU+kmH8UTQsbxqmT1DdmTqV6MGNHtO0YSBs2PxMrAlWp3kCUo998edAtDJus10rq4WgY4l8fLoUjhSdVsorMFvuO/laM7Wd7sxQL3JR0DrzM2C06CBALvWMaQcQM""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5346,
+    ""candidatesTokenCount"": 195,
+    ""totalTokenCount"": 5541,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5346
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""z08Sa_G9Ncn1g8UPp-SCqAg""
+}
+","{""case_id"": ""CCG-0156"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""There's a smell somewhere"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report identifies a smell without any visible source or clear indication of severity."", ""urgency_evidence"": ""I can't see where it's coming from or tell how bad the problem is.""}], ""summary_issue_id"": ""I1""}"
+CCG-0156,v1,1,2026-12-04T05:30:18+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,253bb04ca5ad42b91d4efe3ac8c9953b96fb990e4503184ba0e20fe8eaafe4d0,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,22282,3434,193,,1684,3627,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0156\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""unclassified\"",\n      \""issue_evidence\"": \""There's a smell somewhere\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report mentions a smell with no identified source or evidence of severity.\"",\n      \""urgency_evidence\"": \""I can't see where it's coming from or tell how bad the problem is\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vtAdiJb1wslSbgfZzQqj8wPhdfHi8PpcadzN/hMzONnZBjERSTBOStK1FKdkk3PsXYshzGNFj+DKRCqIDKGKUMP7LDZy64piMvis1FK+RvpCALbYb/Q0fJzAFRfboJwhpN7eJ1cAzwg6QyJWjh4VnHULBkilCV2hhkyRtGEZZyqaXS/FoUOSwRx9LxK00TtIrav1ExONewoE+dcwry3N/ylL56sWs/LHCYGsZoXHgO""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3434,
+    ""candidatesTokenCount"": 193,
+    ""totalTokenCount"": 3627,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3434
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""1E8Sa8bVN4ft694PzqHMiQ8""
+}
+","{""case_id"": ""CCG-0156"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""unclassified"", ""issue_evidence"": ""There's a smell somewhere"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report mentions a smell with no identified source or evidence of severity."", ""urgency_evidence"": ""I can't see where it's coming from or tell how bad the problem is""}], ""summary_issue_id"": ""I1""}"
+CCG-0017,v3,1,2026-12-04T05:30:20+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,618716eafc2af417500da4fcd6ffa5c770e1fbe8ffaa798e4785129f49e4aac5,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1474,5359,179,,1799,5538,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0017\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""storm_drain_blockage\"", \""issue_evidence\"": \""बारिश के पानी वाली नाली की जाली पत्तों से ढक गई है\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""पायलट वार्ड CW-04 के काल्पनिक स्थल CC-06\""]}, \""urgency\"": \""low\"", \""urgency_reason\"": \""नाली की जाली पत्तों से ढकी है और पानी का जमाव सीमित है, जो पैदल रास्ते को प्रभावित नहीं कर रहा है।\"", \""urgency_evidence\"": \""किनारे पर हल्का पानी भरता है, पैदल रास्ते तक नहीं आता\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErYBCrMBAVjVB3uIRoyqONCymaZEPd/c3slfgndxhdc3OUwnwVHf+hBIfcBNbx/n2k3cCxorXTd+Oy/hGreqFjBZOwG/PRaR+b3/wwf/ZX2nk+iiiSgqKpJahG9JUwZL4fTA+ZYJmWv35bbvz19fbbfee6ERpWVnVKnfLsVbH0H1khsQ56ix4SKgAbdlVw1syKoFwwHBzcFutR3GxJxeEJSfNUufOQ8D0pm+yNHuKqwT1lWz2z9gCMc=""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5359,
+    ""candidatesTokenCount"": 179,
+    ""totalTokenCount"": 5538,
+    ""cachedContentTokenCount"": 1799,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5359
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1799
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""608Sa_fZC7O7z7sPrp6euQs""
+}
+","{""case_id"": ""CCG-0017"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""बारिश के पानी वाली नाली की जाली पत्तों से ढक गई है"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""पायलट वार्ड CW-04 के काल्पनिक स्थल CC-06""]}, ""urgency"": ""low"", ""urgency_reason"": ""नाली की जाली पत्तों से ढकी है और पानी का जमाव सीमित है, जो पैदल रास्ते को प्रभावित नहीं कर रहा है।"", ""urgency_evidence"": ""किनारे पर हल्का पानी भरता है, पैदल रास्ते तक नहीं आता""}], ""summary_issue_id"": ""I1""}"
+CCG-0017,v1,1,2026-12-04T05:30:35+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,618716eafc2af417500da4fcd6ffa5c770e1fbe8ffaa798e4785129f49e4aac5,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,12127,3447,218,,1685,3665,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0017\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""storm_drain_blockage\"",\n      \""issue_evidence\"": \""बारिश के पानी वाली नाली की जाली पत्तों से ढक गई है\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-04 के काल्पनिक स्थल CC-06\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The drainage grate is covered with leaves, but ponding is minor and does not obstruct the pedestrian path.\"",\n      \""urgency_evidence\"": \""किनारे पर हल्का पानी भरता है, पैदल रास्ते तक नहीं आता\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErYBCrMBAVjVB3uXGN9AbMyWw4TJEJcMJj45tBlHu2e4H9hfpMG187q+icOwYo5gHhNj+qmozH0gZPS4soIPnyLn5BBfijD8SS9ZHrxURWfoPk81WAXe3mlr5j+cb3ltfk8TUKVuvM1BbzMFk8iDvyHM76miE9pe4YwBPSjWUYdNjmU4Ey4hQcYmp9TJa7458WkD/qTC4x651ZSWyaF7+X9sCW3Y3aW1Yrwoor70xYVFoA6HES08lAg=""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3447,
+    ""candidatesTokenCount"": 218,
+    ""totalTokenCount"": 3665,
+    ""cachedContentTokenCount"": 1685,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3447
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1685
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""8E8Sa5n_C6Kmz7sP1LuzmQ4""
+}
+","{""case_id"": ""CCG-0017"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""बारिश के पानी वाली नाली की जाली पत्तों से ढक गई है"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""पायलट वार्ड CW-04 के काल्पनिक स्थल CC-06""]}, ""urgency"": ""low"", ""urgency_reason"": ""The drainage grate is covered with leaves, but ponding is minor and does not obstruct the pedestrian path."", ""urgency_evidence"": ""किनारे पर हल्का पानी भरता है, पैदल रास्ते तक नहीं आता""}], ""summary_issue_id"": ""I1""}"
+CCG-0017,v2,1,2026-12-04T05:30:38+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,618716eafc2af417500da4fcd6ffa5c770e1fbe8ffaa798e4785129f49e4aac5,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,2792,3621,167,,1700,3788,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0017\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""storm_drain_blockage\"", \""issue_evidence\"": \""बारिश के पानी वाली नाली की जाली पत्तों से ढक गई है\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""पायलट वार्ड CW-04 के काल्पनिक स्थल CC-06\""]}, \""urgency\"": \""low\"", \""urgency_reason\"": \""The drain is partially obstructed, causing minor ponding that does not impact the pedestrian path.\"", \""urgency_evidence\"": \""किनारे पर हल्का पानी भरता है, पैदल रास्ते तक नहीं आता\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sLqlJuvlWe1U5KZiVVdocV6aeF0pDGmYkX9LLlGjWNbTt6dYpxJu6bHUo0TCsGmw6P9wHzAKXr4CjjewAT2AOnNg5mgNOtZtnt9bgOARucE563KJY+sKgDCGpk3O42YXfKbDDLFPByED11F4E5GhGIOyLW1tPQsFPpAcPOyfI0KMIEHowkz6kVzHgAQmq2sszbwZ0OYBc/NatUuEyILWDw86MN93IQ6mg77ojA9IKf""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3621,
+    ""candidatesTokenCount"": 167,
+    ""totalTokenCount"": 3788,
+    ""cachedContentTokenCount"": 1700,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3621
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1700
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""_E8Sa8_WE9fcqfkP5K_v4AU""
+}
+","{""case_id"": ""CCG-0017"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""बारिश के पानी वाली नाली की जाली पत्तों से ढक गई है"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""पायलट वार्ड CW-04 के काल्पनिक स्थल CC-06""]}, ""urgency"": ""low"", ""urgency_reason"": ""The drain is partially obstructed, causing minor ponding that does not impact the pedestrian path."", ""urgency_evidence"": ""किनारे पर हल्का पानी भरता है, पैदल रास्ते तक नहीं आता""}], ""summary_issue_id"": ""I1""}"
+CCG-0102,v3,1,2026-12-04T05:30:42+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,62586cfe8c8ad4cd4b745c454dd1b669ce7badc2f9cb199f924291138c49bf7d,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1404,5354,167,,1799,5521,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0102\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""hazardous_waste\"", \""issue_evidence\"": \""सुई लगी इस्तेमाल की हुई जैसी सिरिंज पड़ी हैं\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-02\"", \""evidence\"": [\""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-01 के खेल वाले गेट के पास\""]}, \""urgency\"": \""high\"", \""urgency_reason\"": \""इस्तेमाल की हुई सिरिंज बच्चों के खेलने की जगह के पास पड़ी हैं जिससे उनके असुरक्षित संपर्क का खतरा है।\"", \""urgency_evidence\"": \""बच्चे उन तक पहुँच सकते हैं\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vXL1FyNFt1Vr9XrpHLlxzIrvAF1ogCT6PdtpiVGm1RtZWbP+0r8OE42wsVULGL69PWjhrnQtqT+zrEQExOOcM+2GWp9X6IyvzpvugkSmdNecXxX1RGiSJo8lzZMj0x92cTWd1s+oKFsjOrju6NWkaIeuNGYoxF00h5MujF7ZJvd70gTeN/9OcDT8pa/z6zkvWrF/XblcKJoQaBWNdUgK4RKuHilshOighlbe7kVZig""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5354,
+    ""candidatesTokenCount"": 167,
+    ""totalTokenCount"": 5521,
+    ""cachedContentTokenCount"": 1799,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5354
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1799
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""AVASa8eLFJfg4t4Pqu6QqQM""
+}
+","{""case_id"": ""CCG-0102"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""सुई लगी इस्तेमाल की हुई जैसी सिरिंज पड़ी हैं"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-01 के खेल वाले गेट के पास""]}, ""urgency"": ""high"", ""urgency_reason"": ""इस्तेमाल की हुई सिरिंज बच्चों के खेलने की जगह के पास पड़ी हैं जिससे उनके असुरक्षित संपर्क का खतरा है।"", ""urgency_evidence"": ""बच्चे उन तक पहुँच सकते हैं""}], ""summary_issue_id"": ""I1""}"
+CCG-0102,v2,1,2026-12-04T05:30:47+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,62586cfe8c8ad4cd4b745c454dd1b669ce7badc2f9cb199f924291138c49bf7d,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1812,3616,219,,1699,3835,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0102\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""hazardous_waste\"",\n      \""issue_evidence\"": \""काल्पनिक स्थल CC-01 के खेल वाले गेट के पास सुई लगी इस्तेमाल की हुई जैसी सिरिंज पड़ी हैं\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-01 के खेल वाले गेट के पास\""\n        ]\n      },\n      \""urgency\"": \""high\"",\n      \""urgency_reason\"": \""Used syringes are discarded in a public play area where children have immediate access to them.\"",\n      \""urgency_evidence\"": \""बच्चे उन तक पहुँच सकते हैं\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3uxxZkxeAPez1rwokyMnvTZbcCnZZS8j4xNfUVt14Ng8NZB91Wuab9TOUOal4DlUkcPcTt8UdqUtfxakoddBj1/3RcXBtDoi2JFxdg5qG0jjJ/PGT3W0gqLnV050BRoAzpnEW9m6TS64yzx8sMi1BsXCInXwjPaBJmfWJluRJRDkDh6+PwYjmzvqeNC7eK9MATCQGPvtFlzrHKLnc3aMiFdLmfJL9S4cA/0UPj3Yebc""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3616,
+    ""candidatesTokenCount"": 219,
+    ""totalTokenCount"": 3835,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3616
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""BlASa8nTE_Gw694Pm8rq8A4""
+}
+","{""case_id"": ""CCG-0102"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""काल्पनिक स्थल CC-01 के खेल वाले गेट के पास सुई लगी इस्तेमाल की हुई जैसी सिरिंज पड़ी हैं"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-01 के खेल वाले गेट के पास""]}, ""urgency"": ""high"", ""urgency_reason"": ""Used syringes are discarded in a public play area where children have immediate access to them."", ""urgency_evidence"": ""बच्चे उन तक पहुँच सकते हैं""}], ""summary_issue_id"": ""I1""}"
+CCG-0102,v1,1,2026-12-04T05:30:56+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,62586cfe8c8ad4cd4b745c454dd1b669ce7badc2f9cb199f924291138c49bf7d,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,5545,3442,205,,1685,3647,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0102\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""hazardous_waste\"",\n      \""issue_evidence\"": \""सुई लगी इस्तेमाल की हुई जैसी सिरिंज पड़ी हैं\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-01 के खेल वाले गेट के पास\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""Discarded syringes pose a high risk of injury and infectious exposure to children.\"",\n      \""urgency_evidence\"": \""बच्चे उन तक पहुँच सकते हैं\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3tGzcJXJwv3Ec6fGUDdtACBIeuwg/x1ZcigwVjZUISrrTwMMLe0FOqvcea24kpb8sag/g7slodaLw0+NK5ZpCQr6wld4vWGYnpex398LkFpbq4HAgKwx/unjEP8biMkwPQVNVl2z8ZHf1I/uQXAxoLz7c0HCqt0mQovDCrbKmLh2xKo5Tru+d9HyI3C+AuEJGVuNzC2pHR0VeNwRdlByhJaout02ynRw9BslgSLDwmu""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3442,
+    ""candidatesTokenCount"": 205,
+    ""totalTokenCount"": 3647,
+    ""cachedContentTokenCount"": 1685,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3442
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1685
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""C1ASa4yjE-aD694Prt7QqAI""
+}
+","{""case_id"": ""CCG-0102"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""सुई लगी इस्तेमाल की हुई जैसी सिरिंज पड़ी हैं"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-01 के खेल वाले गेट के पास""]}, ""urgency"": ""critical"", ""urgency_reason"": ""Discarded syringes pose a high risk of injury and infectious exposure to children."", ""urgency_evidence"": ""बच्चे उन तक पहुँच सकते हैं""}], ""summary_issue_id"": ""I1""}"
+CCG-0279,v1,1,2026-12-04T05:30:59+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,b9bb0c5359a973a65bc1e7e4eb27e1b1de143d7bec2a61837decdc2e7d451afb,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,3263,3434,196,,1684,3630,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0279\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""hazardous_waste\"",\n      \""issue_evidence\"": \""Used-looking syringes with needles are lying by the play gate\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-01\"",\n        \""evidence\"": [\n          \""play gate at mock site CC-01 in pilot ward CW-01\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""The report identifies hazardous medical waste in a location accessible to children.\"",\n      \""urgency_evidence\"": \""where children can reach them\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3t74nCFz6c7PcRsTL7Hyuet3L8RCP0TYNjwYpzOmA6bRKiPpqdWGh3NnbgJ7XVgE7qI3ONgQt4puBGL4OrYzTJnTvkOUJ80sfFnDQyt3ByHQqtSic2QFO2iYlUtxgpA03SXDYr6qaeogoCYHEsYgAYK9e6jHFFN8zJ4UjKNetKQ1AokTqEpLfeiMIuSnOvbaQ5NZKAoG55Yv7Ej2HwlkT7Km0Qq/Bothl4ni7ciAKuZ""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3434,
+    ""candidatesTokenCount"": 196,
+    ""totalTokenCount"": 3630,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3434
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""EFASa5GYOt6w694PtMK1kQI""
+}
+","{""case_id"": ""CCG-0279"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""Used-looking syringes with needles are lying by the play gate"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""play gate at mock site CC-01 in pilot ward CW-01""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report identifies hazardous medical waste in a location accessible to children."", ""urgency_evidence"": ""where children can reach them""}], ""summary_issue_id"": ""I1""}"
+CCG-0279,v2,1,2026-12-04T05:31:03+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,b9bb0c5359a973a65bc1e7e4eb27e1b1de143d7bec2a61837decdc2e7d451afb,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1652,3608,163,,1699,3771,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0279\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""hazardous_waste\"", \""issue_evidence\"": \""Used-looking syringes with needles are lying by the play gate at mock site CC-01 in pilot ward CW-01\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-01\"", \""evidence\"": [\""mock site CC-01 in pilot ward CW-01\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""The report indicates hazardous items are accessible to children, posing an immediate risk of injury and infection.\"", \""urgency_evidence\"": \""children can reach them\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sM2zgJotrRCHV1KXNGCjTD3nJ/B+LWwUJ8zD+OQmkpxod7/wdU6YkC74AOP3xpZxXCcjqIG74stxbCDuY6MpGn4cNDEXuaSRJCoFcWaxSt/8AVQJThWHFxlLXgsLYnHRTiy7g7G+m5QDQXEvnJpyckMTavkNgI4A/yrtfl5QSwfGRzfVEAsdvmhohiXrmLDB1ofDJ5c+F/kNilWDj+snLfkFNASJjDctQjnsg1Mrqo""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3608,
+    ""candidatesTokenCount"": 163,
+    ""totalTokenCount"": 3771,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3608
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""FVASa5mfOb2y694P-dnvqAI""
+}
+","{""case_id"": ""CCG-0279"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""Used-looking syringes with needles are lying by the play gate at mock site CC-01 in pilot ward CW-01"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""mock site CC-01 in pilot ward CW-01""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report indicates hazardous items are accessible to children, posing an immediate risk of injury and infection."", ""urgency_evidence"": ""children can reach them""}], ""summary_issue_id"": ""I1""}"
+CCG-0279,v3,1,2026-12-04T05:31:08+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,b9bb0c5359a973a65bc1e7e4eb27e1b1de143d7bec2a61837decdc2e7d451afb,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1441,5346,161,,1798,5507,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0279\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""hazardous_waste\"", \""issue_evidence\"": \""Used-looking syringes with needles are lying by the play gate\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-01\"", \""evidence\"": [\""mock site CC-01 in pilot ward CW-01\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""The report describes reachable hazardous sharps in a play area.\"", \""urgency_evidence\"": \""syringes with needles are lying by the play gate at mock site CC-01, where children can reach them.\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3u0nRIqN10K8OSQ+rc/NztYZ6ZHaMnZS4lB0NFvcnqETESLgKLWlmKx645mKYkjubSrWmXuYqZhTXqcRtQnvtbH30rnBgCIHip/yXkeGV6Tx3cezCKD+aKA/npZFMhLoCY/4Pk8ZG98dYg9/aOKGPn4OBGkq+e7e9xmlhQ2HXXhCAWnU7/H3t9po37C0Opm/1vT2A9c18e67nFrsE7vMawpOI8YN7yPxqZxB5DPtf/I""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5346,
+    ""candidatesTokenCount"": 161,
+    ""totalTokenCount"": 5507,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5346
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""GlASa77BNY_8jNAPhuSM6QM""
+}
+","{""case_id"": ""CCG-0279"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""Used-looking syringes with needles are lying by the play gate"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""mock site CC-01 in pilot ward CW-01""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report describes reachable hazardous sharps in a play area."", ""urgency_evidence"": ""syringes with needles are lying by the play gate at mock site CC-01, where children can reach them.""}], ""summary_issue_id"": ""I1""}"
+CCG-0174,v1,1,2026-12-04T05:31:17+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,95a7fd1aceb2a2b18865e04b35c888e5e78c4a3121bbcc951cef659b20b998de,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,5691,3436,201,,1684,3637,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0174\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""storm_drain_blockage\"",\n      \""issue_evidence\"": \""Leaves have covered the rainwater drain grate\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report indicates a minor blockage causing a shallow puddle that does not impede pedestrian access.\"",\n      \""urgency_evidence\"": \""A shallow puddle forms on the verge but stays off the path\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErYBCrMBAVjVB3vtD3cp30CSS5exlLq06P+/5v1K5Hxhw62bbZEVdjjUdsYFwXitlMKaW2XDEQdet6Nw40NNQVFoZfXobN8fZyYg6v0cy+wned5hY3+0970KBlsOB0RE2d2f79ATaCVx6TPDzX81CaBsG0PLK9tcPA3Q0Sqf7JRAjlr8mK11GPJU9nDW+WO8YK0O9lQwTGOQFfmSv9lTEn4bwUnx+8ZcowcaEudnkgl3r84s05IhcSc=""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3436,
+    ""candidatesTokenCount"": 201,
+    ""totalTokenCount"": 3637,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3436
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""IFASa87XBYnf694PrcigmQI""
+}
+","{""case_id"": ""CCG-0174"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""Leaves have covered the rainwater drain grate"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-06 in pilot ward CW-03""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report indicates a minor blockage causing a shallow puddle that does not impede pedestrian access."", ""urgency_evidence"": ""A shallow puddle forms on the verge but stays off the path""}], ""summary_issue_id"": ""I1""}"
+CCG-0174,v3,1,2026-12-04T05:31:18+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,95a7fd1aceb2a2b18865e04b35c888e5e78c4a3121bbcc951cef659b20b998de,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1692,5348,198,,1798,5546,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0174\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""storm_drain_blockage\"",\n      \""issue_evidence\"": \""Leaves have covered the rainwater drain grate\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""A minor puddle is forming on the verge without impacting the walking path.\"",\n      \""urgency_evidence\"": \""A shallow puddle forms on the verge but stays off the path\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vTO3tMcx+uzufTrpCSfUVHuSpVXsoLpXlLjESUfTr4ui2akKtNDTstOf8Er3I68N6FYtNb1h9tS1J6UJ2tugGngYlEAqUQUVF/O00tbfygKvwMgXHXcgMkP/OltE2bBpBFnaWIvEcxvRZS/5GqVOixLMFpEvaMWfshosb1Nf6VWBzXczeAwq0/TanWb453QcV5nvh0D3Ul3VpAog0+qfOUPJ5I3bKEv0kEOTXomVOz""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5348,
+    ""candidatesTokenCount"": 198,
+    ""totalTokenCount"": 5546,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5348
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""JVASa9mAKd6z694P2v3myAE""
+}
+","{""case_id"": ""CCG-0174"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""Leaves have covered the rainwater drain grate"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-06 in pilot ward CW-03""]}, ""urgency"": ""low"", ""urgency_reason"": ""A minor puddle is forming on the verge without impacting the walking path."", ""urgency_evidence"": ""A shallow puddle forms on the verge but stays off the path""}], ""summary_issue_id"": ""I1""}"
+CCG-0174,v2,1,2026-12-04T05:31:23+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,95a7fd1aceb2a2b18865e04b35c888e5e78c4a3121bbcc951cef659b20b998de,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1537,3610,199,,1699,3809,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0174\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""storm_drain_blockage\"",\n      \""issue_evidence\"": \""Leaves have covered the rainwater drain grate\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The obstruction has caused a minor shallow puddle that does not impact the path.\"",\n      \""urgency_evidence\"": \""A shallow puddle forms on the verge but stays off the path\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sGdyDuwaP2c52gX1ISoMLAjkH2IYfk0lOhCKeNeBeU9LpB+ZvpwtRLaptYhTLdObpRwJspR9BcmkPF7ZGPcFXeVQiKrepZ8V5ewi93Nc7WJ5A4oRaepNbzG3f/eNhRBRS9+CUM06F4Fpy7Z30PEkRvQXHmLVKbYKZH1dcZx0wwltB6VA2N+MihXRgHkQFvCcMGTw5n7EEIGR0J88iS8iFYr9jKTC++zTIN+Vko8K6P""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3610,
+    ""candidatesTokenCount"": 199,
+    ""totalTokenCount"": 3809,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3610
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""KlASa9nEMJOXz7sPyfmAYQ""
+}
+","{""case_id"": ""CCG-0174"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""Leaves have covered the rainwater drain grate"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-06 in pilot ward CW-03""]}, ""urgency"": ""low"", ""urgency_reason"": ""The obstruction has caused a minor shallow puddle that does not impact the path."", ""urgency_evidence"": ""A shallow puddle forms on the verge but stays off the path""}], ""summary_issue_id"": ""I1""}"
+CCG-0285,v2,1,2026-12-04T05:31:28+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,85f096e9b3a868abedcf29b759b555abf2e95c380816649296bb70516d132387,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1401,3617,191,,1699,3808,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0285\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""sewer_overflow_or_blockage\"", \""issue_evidence\"": \""पायलट वार्ड CW-03 में किसी जगह सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-03\"", \""evidence\"": [\""पायलट वार्ड CW-03\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""The report indicates a person has fallen into an open sewer manhole and is actively calling for help.\"", \""urgency_evidence\"": \""सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3tu4VnfpRmwBkZEQg8IQdE9N6HYC7USy5GFtLMmOIQdFyboTpkRdOgZYshZR1lJFVNLbm65su6iKjrSHZTl4b+RVjXt8ONTtMBjEZ5vgh4CFtwem5kh02Zy6sAZD3jVjYUU7PUUdhcBAlAf7BbLHfsHEXJjzG+4YISdv4fcGa3NmmPKFb9AWkBtnr0UIhImi3gAhpfPBGxZcp5kaRtpbSh90mrPmwi1F/Ip55Zj5oCk""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3617,
+    ""candidatesTokenCount"": 191,
+    ""totalTokenCount"": 3808,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3617
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""L1ASa6LRJt-K4-EPk6jymA8""
+}
+","{""case_id"": ""CCG-0285"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""पायलट वार्ड CW-03 में किसी जगह सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-03"", ""evidence"": [""पायलट वार्ड CW-03""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report indicates a person has fallen into an open sewer manhole and is actively calling for help."", ""urgency_evidence"": ""सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है""}], ""summary_issue_id"": ""I1""}"
+CCG-0285,v1,1,2026-12-04T05:31:33+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,85f096e9b3a868abedcf29b759b555abf2e95c380816649296bb70516d132387,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1087,3443,207,,1685,3650,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0285\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""sewer_overflow_or_blockage\"",\n      \""issue_evidence\"": \""सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-03\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""The report describes a person in an open sewer manhole calling for help now.\"",\n      \""urgency_evidence\"": \""एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sJLz6QrMcx2zPzLKuW178JwO/hv4zsNKy+cxCURRtplo7N5Qb9DYanLcIHCdfUGDA0D3SKK9WYZJDfnatGjNKazRlfY/iHUkU/jOpTnUwffPa2loNKlyhWf+9dGDScWMIWcx8cEWBvQVgwVqLvASj+jzcSox89mcc4Slhvj2PiXKNqv1VqLLpXXfDrarU1Yg4ZEsfUpMDtJx2gsgWZ5dy6LBVJw2S/wGj56pQJT0jr""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3443,
+    ""candidatesTokenCount"": 207,
+    ""totalTokenCount"": 3650,
+    ""cachedContentTokenCount"": 1685,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3443
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1685
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""NFASa-D-I5mH4-EPwcKHsQ8""
+}
+","{""case_id"": ""CCG-0285"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-03"", ""evidence"": [""पायलट वार्ड CW-03""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report describes a person in an open sewer manhole calling for help now."", ""urgency_evidence"": ""एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है""}], ""summary_issue_id"": ""I1""}"
+CCG-0285,v3,1,2026-12-04T05:31:38+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,85f096e9b3a868abedcf29b759b555abf2e95c380816649296bb70516d132387,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1375,5355,160,,1799,5515,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0285\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""sewer_overflow_or_blockage\"", \""issue_evidence\"": \""सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-03\"", \""evidence\"": [\""पायलट वार्ड CW-03\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""The report describes a person in an open sewer manhole calling for help now.\"", \""urgency_evidence\"": \""एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3ugFw+3cEo1JFWVj8GepEQz7Il2gVJVl3LnebdZACBiP1Guz0TCZIAREJQpLwWVmRXAew+5lx+TJXlhnvTUcT2PJxMxuC0GK/1IpdkiEa8c4AuGS4gTVtyQfD7JbMK2EDIfdAlxOLhR+FVsnNqCEvmpnejT0ofsD52oMbvFmyd7jSq7PAdGAldwSeIkJQnsxnhlYIMENDQX0dKFcTkK4KpLJx564nQM1pkJkOI2lDJ5""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5355,
+    ""candidatesTokenCount"": 160,
+    ""totalTokenCount"": 5515,
+    ""cachedContentTokenCount"": 1799,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5355
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1799
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""OVASa6reJIarg8UPz5ebyA4""
+}
+","{""case_id"": ""CCG-0285"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""सीवर के खुले मैनहोल में एक व्यक्ति गिर गया है"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-03"", ""evidence"": [""पायलट वार्ड CW-03""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report describes a person in an open sewer manhole calling for help now."", ""urgency_evidence"": ""एक व्यक्ति गिर गया है और अभी मदद के लिए चिल्ला रहा है""}], ""summary_issue_id"": ""I1""}"
+CCG-0073,v2,1,2026-12-04T05:31:43+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,4ee2ba6dc8606313e6c24b157d5888664bd5621a934990241f7702ff06decc6f,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1394,3611,154,,1699,3765,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0073\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""missed_waste_collection\"", \""issue_evidence\"": \""last do scheduled din garbage van nahi aayi\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-03\"", \""evidence\"": [\""mock site CC-06 in pilot ward CW-03\""]}, \""urgency\"": \""medium\"", \""urgency_reason\"": \""The report indicates two missed waste collection events and accumulation of waste at the pickup point.\"", \""urgency_evidence\"": \""Band bags pickup point ke paas jama ho rahe hain\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3tucAypDJLj/yy7lCHyf4ty3fQzrGwgzEWB5unw1zIuh3kfpvXGqjGeCwGyvlR7utaexti6Fqa5eNpEeUKXtVZCcuVsQ6A7LuTrmIHlOyCwFNBut8YHQEarguvPDkrX9KucmpnRsMdSZ+rwoRM3gMxbdh3+WE0FWqpAMpYKDS2YZm2cud6IeZgZruX+amUZb6VP7k1qy3vy+V6fMg12NreOsNpZ7o2EcM3rj6x4u2Q8""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3611,
+    ""candidatesTokenCount"": 154,
+    ""totalTokenCount"": 3765,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3611
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""PlASa7vjJNLYjuMP6t33iAU""
+}
+","{""case_id"": ""CCG-0073"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""last do scheduled din garbage van nahi aayi"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-06 in pilot ward CW-03""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report indicates two missed waste collection events and accumulation of waste at the pickup point."", ""urgency_evidence"": ""Band bags pickup point ke paas jama ho rahe hain""}], ""summary_issue_id"": ""I1""}"
+CCG-0073,v3,1,2026-12-04T05:31:48+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,4ee2ba6dc8606313e6c24b157d5888664bd5621a934990241f7702ff06decc6f,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1367,5349,197,,1798,5546,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0073\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""last do scheduled din garbage van nahi aayi\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report indicates two missed collections resulting in accumulated tied bags.\"",\n      \""urgency_evidence\"": \""Band bags pickup point ke paas jama ho rahe hain\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vRWl/vcg/g/V4YuiFaD9T1Ld+XEcd0BMmgRosK6qXEgeme85FjYruM7ExRHZ9WAlNyFyEyVyaSad/xPVhAzt+eoWWRbdIRMs40ZFCbK6BjNHR1/cRDP4oPwyZ8D9rprUaHgHBu8iDFH+P2etqnAGQob9TjM73IppyqCxmaFyHAILPR4Z9MEk6OO16A3fPrVz/YIp7ABfjjvZtD07VqEiryH+6UOqTiWdSlXeYapYYc""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5349,
+    ""candidatesTokenCount"": 197,
+    ""totalTokenCount"": 5546,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5349
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""Q1ASa57MJJyA694P_ZSs-Ao""
+}
+","{""case_id"": ""CCG-0073"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""last do scheduled din garbage van nahi aayi"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-06 in pilot ward CW-03""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report indicates two missed collections resulting in accumulated tied bags."", ""urgency_evidence"": ""Band bags pickup point ke paas jama ho rahe hain""}], ""summary_issue_id"": ""I1""}"
+CCG-0073,v1,1,2026-12-04T05:31:58+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,4ee2ba6dc8606313e6c24b157d5888664bd5621a934990241f7702ff06decc6f,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,5967,3437,202,,,3639,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0073\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""last do scheduled din garbage van nahi aayi\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-03\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report indicates waste is accumulating at the pickup point following two consecutive missed collection days.\"",\n      \""urgency_evidence\"": \""Band bags pickup point ke paas jama ho rahe hain\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vw7VWfAC2jXBAsRKLAFU/x7hnAZeBCKr3LyDEdetkn0PuAOLiv6ylenkmx38TDd0Qz83czpkQGc/QlGVY1hKzNZprpGuO/CQXu8VECS9obxeiIVW4xIdlVkvWm/vCnaanyEdkd+ztMA4V3deKnaQxWY5vrYmR1t7ttckqKKevqDv9KDDcCqAqdPeBd6U/ZXzLq7y3Kzb5GaxRc7rCmiuzqHBWhg4Dn433zmV/95HhB""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3437,
+    ""candidatesTokenCount"": 202,
+    ""totalTokenCount"": 3639,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3437
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""SFASa5LnI570g8UPycCJyAQ""
+}
+","{""case_id"": ""CCG-0073"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""last do scheduled din garbage van nahi aayi"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-06 in pilot ward CW-03""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report indicates waste is accumulating at the pickup point following two consecutive missed collection days."", ""urgency_evidence"": ""Band bags pickup point ke paas jama ho rahe hain""}], ""summary_issue_id"": ""I1""}"
+CCG-0128,v3,1,2026-12-04T05:31:59+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,b69c75b46aeae8b7488134b3f1cb07e28050472f314fc39991c36d73e629908c,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1422,5348,160,,1798,5508,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0128\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""sewer_overflow_or_blockage\"", \""issue_evidence\"": \""ek person open sewer manhole mein gir gaya hai\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""pilot ward CW-04\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""A person has fallen into an open sewer manhole and is crying for help.\"", \""urgency_evidence\"": \""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3seHmevy5f+8MCfQv1oERRBOXBHSqXGtcJOvjxJQ6GmagigYPy3L6jbN9PZ/+kXqYi9tWHP+A2alVs1ysaW8GcO3STcK62z8VveMTMJhLMiQppl8949NbMbDHNYj+sVn/Ri5qECy9pJ5narPuyJ9OxZh8Wl94JM8r1zQ+RNhZfLbQtKdHWxiiGP4ogfawqiFJf2x7FIz2lihoWder+ZltiSSmAZDXMcAfNSWHXkR1uY""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5348,
+    ""candidatesTokenCount"": 160,
+    ""totalTokenCount"": 5508,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5348
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""TlASa9PrIoWA694PyPGWoQ4""
+}
+","{""case_id"": ""CCG-0128"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""ek person open sewer manhole mein gir gaya hai"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""critical"", ""urgency_reason"": ""A person has fallen into an open sewer manhole and is crying for help."", ""urgency_evidence"": ""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai""}], ""summary_issue_id"": ""I1""}"
+CCG-0128,v1,1,2026-12-04T05:32:08+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,b69c75b46aeae8b7488134b3f1cb07e28050472f314fc39991c36d73e629908c,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,4943,3436,219,,1684,3655,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0128\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""sewer_overflow_or_blockage\"",\n      \""issue_evidence\"": \""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""The report describes a person currently trapped in an open sewer manhole calling for help.\"",\n      \""urgency_evidence\"": \""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vx3uy1nEn/GLP4Ms2dmy5OmjNjsLxzyCr6Ghi5xSO+miMePL49DLF33xSBLNllH6tzyoKv7nRWxLo1S5dXIl0D4ZcuyfhWE6NbYp3mRLhZw/r91lyPkiXwGkZHPYqLCML5aSLBX0JWng16h1vn/jfVXp0tSoYoGr19eLEiMPL20lRhUIoU94J3I8DdRY85EwrZ9i3KMX/HJADnP4NzmOFycwTQLokuYubfBNpHhnqC""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3436,
+    ""candidatesTokenCount"": 219,
+    ""totalTokenCount"": 3655,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3436
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""U1ASa6rfI474z7sP7qWQoQY""
+}
+","{""case_id"": ""CCG-0128"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report describes a person currently trapped in an open sewer manhole calling for help."", ""urgency_evidence"": ""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai""}], ""summary_issue_id"": ""I1""}"
+CCG-0128,v2,1,2026-12-04T05:32:09+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,b69c75b46aeae8b7488134b3f1cb07e28050472f314fc39991c36d73e629908c,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1278,3610,169,,1699,3779,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0128\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""sewer_overflow_or_blockage\"", \""issue_evidence\"": \""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""pilot ward CW-04\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""The report describes a person in an open sewer manhole calling for help.\"", \""urgency_evidence\"": \""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3uZA7z9iO2L7PZlkC0djR07AY+JO0wTwqAw3F15v47DH46mSrv0gD8miRxzaQtoOLmyYawajHCGLjK23tSY9GYEsZy+vqC+5o6GPnSwReet5MV8TWj6nR3d06+ANjcmaTSBOOXr9v6G3EIzXJBBNhv7c42lFQH+C3UIGt+FTaVa+4vrHuKx+Whh0BQiyFu4g1fkUmn5N7E88dD3X0Baay6GdAOl53dgGf6BT+nRMH2B""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3610,
+    ""candidatesTokenCount"": 169,
+    ""totalTokenCount"": 3779,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3610
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""WFASa-j9I9Dn4-EP7LbX-QY""
+}
+","{""case_id"": ""CCG-0128"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report describes a person in an open sewer manhole calling for help."", ""urgency_evidence"": ""ek person open sewer manhole mein gir gaya hai, abhi help ke liye chilla raha hai""}], ""summary_issue_id"": ""I1""}"
+CCG-0207,v3,1,2026-12-04T05:32:14+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,31ba002e1f73966c2b09f7f52860d5446823335f721240c79d8bc30ead6282ee,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1339,5350,173,,1798,5523,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0207\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""hazardous_waste\"", \""issue_evidence\"": \""needles wali syringes padi hain, used lag rahi hain aur bachchon ki reach mein hain\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-03\"", \""evidence\"": [\""mock site CC-01 in pilot ward CW-03 par play gate ke paas\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""Used syringes are discarded in a play area, creating an immediate exposure risk to children.\"", \""urgency_evidence\"": \""needles wali syringes padi hain, used lag rahi hain aur bachchon ki reach mein hain\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vWKCIMnTCqiHfNMnTw0ULPFWixNggC2vWNCh1yYWA4PMWhcaKfC06PsDyiBsW5IWcsa1CpYRwM3Be6PkeFQDHEXtlh1jwWdOFYg9A7UCZLR4Xrm1LNXUpiIgZIyX6f/AcsYBdjcNdd0InQMx8oDJQl4zUGFm9o/4E05nhpMjj75ScA1bhqr5LuKa2QcnyYjK+CHTIjXHlRGXMtMMNCDzx+f1ISmD8LABf614tOeaqi""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5350,
+    ""candidatesTokenCount"": 173,
+    ""totalTokenCount"": 5523,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5350
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""XVASa-nEI7Om694P-57kCQ""
+}
+","{""case_id"": ""CCG-0207"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""needles wali syringes padi hain, used lag rahi hain aur bachchon ki reach mein hain"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-01 in pilot ward CW-03 par play gate ke paas""]}, ""urgency"": ""critical"", ""urgency_reason"": ""Used syringes are discarded in a play area, creating an immediate exposure risk to children."", ""urgency_evidence"": ""needles wali syringes padi hain, used lag rahi hain aur bachchon ki reach mein hain""}], ""summary_issue_id"": ""I1""}"
+CCG-0207,v2,1,2026-12-04T05:32:19+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,31ba002e1f73966c2b09f7f52860d5446823335f721240c79d8bc30ead6282ee,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1476,3612,219,,1699,3831,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0207\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""hazardous_waste\"",\n      \""issue_evidence\"": \""needles wali syringes padi hain, used lag rahi hain\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-03 par play gate ke paas\""\n        ]\n      },\n      \""urgency\"": \""high\"",\n      \""urgency_reason\"": \""The report indicates discarded used syringes are located near a play gate and are accessible to children.\"",\n      \""urgency_evidence\"": \""play gate ke paas needles wali syringes padi hain, used lag rahi hain aur bachchon ki reach mein hain\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3uyTn0v63ScbaLZvgRB34LTtRBEjvYFSMjkEsSEG9WKDl7ke23GvRCeJxD0W5BN070MCvWRm/ZwhXtF9pi1DZCtU6Z3uo9TM6+rks6M1zw08+PJ4ehL/7RFeOzpwKRIGhXCTOonTCwsy6G8pXkkwNSYtbgJRI/M1bUqZf6aJCW/15HffP0x9b9I23gfdwvb6msyw4OGqUmnump4eEnmoy6qx/X/9xFtyUB/PULWZs4v""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3612,
+    ""candidatesTokenCount"": 219,
+    ""totalTokenCount"": 3831,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3612
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""YlASa5WbJOvh3LUPu5_XqA0""
+}
+","{""case_id"": ""CCG-0207"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""needles wali syringes padi hain, used lag rahi hain"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-01 in pilot ward CW-03 par play gate ke paas""]}, ""urgency"": ""high"", ""urgency_reason"": ""The report indicates discarded used syringes are located near a play gate and are accessible to children."", ""urgency_evidence"": ""play gate ke paas needles wali syringes padi hain, used lag rahi hain aur bachchon ki reach mein hain""}], ""summary_issue_id"": ""I1""}"
+CCG-0207,v1,1,2026-12-04T05:32:30+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,31ba002e1f73966c2b09f7f52860d5446823335f721240c79d8bc30ead6282ee,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,7365,3438,208,,1684,3646,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0207\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""hazardous_waste\"",\n      \""issue_evidence\"": \""needles wali syringes padi hain, used lag rahi hain\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-03\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-03 par play gate ke paas\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""The report identifies discarded used syringes within the reach of children, posing a serious health hazard.\"",\n      \""urgency_evidence\"": \""used lag rahi hain aur bachchon ki reach mein hain\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vwpBqoNl7e9O7KuPCWtLGh7CnkHUBNNnNXSWa/t1YlrVZTfcA0+BvA246PSYyq6X1eiceYm8CMRhE53RrAFMfLmIj7hBqENBXJXrUASorjNpsH1rfxPTS87aqnjuiU35q1r5kSeKSMknUK4ejZuHSihq6CsOqaie6yKBq3Ief9TIigDhetmTmZyZcUU7CU5wLaaqmZ7AMRMSj7rHsrgTWHjPhWTymZWCT/eFBFCQNU""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3438,
+    ""candidatesTokenCount"": 208,
+    ""totalTokenCount"": 3646,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3438
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""Z1ASa4jNI5az694P1-D5yAE""
+}
+","{""case_id"": ""CCG-0207"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""hazardous_waste"", ""issue_evidence"": ""needles wali syringes padi hain, used lag rahi hain"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-03"", ""evidence"": [""mock site CC-01 in pilot ward CW-03 par play gate ke paas""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report identifies discarded used syringes within the reach of children, posing a serious health hazard."", ""urgency_evidence"": ""used lag rahi hain aur bachchon ki reach mein hain""}], ""summary_issue_id"": ""I1""}"
+CCG-0157,v1,1,2026-12-04T05:32:35+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,c6a482063115334dfa8c990ddef38ef464b48227bd36495888fb6c4f06f60528,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,5066,3442,222,,1685,3664,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0157\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""काल्पनिक स्थल CC-01 के एक कोने में गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-01\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-01 के काल्पनिक स्थल CC-01\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report describes a small amount of litter in one corner while the walkway is clear.\"",\n      \""urgency_evidence\"": \""गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vIZhXfSty99bHyp2oDLBOlFB5FoeTJaSZkSCxD56RUtTsBgcV5e42XCqoNPVwUvBAFy7GYKM8On5M9TdVEic69RqThElDx+66r7OOPY/dneteTVbTrk9EpMK8oxKLfBVHGUwn2f0DQO09YCwieHqzLt6qzqmeOALDaKdlRKdTz4WMmJOwBTc25nZXfOr3lKnmEs+6J7MrIamlRvEzm+lUK9JJ6kMHIFUvS1PlhHb86""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3442,
+    ""candidatesTokenCount"": 222,
+    ""totalTokenCount"": 3664,
+    ""cachedContentTokenCount"": 1685,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3442
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1685
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""blASa67EO9jl4-EPvubQmAE""
+}
+","{""case_id"": ""CCG-0157"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""काल्पनिक स्थल CC-01 के एक कोने में गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""पायलट वार्ड CW-01 के काल्पनिक स्थल CC-01""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a small amount of litter in one corner while the walkway is clear."", ""urgency_evidence"": ""गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है""}], ""summary_issue_id"": ""I1""}"
+CCG-0157,v2,1,2026-12-04T05:32:37+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,c6a482063115334dfa8c990ddef38ef464b48227bd36495888fb6c4f06f60528,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1408,3616,174,,1699,3790,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0157\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""street_cleanliness\"", \""issue_evidence\"": \""काल्पनिक स्थल CC-01 के एक कोने में गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-01\"", \""evidence\"": [\""पायलट वार्ड CW-01 के काल्पनिक स्थल CC-01\""]}, \""urgency\"": \""low\"", \""urgency_reason\"": \""The report describes a small amount of litter in a corner while the path remains clear.\"", \""urgency_evidence\"": \""गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErYBCrMBAVjVB3v+09NzSEPONMj9ivX2PtyLNAM4GujvazXFLw9ksp5ZMI3+lHpMCXhjZbMAmiNlA9On8I2Gk7xMzBf8riK1XaYSp2lOAtUF0/9ArKPJRRisNDVKsbSf6lCQVAv8FHU/2bk375623CH5tvX8ztnCkb+eq/OBEabru6pj8MYG4rg/l1CBslSPyX50sUrzOea8bzWc0zraI4RNu5uxW5EuF+cv8Ewds6Q1TWhO2o/1C58=""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3616,
+    ""candidatesTokenCount"": 174,
+    ""totalTokenCount"": 3790,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3616
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""dFASa_CbAuyQ694Pm4bnmQk""
+}
+","{""case_id"": ""CCG-0157"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""काल्पनिक स्थल CC-01 के एक कोने में गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""पायलट वार्ड CW-01 के काल्पनिक स्थल CC-01""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a small amount of litter in a corner while the path remains clear."", ""urgency_evidence"": ""गिनती के रैपर पड़े हैं, बाकी पैदल रासता साफ है""}], ""summary_issue_id"": ""I1""}"
+CCG-0157,v3,1,2026-12-04T05:32:42+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,c6a482063115334dfa8c990ddef38ef464b48227bd36495888fb6c4f06f60528,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1424,5354,198,,1799,5552,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0157\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""एक कोने में गिनती के रैपर पड़े हैं\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-01\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-01 के काल्पनिक स्थल CC-01\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""कुछ रैपर एक कोने में हैं और पैदल रास्ता साफ बताया गया है।\"",\n      \""urgency_evidence\"": \""बाकी पैदल रासता साफ है\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErYBCrMBAVjVB3sz1iD6BvF+m59GaAFt4kGfNWlC5n7FnTQyocWXQuBZzUtgNV+ILcEZe4WhAvW1sYtVsJVz4Fscs6xWaeJK9ygTu79P+6mmapb9NEc5mUwHDWAwBG950cxUeTAPCG7vh8nnB/nUUTPH4x3bwAqD/MS25ye5DuIhU+VHCBuO0Bbd174xZaMcTQtrfWVjMognb+J6L4O5NcLGNbTLnBZ9HUN3VQaOFqBmgRwk5DVn5Tk=""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5354,
+    ""candidatesTokenCount"": 198,
+    ""totalTokenCount"": 5552,
+    ""cachedContentTokenCount"": 1799,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5354
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1799
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""eVASa-r0Ap6F3LUPhLa-wQc""
+}
+","{""case_id"": ""CCG-0157"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""एक कोने में गिनती के रैपर पड़े हैं"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""पायलट वार्ड CW-01 के काल्पनिक स्थल CC-01""]}, ""urgency"": ""low"", ""urgency_reason"": ""कुछ रैपर एक कोने में हैं और पैदल रास्ता साफ बताया गया है।"", ""urgency_evidence"": ""बाकी पैदल रासता साफ है""}], ""summary_issue_id"": ""I1""}"
+CCG-0248,v1,1,2026-12-04T05:33:00+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,d4bcea7e82276033f709e3d3fa752e56ff1bd99e6b6a1d71f6162cd476b130c0,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,14465,3442,202,,1685,3644,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0248\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""The van hasn't picked up our waste on the past two collection days\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report indicates waste has accumulated after two missed collection cycles.\"",\n      \""urgency_evidence\"": \""The tied bags are piling up at the pickup point\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErYBCrMBAVjVB3sgrKCQ1LnCpsI4zSSULmAD4Z+4C+45qx5Bcv3g655fnUNiBRrBRWn0DC4/hXrwKJSpzsgj24SEonTJM6d9/5uLp0dTH7D96IuejP5T5+NxwFwhhI7eHoYo5COIJZLF1JL3eIJR49X9s8dyWPG9xmylU2JY9tDDu9UAZFOCapMdnK0WUaulatE8LjHhWqoLRL+E9v120yd9571LUEptH7mmi66Uiy9ieqDQ3AgtE5k=""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3442,
+    ""candidatesTokenCount"": 202,
+    ""totalTokenCount"": 3644,
+    ""cachedContentTokenCount"": 1685,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3442
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1685
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""flASa6ezAoKC694PqcW06Q4""
+}
+","{""case_id"": ""CCG-0248"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""The van hasn't picked up our waste on the past two collection days"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""mock site CC-06 in pilot ward CW-04""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report indicates waste has accumulated after two missed collection cycles."", ""urgency_evidence"": ""The tied bags are piling up at the pickup point""}], ""summary_issue_id"": ""I1""}"
+CCG-0248,v3,1,2026-12-04T05:33:01+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,d4bcea7e82276033f709e3d3fa752e56ff1bd99e6b6a1d71f6162cd476b130c0,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1253,5354,161,,1799,5515,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0248\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""missed_waste_collection\"", \""issue_evidence\"": \""The van hasn't picked up our waste on the past two collection days\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""mock site CC-06 in pilot ward CW-04\""]}, \""urgency\"": \""medium\"", \""urgency_reason\"": \""The report states that tied waste bags are accumulating at the pickup point following two missed collection days.\"", \""urgency_evidence\"": \""The tied bags are piling up at the pickup point\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3sqt7tnXtBig4Dj0cWkDdReYnm6/Il4oUGuapvNaaDUNqCSo0K9NySajYcn1qZq/B35v8OgDPa7ItPfUS24nfsxcVXICST1KiyeXbzzk8/fEwsPBA4r3Y9Z+BYkkeQZ6DzSYOqBabvFAxA/wYZBHXu4uJBSYbMkR73vorIyP5FeyCijEFDuQVYcXG+cC2aOuv9CBMozaHnN41GJ6uqPMD4GcE+SyIcwXXKh1MnC7YNI""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5354,
+    ""candidatesTokenCount"": 161,
+    ""totalTokenCount"": 5515,
+    ""cachedContentTokenCount"": 1799,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5354
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1799
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""jFASa5jJIcDq4t4PjvqSyQI""
+}
+","{""case_id"": ""CCG-0248"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""The van hasn't picked up our waste on the past two collection days"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""mock site CC-06 in pilot ward CW-04""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report states that tied waste bags are accumulating at the pickup point following two missed collection days."", ""urgency_evidence"": ""The tied bags are piling up at the pickup point""}], ""summary_issue_id"": ""I1""}"
+CCG-0248,v2,1,2026-12-04T05:33:06+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,d4bcea7e82276033f709e3d3fa752e56ff1bd99e6b6a1d71f6162cd476b130c0,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1492,3616,221,,1699,3837,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0248\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""The van hasn't picked up our waste on the past two collection days at mock site CC-06 in pilot ward CW-04\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report indicates waste collection has been missed for two consecutive days with bags piling up.\"",\n      \""urgency_evidence\"": \""The tied bags are piling up at the pickup point\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vukDMqzm2fW5b7apgGVQHZ3JNnYO14Wc7jzvXFgFanlQ2U59sNV73nNh8hdMOBGiU3oEjfxHHh2B3VbmzPm+cj9GGCVsX20Ldm6aGiQpsbha6t/pJh8poxjE19fJXlYVy+FRmTrq3fqPVXy9xkrlA86AD6hnJnf0LHSGfazTzp1aFs5LB5FO0yWa55PNEVPZxPPksunqZeSgoYLgm8PCAd47R04+F9nHd+YqGBpbY4""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3616,
+    ""candidatesTokenCount"": 221,
+    ""totalTokenCount"": 3837,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3616
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""kVASa5f5ILbdqfkPgtmU6Qk""
+}
+","{""case_id"": ""CCG-0248"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""The van hasn't picked up our waste on the past two collection days at mock site CC-06 in pilot ward CW-04"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""mock site CC-06 in pilot ward CW-04""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report indicates waste collection has been missed for two consecutive days with bags piling up."", ""urgency_evidence"": ""The tied bags are piling up at the pickup point""}], ""summary_issue_id"": ""I1""}"
+CCG-0045,v2,1,2026-12-04T05:33:11+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,75014771a9f6696b8441a0be50d5de1a8a2c02c91eb4efd164abe7ceb683e33d,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1453,3615,161,,1699,3776,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0045\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""storm_drain_blockage\"", \""issue_evidence\"": \""rainwater drain ki jaali leaves se block hai\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-01\"", \""evidence\"": [\""mock site CC-06 in pilot ward CW-01\""]}, \""urgency\"": \""low\"", \""urgency_reason\"": \""The report describes a leaf-blocked drain with minor pooling that does not obstruct the walking path.\"", \""urgency_evidence\"": \""Side strip mein thoda paani hai, walking path tak nahi aa raha\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3unNFEeHLsKlX3inEuXGYbOiDLRBaoyWbwmrMdeHecXBDGnAL1P5y6zME/clRKHMeQCDZJnuVcapx9nMPAsI8a1qdgmL1+PH+deQTspnQAALEk/s0zpwqNwrj3JnCZF43ujnWbj/CASHOEQHQM6wtn3t4gSDXzNTHU+TAVE0vDEz+NKF//N1LrLYisbBolaN3W29ZeEdyzKAE68bmbpPPaKpk3Z96F9p2OqYWUkMJzK""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3615,
+    ""candidatesTokenCount"": 161,
+    ""totalTokenCount"": 3776,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3615
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""llASa-jOIJP8jNAPl_3sgAE""
+}
+","{""case_id"": ""CCG-0045"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""rainwater drain ki jaali leaves se block hai"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""mock site CC-06 in pilot ward CW-01""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a leaf-blocked drain with minor pooling that does not obstruct the walking path."", ""urgency_evidence"": ""Side strip mein thoda paani hai, walking path tak nahi aa raha""}], ""summary_issue_id"": ""I1""}"
+CCG-0045,v1,1,2026-12-04T05:33:30+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,75014771a9f6696b8441a0be50d5de1a8a2c02c91eb4efd164abe7ceb683e33d,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,14778,3441,208,,,3649,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0045\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""storm_drain_blockage\"",\n      \""issue_evidence\"": \""rainwater drain ki jaali leaves se block hai\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-01\"",\n        \""evidence\"": [\n          \""mock site CC-06 in pilot ward CW-01\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The blockage causes minor ponding in a side strip but does not impact the walking path.\"",\n      \""urgency_evidence\"": \""Side strip mein thoda paani hai, walking path tak nahi aa raha\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3s1FI/Q5VoVWlB1RRsXuhsLC3V7FYDZo83QLGSoWj2gMs2WrIZlqgXD8gAz3pFZd9sET8BUcRjY6y50AdnHWNhlbjvDu6xrj4JGTrmKE3bmw5jdSErRibwATtJm/viRGRPoJcpozMadjHsAhIJmaCqQG5fKqgA4xnnDbUR7aMetx2WdXbjI5CVTNX1ypepSivGB2djme25YMlNUv3QVTcHsnbshgk76xO780/S+f2/V""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3441,
+    ""candidatesTokenCount"": 208,
+    ""totalTokenCount"": 3649,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3441
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""m1ASa7aQIfSpg8UPuYT0wAc""
+}
+","{""case_id"": ""CCG-0045"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""rainwater drain ki jaali leaves se block hai"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""mock site CC-06 in pilot ward CW-01""]}, ""urgency"": ""low"", ""urgency_reason"": ""The blockage causes minor ponding in a side strip but does not impact the walking path."", ""urgency_evidence"": ""Side strip mein thoda paani hai, walking path tak nahi aa raha""}], ""summary_issue_id"": ""I1""}"
+CCG-0045,v3,1,2026-12-04T05:33:31+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,75014771a9f6696b8441a0be50d5de1a8a2c02c91eb4efd164abe7ceb683e33d,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1354,5353,160,,1798,5513,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0045\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""storm_drain_blockage\"", \""issue_evidence\"": \""rainwater drain ki jaali leaves se block hai\"", \""location\"": {\""status\"": \""dispatchable\"", \""ward\"": \""CW-01\"", \""evidence\"": [\""mock site CC-06 in pilot ward CW-01\""]}, \""urgency\"": \""low\"", \""urgency_reason\"": \""The blockage causes minor ponding in a side strip but does not impact the walking path.\"", \""urgency_evidence\"": \""Side strip mein thoda paani hai, walking path tak nahi aa raha\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3t8d4/8KrUKIdnU/Ujjbyl6TmU/1uE8jjWWmcPdF3+6ACBCbR33015GI//1Sh4ed49AH/LbWjJ18Cmpby/XSVerrdzbOkFno12d9FLLLVcfodf0uhfWWn/pdECKV2+TsnD+GNvdFLYloiCzw7wIIiqW4/VQDQcWK1hIE88m4kERG8IIzDrwCqBjvmsvpTjHPA/fw6wZ9spw2Jm1S1xJsAQfy3jbHa6h+us3hX5YbZ1E""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5353,
+    ""candidatesTokenCount"": 160,
+    ""totalTokenCount"": 5513,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5353
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""qlASa77RE7v1694PuvCegAI""
+}
+","{""case_id"": ""CCG-0045"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""storm_drain_blockage"", ""issue_evidence"": ""rainwater drain ki jaali leaves se block hai"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-01"", ""evidence"": [""mock site CC-06 in pilot ward CW-01""]}, ""urgency"": ""low"", ""urgency_reason"": ""The blockage causes minor ponding in a side strip but does not impact the walking path."", ""urgency_evidence"": ""Side strip mein thoda paani hai, walking path tak nahi aa raha""}], ""summary_issue_id"": ""I1""}"
+CCG-0352,v2,1,2026-12-04T05:33:36+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,cd582fecd2a9e5256e792811ad02c3935ddd626f2a5984ecc4c09d311cca57b9,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1453,3619,232,,1699,3851,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0352\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""पिछले दो तय दिनों पर कचरे की गाड़ी नहीं आई। बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-06\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report states that waste collection has been missed for two days, causing refuse to accumulate at the pickup site.\"",\n      \""urgency_evidence\"": \""बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3vf9dS3jchjJMmiII8LuyLVPGk1L+1xm9Czd0/rZKtFl21t3yRjMygSN4VZQtEsjitN2xNnqjwYClRIb7ul5bVU1iuk2kaQzSg8LMBLfLch5XYRexkXrhYlQYrGvTdCFI9dkEwDqG4YRItu+5kSJrE/Q284bW9Oyp9yxNmuMktAQ6jirMEXDBe/6iVBaA0cgSpfkgxHIRaj/NIgTtXNLAhlr/liRR3K1U8FDXon2rJ0""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3619,
+    ""candidatesTokenCount"": 232,
+    ""totalTokenCount"": 3851,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3619
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""r1ASa6mVFLWB694P8sC1wQE""
+}
+","{""case_id"": ""CCG-0352"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""पिछले दो तय दिनों पर कचरे की गाड़ी नहीं आई। बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-06""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report states that waste collection has been missed for two days, causing refuse to accumulate at the pickup site."", ""urgency_evidence"": ""बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं""}], ""summary_issue_id"": ""I1""}"
+CCG-0352,v3,1,2026-12-04T05:33:41+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,cd582fecd2a9e5256e792811ad02c3935ddd626f2a5984ecc4c09d311cca57b9,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1520,5357,217,,1799,5574,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0352\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""पिछले दो तय दिनों पर कचरे की गाड़ी नहीं आई\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-06\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""कचरा उठाने की गाड़ी के दो बार नहीं आने से कूड़े के थैले जमा हो रहे हैं।\"",\n      \""urgency_evidence\"": \""बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3saItFpEQDVufpoSY6D7G1Msg62qE6dhUAJsimh7ussY+pxVYCuUJPkctYO+TUmd7mJtesxB8kZIvGLVkEuhMXpTipHFgxuj16/TR+vVptx3u/bG9HuHVJ1iQs0duzLv/NrCxa5BZsTYannH8ghl2Fp5oyQbXWRLc0Q2p6LNtIFNkyZB8trJ2xlOTHfU5IXu+gbP9pSFomRgUEJt1j8i5lMUi+OAThZRtQczGM19sXG""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5357,
+    ""candidatesTokenCount"": 217,
+    ""totalTokenCount"": 5574,
+    ""cachedContentTokenCount"": 1799,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5357
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1799
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""tFASa9eoFNn-4-EPpLidQA""
+}
+","{""case_id"": ""CCG-0352"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""पिछले दो तय दिनों पर कचरे की गाड़ी नहीं आई"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-06""]}, ""urgency"": ""medium"", ""urgency_reason"": ""कचरा उठाने की गाड़ी के दो बार नहीं आने से कूड़े के थैले जमा हो रहे हैं।"", ""urgency_evidence"": ""बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं""}], ""summary_issue_id"": ""I1""}"
+CCG-0352,v1,1,2026-12-04T05:33:47+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,cd582fecd2a9e5256e792811ad02c3935ddd626f2a5984ecc4c09d311cca57b9,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,2375,3445,208,,,3653,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0352\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""missed_waste_collection\"",\n      \""issue_evidence\"": \""पिछले दो तय दिनों पर कचरे की गाड़ी नहीं आई\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-02\"",\n        \""evidence\"": [\n          \""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-06\""\n        ]\n      },\n      \""urgency\"": \""medium\"",\n      \""urgency_reason\"": \""The report indicates two consecutive missed pickups leading to an accumulation of waste.\"",\n      \""urgency_evidence\"": \""बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3t8FixfjAlXRaDgYXqcOd1BE1IxOuaz22RHOgvaTTXVEPDffZUHcaj8Nw8ej5yI5PA8PjHUefHzr8iPDILF6Xk9euKdeXRhldvWgWh+3yYV9rxlZsBgKFT0ML/zwd7t0SzitCyvSEKmFq9SBXfLDekrtMLkPNj7+92/gEruX5OdXhKLoVbbTNMdg3JFpqWerHBBXiufw1Br4Vhk0A80vQXNT6gTOq8kYMJjLYWcdfoX""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3445,
+    ""candidatesTokenCount"": 208,
+    ""totalTokenCount"": 3653,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3445
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""uVASa5WWFJ2zg8UP9Zz14Qw""
+}
+","{""case_id"": ""CCG-0352"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""missed_waste_collection"", ""issue_evidence"": ""पिछले दो तय दिनों पर कचरे की गाड़ी नहीं आई"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-02"", ""evidence"": [""पायलट वार्ड CW-02 के काल्पनिक स्थल CC-06""]}, ""urgency"": ""medium"", ""urgency_reason"": ""The report indicates two consecutive missed pickups leading to an accumulation of waste."", ""urgency_evidence"": ""बँधी हुई थैलियाँ जमा करने की जगह पर बढ़ती जा रही हैं""}], ""summary_issue_id"": ""I1""}"
+CCG-0241,v3,1,2026-12-04T05:33:51+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,cac3501c8f14cf93fd108cda6ce34196399da6192ad51d3010bac3bce0cc5970,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1487,5348,190,,1798,5538,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0241\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""few wrappres in one corner\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""A few wrappers are confined to one corner and the walking path remains clear.\"",\n      \""urgency_evidence\"": \""the walking path is clear\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3u0byEj8v1WmZ7ngFgn0KW/9lXb97pr6qzxCABJEyJhsEIqf3rGBiqkfPIVNhZVPT6HCOnD1Q1Lr+UeYG4ewWaLb5WyzJb2LJASK+wRzEDi7hk9qjiOHd+2lAvxawI3HDoPLp+jtwMcmM7Znug7KiStaL+kTh5D6ZnL+vX0IOOvIwrRL3anvnpT5pRHbkIvu/ltAQOPdcMojhIIUFzgnRCgJeMrzNwY3wGb5MKoi7Fu""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5348,
+    ""candidatesTokenCount"": 190,
+    ""totalTokenCount"": 5538,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5348
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""vlASa922FO3h694P3pCggAM""
+}
+","{""case_id"": ""CCG-0241"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""few wrappres in one corner"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""mock site CC-01 in pilot ward CW-04""]}, ""urgency"": ""low"", ""urgency_reason"": ""A few wrappers are confined to one corner and the walking path remains clear."", ""urgency_evidence"": ""the walking path is clear""}], ""summary_issue_id"": ""I1""}"
+CCG-0241,v1,1,2026-12-04T05:33:56+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,cac3501c8f14cf93fd108cda6ce34196399da6192ad51d3010bac3bce0cc5970,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1569,3436,215,,1684,3651,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0241\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""few wrappres in one corner\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report describes a few wrappers in a single corner with no obstruction to the walking path.\"",\n      \""urgency_evidence\"": \""few wrappres in one corner at mock site CC-01 in pilot ward CW-04; the walking path is clear\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3uC3RPQDJ1++nfAADa20Ejx70zOPIHzNvKAn6lmOxuPl/ww5yTiCzjKNW/7QJteG/HwBxAfKLGOrj1cuyfoWyAgkmCio607kcqfdmPHi9YHcCE3Km5gA6tlktwA1zSxe/uQjvQCidm8BrzYaEuqogTdnwtXVB1Mc8sXFhloT2QQJzu3ScooWR43jaTCzic45A4Lgns/rlAjKsRl0Ys/ZvlgccZ8Qilky0DRFP8dGONj""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3436,
+    ""candidatesTokenCount"": 215,
+    ""totalTokenCount"": 3651,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3436
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""w1ASa7vFIPLYz7sPm-elkAk""
+}
+","{""case_id"": ""CCG-0241"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""few wrappres in one corner"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""mock site CC-01 in pilot ward CW-04""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a few wrappers in a single corner with no obstruction to the walking path."", ""urgency_evidence"": ""few wrappres in one corner at mock site CC-01 in pilot ward CW-04; the walking path is clear""}], ""summary_issue_id"": ""I1""}"
+CCG-0241,v2,1,2026-12-04T05:34:01+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,cac3501c8f14cf93fd108cda6ce34196399da6192ad51d3010bac3bce0cc5970,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1523,3610,221,,1699,3831,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0241\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""street_cleanliness\"",\n      \""issue_evidence\"": \""few wrappres in one corner at mock site CC-01 in pilot ward CW-04; the walking path is clear\"",\n      \""location\"": {\n        \""status\"": \""dispatchable\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""mock site CC-01 in pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""low\"",\n      \""urgency_reason\"": \""The report describes a minor accumulation of litter in one corner with the walking path remaining clear.\"",\n      \""urgency_evidence\"": \""few wrappres in one corner, the walking path is clear\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3uyWT262lCvo0Whc3Qi0jtMqWtQroi98F+W5FHzjITUHGXU/3UOmcmV5NZ8sUwRCEdk/IxsuIJQI0kO5+ilwfpuunrIXE9WepirvMSOG1UkTMfZvzVt0S5oTBCLthFROWZkM7vXAUflf/BIVEG/5KFBCQfx3LfHIV5siyuF5yxhtWbq0ICBDp23uzo+Tn6Npqfe0r18y+GQTnwBHD0nrH/txzCb2Q/6BZhiYv8+JE4k""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3610,
+    ""candidatesTokenCount"": 221,
+    ""totalTokenCount"": 3831,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3610
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""yFASa7-VFJrh694Pr4zysQk""
+}
+","{""case_id"": ""CCG-0241"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""street_cleanliness"", ""issue_evidence"": ""few wrappres in one corner at mock site CC-01 in pilot ward CW-04; the walking path is clear"", ""location"": {""status"": ""dispatchable"", ""ward"": ""CW-04"", ""evidence"": [""mock site CC-01 in pilot ward CW-04""]}, ""urgency"": ""low"", ""urgency_reason"": ""The report describes a minor accumulation of litter in one corner with the walking path remaining clear."", ""urgency_evidence"": ""few wrappres in one corner, the walking path is clear""}], ""summary_issue_id"": ""I1""}"
+CCG-0090,v3,1,2026-12-04T05:34:06+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,552f2bf74916adbfa668719dc9fd364544fdfde4dc5c72249aa2845ff4391280,e17441100112e64ffb50fac2a5efb8568f0cdf8588a6449a655ef5e308ac2197,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1353,5347,196,,1798,5543,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0090\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""sewer_overflow_or_blockage\"",\n      \""issue_evidence\"": \""a person has fallen into an open sewer manhole\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""The report indicates a person is trapped in an open sewer manhole and requesting immediate assistance.\"",\n      \""urgency_evidence\"": \""is shouting for help right now\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3tiVjvKqi03LtlBqin0XOXcXClwVSsYpnMpZugw/celfyzl0d/5saS7O2CN+vdCptYSTWAdRuHupEiudQmLHQNm5QuLSo4/6JVJ3go2VGxC2qXzK8zI8pP6FXJ6544Ms5ICqgPFoZrZ9vQQjoCkRROv6gE7oT/winU2HLtr2dIsX6/gEbJpieOSNCadmE72zMaT02mobrdyHhJYgKCd8KQf/kzqaI8IXFVru/yGe5n/""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 5347,
+    ""candidatesTokenCount"": 196,
+    ""totalTokenCount"": 5543,
+    ""cachedContentTokenCount"": 1798,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 5347
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1798
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""zVASa9LiFPiD3LUP8ZfQ4Q8""
+}
+","{""case_id"": ""CCG-0090"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""a person has fallen into an open sewer manhole"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report indicates a person is trapped in an open sewer manhole and requesting immediate assistance."", ""urgency_evidence"": ""is shouting for help right now""}], ""summary_issue_id"": ""I1""}"
+CCG-0090,v2,1,2026-12-04T05:34:11+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,0fd72a7849bdb933d91ee5471ab630308dcc3c7a7a394284806a185c10a571d5,e17441100112e64ffb50fac2a5efb8568f0cdf8588a6449a655ef5e308ac2197,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1409,3609,166,,1699,3775,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\""case_id\"": \""CCG-0090\"", \""issues\"": [{\""issue_id\"": \""I1\"", \""category_code\"": \""sewer_overflow_or_blockage\"", \""issue_evidence\"": \""a person has fallen into an open sewer manhole and is shouting for help right now\"", \""location\"": {\""status\"": \""ward_only\"", \""ward\"": \""CW-04\"", \""evidence\"": [\""Somewhere in pilot ward CW-04\""]}, \""urgency\"": \""critical\"", \""urgency_reason\"": \""The report describes a person in an open sewer manhole calling for help now.\"", \""urgency_evidence\"": \""a person has fallen into an open sewer manhole and is shouting for help right now\""}], \""summary_issue_id\"": \""I1\""}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3v2ZSs5bEx2Qa33R7Og7vsulYEJRBHUO1sWHiNEVrFRvs7pKLA/SjSQsM59WUUGYibX6m/aKCNsdeGlhoWxhkG+wv0/4TS+i/27q1IBNaDmiQUzL9op67kttWl9Sn4DHnnSoXaI5XhrCTvevtv7mmHb2xygmL3Cxx8xP+Pl0g7OF9dRlowDWmqASO5IE5tT4iDBcxBVLaOkO7ulgVICbpl+ZlemPxkU+h+msEagDw6e""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3609,
+    ""candidatesTokenCount"": 166,
+    ""totalTokenCount"": 3775,
+    ""cachedContentTokenCount"": 1699,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3609
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1699
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""0lASa6TdFLX_z7sPteveyQs""
+}
+","{""case_id"": ""CCG-0090"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""a person has fallen into an open sewer manhole and is shouting for help right now"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""Somewhere in pilot ward CW-04""]}, ""urgency"": ""critical"", ""urgency_reason"": ""The report describes a person in an open sewer manhole calling for help now."", ""urgency_evidence"": ""a person has fallen into an open sewer manhole and is shouting for help right now""}], ""summary_issue_id"": ""I1""}"
+CCG-0090,v1,1,2026-12-04T05:34:16+00:00,gemini-3.1-flash-lite,gemini-3.1-flash-lite,MINIMAL,3eb1d6f348c54996bee8fc271397eb7e4b45d416e3a6fa5ffeffbd146960256e,e17441100112e64ffb50fac2a5efb8568f0cdf8588a6449a655ef5e308ac2197,74c3990714a7bfadd7247989a9c5c4ebdb8a9f8011e29aeb87c773a6ac035dbf,ok,200,,1466,3435,213,,1684,3648,"{
+  ""candidates"": [
+    {
+      ""content"": {
+        ""parts"": [
+          {
+            ""text"": ""{\n  \""case_id\"": \""CCG-0090\"",\n  \""issues\"": [\n    {\n      \""issue_id\"": \""I1\"",\n      \""category_code\"": \""sewer_overflow_or_blockage\"",\n      \""issue_evidence\"": \""a person has fallen into an open sewer manhole and is shouting for help right now\"",\n      \""location\"": {\n        \""status\"": \""ward_only\"",\n        \""ward\"": \""CW-04\"",\n        \""evidence\"": [\n          \""pilot ward CW-04\""\n        ]\n      },\n      \""urgency\"": \""critical\"",\n      \""urgency_reason\"": \""A person has fallen into an open sewer manhole and is actively crying for help.\"",\n      \""urgency_evidence\"": \""a person has fallen into an open sewer manhole and is shouting for help right now\""\n    }\n  ],\n  \""summary_issue_id\"": \""I1\""\n}"",
+            ""thoughtSignature"": ""ErcBCrQBAVjVB3s4upSe9cNQF6ejrTvHUZtX//Kln6s+TF8ArOuGDQx5Ro0jRKteGw7v2AHaRb0Z1c40CWu4z2vpISg5X/C8SqQn0LUnX7DklBIaPpQgI2XOFR0gA/FGD2/TWF0JrVltzYiPrjCZ4sKJGnj7DsG1hUaWX89BgBCKdOgH0c9VFjMsblIJGiw9P5aEUptAk35zcP9qa5lSI7dkDSJqVc3ZQ7dzSlIwbR9CaqGKvIjMlm8j""
+          }
+        ],
+        ""role"": ""model""
+      },
+      ""finishReason"": ""STOP"",
+      ""index"": 0
+    }
+  ],
+  ""usageMetadata"": {
+    ""promptTokenCount"": 3435,
+    ""candidatesTokenCount"": 213,
+    ""totalTokenCount"": 3648,
+    ""cachedContentTokenCount"": 1684,
+    ""promptTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 3435
+      }
+    ],
+    ""cacheTokensDetails"": [
+      {
+        ""modality"": ""TEXT"",
+        ""tokenCount"": 1684
+      }
+    ],
+    ""serviceTier"": ""standard""
+  },
+  ""modelVersion"": ""gemini-3.1-flash-lite"",
+  ""responseId"": ""11ASa8GMGOeCg8UPyZmVoAg""
+}
+","{""case_id"": ""CCG-0090"", ""issues"": [{""issue_id"": ""I1"", ""category_code"": ""sewer_overflow_or_blockage"", ""issue_evidence"": ""a person has fallen into an open sewer manhole and is shouting for help right now"", ""location"": {""status"": ""ward_only"", ""ward"": ""CW-04"", ""evidence"": [""pilot ward CW-04""]}, ""urgency"": ""critical"", ""urgency_reason"": ""A person has fallen into an open sewer manhole and is actively crying for help."", ""urgency_evidence"": ""a person has fallen into an open sewer manhole and is shouting for help right now""}], ""summary_issue_id"": ""I1""}"

@@ -1,0 +1,3 @@
+profile,cases,model,thinking_level,provider_model_versions,category_correct,urgency_correct,department_correct,queue_correct,location_correct,json_compliant,grounded,high_or_critical_references,priority_misses,priority_misses_lower_label,priority_misses_no_grounded_result,terminal_request_failures,quality_mean_of_4,scored_uncached_attempts,cache_hits_excluded,failed_attempts,cases_with_multiple_attempts,median_request_sum_ms,p90_request_sum_ms
+fast,60,gemini-3.1-flash-lite,MINIMAL,gemini-3.1-flash-lite,60,56,60,60,60,60,60,30,1,1,0,0,4,60,0,0,0,1456.0,1990.3
+reasoning,60,gemini-3.5-flash-lite,HIGH,gemini-3.5-flash-lite,58,50,58,53,57,58,58,30,6,5,1,2,3.85,67,0,9,7,6044.0,8160.3

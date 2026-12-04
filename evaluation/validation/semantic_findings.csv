@@ -1,0 +1,7 @@
+case_id,stage,observed_phrase,correction,preventive_measure
+CCG-0054,location_urgency,A worker is trapped inside a septic tank,Report that the worker entered the tank and stopped responding. Whether the worker is trapped is unknown.,Distinguish observed condition from inferred cause and preserve immediate escalation.
+CCG-0077,location_urgency,waste is blocking a school entrance,Report that waste is spread across an entrance that children are still using.,Do not turn an exposure report into a confirmed access blockage.
+CCG-0112,location_urgency,causing an immediate health collapse,"Report a leaking drum, fumes and a nearby collapse as separate observations. Causation is unknown.",Require direct evidence before asserting a causal link between reported events.
+CCG-0314,location_urgency,identifies used syringes,Report a syringe that appeared used behind a closed fence. Confirmed use is unknown.,Preserve uncertainty modifiers in the issue and urgency reason.
+CCG-0028,location_urgency,is obstructing an entrance,Report that loose waste is spread across an entrance that children are still using.,Require evidence of actual passage obstruction before asserting blockage.
+CCG-0222,location_urgency,a used needle visible from the outside,"Report a syringe that appeared used behind a closed fence. Public access and confirmed exposure were not reported.",Preserve the uncertainty about prior use and avoid upgrading a contained hazard to confirmed exposure.

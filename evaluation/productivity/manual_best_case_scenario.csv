@@ -1,0 +1,6 @@
+scenario,evidence_type,step,assumed_seconds_per_case,cases,scenario_total_seconds
+optimistic_manual,illustrative_assumption,Read and understand the complaint,20,30,600
+optimistic_manual,illustrative_assumption,Classify extract evidence assess urgency and route,40,30,1200
+optimistic_manual,illustrative_assumption,Draft the reply and correct it,40,30,1200
+optimistic_manual,illustrative_assumption,Officer checks and approves the reply,20,30,600
+optimistic_manual,illustrative_assumption,Total,120,30,3600

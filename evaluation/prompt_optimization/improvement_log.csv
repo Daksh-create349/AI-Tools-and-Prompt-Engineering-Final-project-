@@ -1,0 +1,4 @@
+change_from_previous,version,cases,classification_correct,classification_accuracy_pct,urgency_correct,urgency_accuracy_pct,json_compliant,json_compliance_pct,mean_quality_points_of_4,timed_http_200_results,median_ms,p90_ms,total_attempts,cases_with_transport_retry,delta_vs_previous_classification_accuracy_pct,delta_vs_previous_urgency_accuracy_pct,delta_vs_previous_json_compliance_pct,delta_vs_previous_mean_quality_points_of_4,delta_vs_previous_median_ms
+Original prompt baseline,v1,18,18,100,12,66.67,18,100,4,18,5004.5,14558.9,18,0,,,,,
+Urgency rubric only,v2,18,18,100,14,77.78,18,100,3.944,18,1484.0,2501.5,18,0,0,11.11,0,-0.056,-3520.5
+Six multilingual examples only,v3,18,18,100,13,72.22,18,100,3.944,18,1423.0,1571.6,18,0,0,-5.56,0,0.0,-61.0

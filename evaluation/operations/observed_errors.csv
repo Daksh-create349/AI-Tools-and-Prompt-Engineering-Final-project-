@@ -1,0 +1,12 @@
+﻿scope,finding_type,findings
+designated_detailed,grounding_error,7
+designated_detailed,provider_failure,4
+designated_detailed,reference_disagreement,19
+designated_detailed,unsupported_narrative,2
+qa_primary,contract_error,13
+qa_primary,grounding_error,3
+qa_primary,provider_failure,5
+qa_primary,reference_disagreement,23
+qa_primary,review_flag,1
+qa_primary,software_error,2
+qa_primary,unsupported_narrative,4

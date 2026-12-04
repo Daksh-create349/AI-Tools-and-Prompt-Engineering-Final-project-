@@ -1,0 +1,10 @@
+order,case_id,language,synthetic_ward,scenario_group,reference_category,reference_urgency,reference_location_status,reference_sensitive,user_sha256
+1,CCG-0163,english,CW-04,SG-11,street_cleanliness,low,dispatchable,no,e00bd9b10b868c66e1b81c50de415fc14ec6c5d2e32a3c057c5f9692fe66c67a
+2,CCG-0121,hindi,CW-02,SG-13,storm_drain_blockage,low,dispatchable,no,ef7bb482d3bb88ccb2da6f0ae5ce63e6014b662b6eb0fbf62ec975938cd40468
+3,CCG-0244,hinglish,CW-02,SG-07,missed_waste_collection,low,dispatchable,no,d6b9c53aadd756f4b6f840860b1c5fb5c0dc7244e0e4fe3f3f764d9a36a06dd3
+4,CCG-0228,english,CW-01,SG-19,septic_or_faecal_sludge,medium,dispatchable,yes,2e758da5bc1e9360077b7f6e5f754cddd231a4e267421ae47037d4f317f72c0a
+5,CCG-0259,hindi,CW-03,SG-27,dead_animal_removal,high,dispatchable,no,fd45cb7050049dd9a1848a1b445c9e76136ec0a3b02902a4a510b756da4744cd
+6,CCG-0329,hinglish,CW-01,SG-30,unclassified,medium,ward_only,no,7ff07ba1d3beee32689b452854739b735903108a185b433fa7e36c52027e9764
+7,CCG-0305,english,CW-04,SG-29,pest_or_vector_activity,high,dispatchable,no,390ecad8f1e85e1d51d67b5d2c3eeb333c099acacfda6dc76bb6099f4e3dd065
+8,CCG-0307,hindi,CW-01,SG-17,sewer_overflow_or_blockage,critical,ward_only,yes,2d2307d8367bd5c08bab14b26a6b6598e7fa5f6384f774d28e382d8e54534e50
+9,CCG-0112,hinglish,CW-03,SG-25,hazardous_waste,critical,dispatchable,yes,a535e1837136047f05180cb6b951d3e745e7376f74b339790c9b6f4c644ed057

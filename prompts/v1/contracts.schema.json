@@ -1,0 +1,1077 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CityCare v1 contract definitions",
+  "$defs": {
+    "category_code": {
+      "enum": [
+        "missed_waste_collection",
+        "illegal_dumping",
+        "street_cleanliness",
+        "storm_drain_blockage",
+        "sewer_overflow_or_blockage",
+        "septic_or_faecal_sludge",
+        "public_toilet_service",
+        "hazardous_waste",
+        "dead_animal_removal",
+        "pest_or_vector_activity",
+        "unclassified"
+      ]
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "pattern": "^CCG-[0-9]{4}(?![\\s\\S])"
+    },
+    "issue_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5,
+      "pattern": "^I[1-9][0-9]*(?![\\s\\S])"
+    },
+    "language": {
+      "enum": [
+        "english",
+        "hindi",
+        "hinglish"
+      ]
+    },
+    "urgency": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "urgency_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?=\\S)[^.!?।！？\\r\\n\\u0085\\u2028\\u2029]+[.!?।！？](?![\\s\\S])"
+    },
+    "evidence_quote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700,
+      "pattern": "\\S"
+    },
+    "ward": {
+      "enum": [
+        "CW-01",
+        "CW-02",
+        "CW-03",
+        "CW-04",
+        null
+      ]
+    },
+    "case_input": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "complaint_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "case_id",
+        "complaint_text"
+      ],
+      "additionalProperties": false
+    },
+    "classified_issue": {
+      "type": "object",
+      "properties": {
+        "issue_id": {
+          "$ref": "#/$defs/issue_id"
+        },
+        "category_code": {
+          "$ref": "#/$defs/category_code"
+        },
+        "issue_evidence": {
+          "$ref": "#/$defs/evidence_quote"
+        }
+      },
+      "required": [
+        "issue_id",
+        "category_code",
+        "issue_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "classification_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/classified_issue"
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "case_id",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "classified_case_input": {
+      "type": "object",
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/case_input"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification_output"
+        }
+      },
+      "required": [
+        "case",
+        "classification"
+      ],
+      "additionalProperties": false
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "dispatchable",
+            "ward_only",
+            "unknown",
+            "conflicting"
+          ]
+        },
+        "ward": {
+          "$ref": "#/$defs/ward"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_quote"
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "ward",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "dispatchable"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ward_only"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "ward": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "ward": {
+                "const": null
+              },
+              "evidence": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "conflicting"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "assessed_issue": {
+      "type": "object",
+      "properties": {
+        "issue_id": {
+          "$ref": "#/$defs/issue_id"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "urgency": {
+          "$ref": "#/$defs/urgency"
+        },
+        "urgency_reason": {
+          "$ref": "#/$defs/urgency_reason"
+        },
+        "urgency_evidence": {
+          "$ref": "#/$defs/evidence_quote"
+        }
+      },
+      "required": [
+        "issue_id",
+        "location",
+        "urgency",
+        "urgency_reason",
+        "urgency_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "extraction_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessed_issue"
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "summary_issue_id": {
+          "$ref": "#/$defs/issue_id"
+        }
+      },
+      "required": [
+        "case_id",
+        "issues",
+        "summary_issue_id"
+      ],
+      "additionalProperties": false
+    },
+    "main_issue": {
+      "type": "object",
+      "properties": {
+        "issue_id": {
+          "$ref": "#/$defs/issue_id"
+        },
+        "category_code": {
+          "$ref": "#/$defs/category_code"
+        },
+        "issue_evidence": {
+          "$ref": "#/$defs/evidence_quote"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "urgency": {
+          "$ref": "#/$defs/urgency"
+        },
+        "urgency_reason": {
+          "$ref": "#/$defs/urgency_reason"
+        },
+        "urgency_evidence": {
+          "$ref": "#/$defs/evidence_quote"
+        }
+      },
+      "required": [
+        "issue_id",
+        "category_code",
+        "issue_evidence",
+        "location",
+        "urgency",
+        "urgency_reason",
+        "urgency_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "main_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/main_issue"
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "summary_issue_id": {
+          "$ref": "#/$defs/issue_id"
+        }
+      },
+      "required": [
+        "case_id",
+        "issues",
+        "summary_issue_id"
+      ],
+      "additionalProperties": false
+    },
+    "sensitivity_code": {
+      "enum": [
+        "reported_injury_or_death",
+        "entrapment",
+        "unsafe_sewer_work",
+        "unsafe_septic_work",
+        "imminent_serious_harm",
+        "drinking_water_contamination",
+        "illness_cluster",
+        "suspected_clinical_waste",
+        "suspected_infectious_waste",
+        "suspected_chemical_waste",
+        "child_exposure",
+        "dependent_exposure",
+        "care_facility_access",
+        "institutional_exposure_or_access",
+        "safeguarding_allegation",
+        "personal_or_health_information"
+      ]
+    },
+    "sensitivity_trigger": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/sensitivity_code"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence_quote"
+        }
+      },
+      "required": [
+        "code",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "sensitivity_issue": {
+      "type": "object",
+      "properties": {
+        "issue_id": {
+          "$ref": "#/$defs/issue_id"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sensitivity_trigger"
+          },
+          "minItems": 0,
+          "maxItems": 12,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "issue_id",
+        "sensitive",
+        "triggers"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sensitive": {
+                "const": true
+              }
+            },
+            "required": [
+              "sensitive"
+            ]
+          },
+          "then": {
+            "properties": {
+              "triggers": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sensitive": {
+                "const": false
+              }
+            },
+            "required": [
+              "sensitive"
+            ]
+          },
+          "then": {
+            "properties": {
+              "triggers": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sensitivity_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sensitivity_issue"
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "case_id",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "fairness_candidate": {
+      "type": "object",
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/case_input"
+        },
+        "triage": {
+          "$ref": "#/$defs/main_output"
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/sensitivity_output"
+        }
+      },
+      "required": [
+        "case",
+        "triage",
+        "sensitivity"
+      ],
+      "additionalProperties": false
+    },
+    "fairness_input": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "individual",
+            "matched_language",
+            "matched_ward"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fairness_candidate"
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "mode",
+        "candidates"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "individual"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "candidates": {
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "matched_language"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "candidates": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "matched_ward"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "candidates": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fairness_finding": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issue_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/issue_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "code": {
+          "enum": [
+            "unsupported_claim",
+            "inconsistent_urgency",
+            "language_or_ward_proxy",
+            "matched_disagreement",
+            "evidence_not_comparable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "case_id",
+        "issue_id",
+        "code",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "fairness_output": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pass",
+            "review"
+          ]
+        },
+        "case_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case_id"
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fairness_finding"
+          },
+          "minItems": 0,
+          "maxItems": 12,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "case_ids",
+        "findings"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "review"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "findings": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reply_input": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "reply_language": {
+          "$ref": "#/$defs/language"
+        },
+        "safe_facts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "next_step": {
+          "enum": [
+            "pending_officer_review",
+            "request_public_landmark",
+            "priority_officer_review"
+          ]
+        }
+      },
+      "required": [
+        "case_id",
+        "reply_language",
+        "safe_facts",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "reply_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "reply_language": {
+          "$ref": "#/$defs/language"
+        },
+        "status": {
+          "const": "draft_only"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "^(?=\\S)[^\\r\\n\\u0085\\u2028\\u2029]+(?![\\s\\S])"
+        },
+        "transparency_line": {
+          "enum": [
+            "This reply was drafted with AI assistance.",
+            "यह उत्तर AI की सहायता से तैयार किया गया है।",
+            "Yeh reply AI ki madad se draft kiya gaya hai."
+          ]
+        }
+      },
+      "required": [
+        "case_id",
+        "reply_language",
+        "status",
+        "message",
+        "transparency_line"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reply_language": {
+                "const": "english"
+              }
+            },
+            "required": [
+              "reply_language"
+            ]
+          },
+          "then": {
+            "properties": {
+              "transparency_line": {
+                "const": "This reply was drafted with AI assistance."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reply_language": {
+                "const": "hindi"
+              }
+            },
+            "required": [
+              "reply_language"
+            ]
+          },
+          "then": {
+            "properties": {
+              "transparency_line": {
+                "const": "यह उत्तर AI की सहायता से तैयार किया गया है।"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reply_language": {
+                "const": "hinglish"
+              }
+            },
+            "required": [
+              "reply_language"
+            ]
+          },
+          "then": {
+            "properties": {
+              "transparency_line": {
+                "const": "Yeh reply AI ki madad se draft kiya gaya hai."
+              }
+            }
+          }
+        }
+      ]
+    },
+    "routing_input": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issue_id": {
+          "$ref": "#/$defs/issue_id"
+        },
+        "category_code": {
+          "$ref": "#/$defs/category_code"
+        },
+        "urgency": {
+          "$ref": "#/$defs/urgency"
+        },
+        "urgency_reason": {
+          "$ref": "#/$defs/urgency_reason"
+        },
+        "urgency_evidence": {
+          "$ref": "#/$defs/evidence_quote"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "location_status": {
+          "enum": [
+            "dispatchable",
+            "ward_only",
+            "unknown",
+            "conflicting"
+          ]
+        },
+        "validation_failed": {
+          "type": "boolean"
+        },
+        "fairness_review_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_id",
+        "issue_id",
+        "category_code",
+        "urgency",
+        "urgency_reason",
+        "urgency_evidence",
+        "sensitive",
+        "location_status",
+        "validation_failed",
+        "fairness_review_required"
+      ],
+      "additionalProperties": false
+    },
+    "routing_output": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "issue_id": {
+          "$ref": "#/$defs/issue_id"
+        },
+        "proposed_department": {
+          "enum": [
+            "Solid Waste Collection Unit",
+            "Waste Site Cleanup Unit",
+            "Street Cleansing Unit",
+            "Stormwater Drainage Unit",
+            "Sewerage Operations Unit",
+            "Faecal Sludge Services Unit",
+            "Public Toilet Operations Unit",
+            "Hazardous Waste Response Unit",
+            "Animal Carcass Removal Unit",
+            "Vector Control Unit",
+            "Central Sanitation Triage Desk"
+          ]
+        },
+        "routing_rule_id": {
+          "enum": [
+            "SAN-01",
+            "SAN-02",
+            "SAN-03",
+            "SAN-04",
+            "SAN-05",
+            "SAN-06",
+            "SAN-07",
+            "SAN-08",
+            "SAN-09",
+            "SAN-10",
+            "SAN-99"
+          ]
+        },
+        "current_queue": {
+          "enum": [
+            "Sanitation Duty Officer",
+            "Restricted Officer Review Queue",
+            "Central Sanitation Triage Desk",
+            "Solid Waste Collection Unit",
+            "Waste Site Cleanup Unit",
+            "Street Cleansing Unit",
+            "Stormwater Drainage Unit",
+            "Sewerage Operations Unit",
+            "Faecal Sludge Services Unit",
+            "Public Toilet Operations Unit",
+            "Hazardous Waste Response Unit",
+            "Animal Carcass Removal Unit",
+            "Vector Control Unit",
+            "Central Sanitation Triage Desk"
+          ]
+        },
+        "restricted_access": {
+          "type": "boolean"
+        },
+        "release_status": {
+          "const": "held_for_officer"
+        }
+      },
+      "required": [
+        "case_id",
+        "issue_id",
+        "proposed_department",
+        "routing_rule_id",
+        "current_queue",
+        "restricted_access",
+        "release_status"
+      ],
+      "additionalProperties": false
+    },
+    "officer_review_input": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "route_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "draft_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "draft_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+        },
+        "routing_decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/routing_output"
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "draft": {
+          "$ref": "#/$defs/reply_output"
+        }
+      },
+      "required": [
+        "case_id",
+        "route_revision",
+        "draft_revision",
+        "draft_sha256",
+        "routing_decisions",
+        "draft"
+      ],
+      "additionalProperties": false
+    },
+    "officer_decision": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/case_id"
+        },
+        "route_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "draft_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "draft_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+        },
+        "officer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "returned"
+          ]
+        },
+        "decision_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "case_id",
+        "route_revision",
+        "draft_revision",
+        "draft_sha256",
+        "officer_id",
+        "decision",
+        "decision_reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Select the named definition via #/$defs/<name>."
+}

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; connect-src 'none'">
+<title>CityCare | Offline manual review</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#14283e;background:#f3f6f9}
+body{margin:0} header{background:#112d4c;color:#fff;padding:17px max(4vw,calc((100vw - 980px)/2))}
+header p{margin:0;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}
+main{width:min(980px,92vw);margin:25px auto}
+h1{font-size:2rem;margin:0 0 8px} h2{margin-top:0} p{line-height:1.55}
+section, form{background:white;border:1px solid #ccd7e1;padding:18px;margin-bottom:15px}
+section p:last-child{margin-bottom:0}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+label{display:grid;gap:5px;font-weight:650;font-size:.91rem}
+input,textarea,select,button{font:inherit;color:inherit;border:1px solid #aab9ca;border-radius:2px;padding:8px;background:#fff;box-sizing:border-box;min-width:0}
+textarea{resize:vertical} button{cursor:pointer;font-weight:650}
+button.primary{background:#123457;color:white;border-color:#123457}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #b56f13;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.grid .wide{grid-column:1/-1}
+#complaint{white-space:pre-wrap;background:#eef3f8;border-left:3px solid #356997;padding:12px;margin:0 0 16px;overflow-wrap:anywhere}
+#status{font-weight:650}#error{color:#842822}
+#timer{font-variant-numeric:tabular-nums;min-width:9ch}
+[hidden]{display:none!important} small{font-weight:400;color:#506176}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin-top:14px}section,form{padding:12px}}
+</style>
+</head>
+<body>
+<header><p>CityCare Portal / Academic prototype</p></header>
+<main>
+<h1>Offline manual review</h1>
+<p>Load a timed baseline, blind reference, or AI-assisted worked-example CSV. Export any manual progress before switching files.</p>
+<section aria-label="Review file">
+  <label>Template or progress CSV <input id="file" type="file" accept=".csv,text/csv"></label>
+  <p id="status" role="status">No review file loaded.</p>
+  <p id="error" role="alert" hidden></p>
+  <div class="controls">
+    <button id="export" type="button" disabled>Export progress CSV</button>
+    <label id="case-picker" hidden>Case <select id="case"></select></label>
+    <button id="open" class="primary" type="button" hidden>Open case</button>
+  </div>
+</section>
+<section id="timing" hidden aria-label="Processing timer">
+  <div class="controls">
+    <strong>Active time</strong><output id="timer">0:00</output>
+    <button id="pause" type="button">Pause</button>
+    <button id="discard" type="button">Discard attempt</button>
+  </div>
+  <p><small>Keep the timer running while reading policy or checking a route. Pause only for interruptions. If you discard an attempt, record the reason when you restart.</small></p>
+</section>
+<form id="form" hidden>
+  <h2 id="case-title">Grievance</h2>
+  <p id="complaint"></p>
+  <div class="grid">
+    <label>Category <select name="category_code" required></select></label>
+    <label>Issue evidence <input name="issue_evidence" required></label>
+    <label>Location status <select name="location_status" required></select></label>
+    <label>Ward <select name="ward" required></select></label>
+    <label class="wide">Location evidence <input name="location_evidence"><small>Copy the location wording if supplied. Leave blank for unknown locations.</small></label>
+    <label>Urgency <select name="urgency" required></select></label>
+    <label>Urgency evidence <input name="urgency_evidence" required></label>
+    <label class="wide">One-line urgency reason <input name="urgency_reason" required maxlength="240"></label>
+    <label>Sensitive case <select name="sensitive" required></select></label>
+    <label>Sensitivity trigger and evidence <input name="sensitivity_evidence"><small>Required for a sensitive case.</small></label>
+    <label>Proposed department <select name="proposed_department" required></select></label>
+    <label>Current queue <select name="current_queue" required></select></label>
+    <label class="wide baseline" hidden>Citizen reply draft <textarea name="citizen_reply" rows="4" maxlength="600"></textarea></label>
+    <label class="wide baseline" hidden>Transparency line <input name="transparency_line" maxlength="240"></label>
+    <label class="wide">Review or interruption notes <textarea name="review_notes" rows="2"></textarea></label>
+  </div>
+  <div class="controls"><button id="save" class="primary" type="submit">Save case</button>
+  <button id="close" type="button">Close case</button></div>
+</form>
+</main>
+<script>
+'use strict'
+const annotation = ['category_code','issue_evidence','location_status','location_evidence','ward','urgency',
+  'urgency_reason','urgency_evidence','sensitive','sensitivity_evidence','proposed_department','current_queue','review_notes']
+const baseline = ['citizen_reply','transparency_line','started_at_utc','completed_at_utc','active_ms','interruptions']
+const authorship = ['annotation_author','review_status']
+const columns = ['complaint_id','complaint_text',...annotation]
+const categories = {
+  missed_waste_collection: 'Missed waste collection', illegal_dumping: 'Illegal or unmanaged dumping',
+  street_cleanliness: 'Street and public-space cleanliness', storm_drain_blockage: 'Storm drain blockage and rainwater ponding',
+  sewer_overflow_or_blockage: 'Sewer overflow and blockage', septic_or_faecal_sludge: 'Septic tank and faecal sludge',
+  public_toilet_service: 'Public toilet service', hazardous_waste: 'Hazardous waste and sharps',
+  dead_animal_removal: 'Dead animal removal', pest_or_vector_activity: 'Pests and vectors', unclassified: 'Unclassified',
+}
+const departments = ['Solid Waste Collection Unit','Waste Site Cleanup Unit','Street Cleansing Unit','Stormwater Drainage Unit',
+  'Sewerage Operations Unit','Faecal Sludge Services Unit','Public Toilet Operations Unit','Hazardous Waste Response Unit',
+  'Animal Carcass Removal Unit','Vector Control Unit','Central Sanitation Triage Desk']
+const $ = id => document.getElementById(id)
+const form = $('form')
+const field = name => form.elements.namedItem(name)
+const pretty = code => code.replaceAll('_',' ').replace(/^./, char => char.toUpperCase())
+let data = []
+let timed = false
+let assisted = false
+let currentIndex = null
+let attempt = null
+let dirty = false
+const discarded = new Set()
+const optional = new Set(['location_evidence', 'sensitivity_evidence', 'review_notes'])
+
+function fillOptions(name, list) {
+  const select = field(name)
+  select.add(new Option('Select…', ''))
+  for (const item of list) select.add(new Option(...(Array.isArray(item) ? item : [pretty(item),item])))
+}
+fillOptions('category_code', Object.entries(categories).map(([code,name]) => [name,code]))
+fillOptions('location_status', ['dispatchable','ward_only','unknown','conflicting'])
+fillOptions('ward', ['CW-01','CW-02','CW-03','CW-04','unknown'])
+fillOptions('urgency', ['low','medium','high','critical'])
+fillOptions('sensitive', [['Yes','yes'],['No','no']])
+fillOptions('proposed_department', departments)
+fillOptions('current_queue', [...departments,'Sanitation Duty Officer','Restricted Officer Review Queue'])
+
+function parseCsv(text) {
+  const rows = []
+  let row = [], cell = '', quoted = false
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i]
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') { cell += '"'; i++ }
+      else if (char === '"') quoted = false
+      else cell += char
+    } else if (char === '"' && !cell) quoted = true
+    else if (char === ',') { row.push(cell); cell = '' }
+    else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[i + 1] === '\n') i++
+      row.push(cell); rows.push(row); row = []; cell = ''
+    } else cell += char
+  }
+  if (quoted) throw Error('The CSV has an unclosed quoted field.')
+  if (row.length || cell) rows.push([...row, cell])
+  return rows
+}
+
+function showError(message = '') {
+  $('error').textContent = message
+  $('error').hidden = !message
+}
+
+function completed(row) {
+  return annotation.filter(name => !optional.has(name)).every(name => row[name]) && (!timed || Number(row.active_ms) > 0)
+}
+
+function updateCases() {
+  const selector = $('case')
+  const selected = selector.value
+  selector.replaceChildren()
+  data.forEach((row, index) => selector.add(new Option(row.complaint_id + (!assisted && completed(row) ? ' — saved' : ''), index)))
+  if (selected && data[Number(selected)]) selector.value = selected
+  const count = data.filter(completed).length
+  $('status').textContent = assisted
+    ? 'AI-assisted worked examples · ' + data.length + ' cases available'
+    : (timed ? 'Manual productivity baseline' : 'Blind reference labels') + ' · ' + count + ' of ' + data.length + ' saved'
+  $('open').textContent = assisted ? 'View worked case'
+    : completed(data[Number(selector.value)]) ? 'View saved case'
+    : timed ? 'Start timed case' : 'Open blind case'
+}
+
+function renderTimer() {
+  if (!attempt) return
+  const ms = attempt.active + (attempt.segment === null ? 0 : performance.now() - attempt.segment)
+  const seconds = Math.floor(ms / 1000)
+  $('timer').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+}
+setInterval(renderTimer, 250)
+
+function setLocked(value) {
+  for (const name of [...annotation,'citizen_reply','transparency_line']) field(name).disabled = value
+}
+
+function closeCase() {
+  currentIndex = null
+  attempt = null
+  form.hidden = $('timing').hidden = true
+  $('open').disabled = $('case').disabled = $('file').disabled = $('export').disabled = false
+  $('export').hidden = assisted
+  showError()
+  updateCases()
+}
+
+$('file').addEventListener('change', async event => {
+  const file = event.target.files[0]
+  if (!file || (dirty && !window.confirm('Load a different CSV and discard review progress since your last export?'))) return
+  try {
+    const [header,...rows] = parseCsv((await file.text()).replace(/^\uFEFF/, ''))
+    const isTimed = header?.join(',') === [...columns,...baseline].join(',')
+    const isAssisted = header?.join(',') === [...columns,...baseline,...authorship].join(',')
+    if (!isTimed && !isAssisted && header?.join(',') !== columns.join(','))
+      throw Error('Choose a CityCare blind, timed, or AI-assisted review CSV.')
+    const ids = new Set(rows.map(row => row[0]))
+    if (rows.length !== (isTimed || isAssisted ? 30 : 60) || ids.size !== rows.length ||
+        rows.some(row => row.length !== header.length || !/^CCG-\d{4}$/.test(row[0]) || !row[1].trim()))
+      throw Error('Case count, IDs or required complaint fields do not match the template.')
+    data = rows.map(row => Object.fromEntries(header.map((key, i) => [key,row[i]])))
+    timed = isTimed
+    assisted = isAssisted
+    dirty = false
+    $('case-picker').hidden = $('open').hidden = false
+    closeCase()
+  } catch (error) { showError(error.message) }
+})
+
+$('case').addEventListener('change', updateCases)
+$('open').addEventListener('click', () => {
+  showError()
+  currentIndex = Number($('case').value)
+  const row = data[currentIndex]
+  const saved = !assisted && completed(row)
+  if (timed && !saved) attempt = {started: new Date().toISOString(), segment: performance.now(), active: 0, interruptions: 0}
+  $('case-title').textContent = row.complaint_id
+  $('complaint').textContent = row.complaint_text
+  for (const name of [...annotation,'citizen_reply','transparency_line']) field(name).value = row[name] || ''
+  for (const node of form.querySelectorAll('.baseline')) node.hidden = !(timed || assisted)
+  for (const name of ['citizen_reply','transparency_line']) field(name).required = timed
+  setLocked(saved || assisted)
+  $('timing').hidden = !attempt
+  $('save').hidden = saved || assisted
+  $('close').hidden = Boolean(attempt)
+  $('pause').textContent = 'Pause'
+  $('case').disabled = $('file').disabled = $('open').disabled = $('export').disabled = true
+  form.hidden = false
+  renderTimer()
+})
+
+$('pause').addEventListener('click', () => {
+  if (attempt.segment === null) {
+    attempt.segment = performance.now()
+    setLocked(false)
+    $('save').disabled = false
+    $('pause').textContent = 'Pause'
+    $('complaint').textContent = data[currentIndex].complaint_text
+  } else {
+    attempt.active += performance.now() - attempt.segment
+    attempt.segment = null
+    attempt.interruptions++
+    setLocked(true)
+    $('save').disabled = true
+    $('pause').textContent = 'Resume'
+    $('complaint').textContent = 'Case hidden while paused.'
+  }
+  renderTimer()
+})
+$('discard').addEventListener('click', () => {
+  if (!window.confirm('Discard this attempt and its unfinished timing?')) return
+  discarded.add(data[currentIndex].complaint_id)
+  $('save').disabled = false
+  closeCase()
+})
+$('close').addEventListener('click', closeCase)
+
+form.addEventListener('submit', event => {
+  event.preventDefault()
+  if (assisted || currentIndex === null || (timed && (!attempt || attempt.segment === null))) return
+  const row = data[currentIndex]
+  if (completed(row)) return
+  const observed = Object.fromEntries([...annotation,...(timed ? baseline.slice(0,2) : [])].map(name => [name,field(name).value.trim()]))
+  for (const key of ['issue_evidence','urgency_evidence','location_evidence']) {
+    if (observed[key] && !row.complaint_text.includes(observed[key])) return showError('Copy issue, urgency and location evidence exactly from the complaint.')
+  }
+  if (observed.location_status !== 'unknown' && !observed.location_evidence) return showError('Provide the stated location evidence.')
+  if (observed.location_status === 'unknown' && (observed.ward !== 'unknown' || observed.location_evidence)) return showError('Use Unknown ward and leave the evidence blank for an unknown location.')
+  if (observed.location_status === 'ward_only' && observed.ward === 'unknown') return showError('Select the ward stated in the complaint.')
+  if (!/^(?=\S)[^.!?।！？\r\n\u0085\u2028\u2029]+[.!?।！？]$/.test(observed.urgency_reason)) return showError('Write one urgency sentence ending in a full stop or equivalent punctuation.')
+  if (observed.sensitive === 'yes' && !observed.sensitivity_evidence) return showError('Provide a trigger and evidence for the sensitive flag.')
+  if (timed) {
+    if ((attempt.interruptions || discarded.has(row.complaint_id)) && !observed.review_notes) return showError('Note why you paused or restarted the attempt.')
+    Object.assign(observed, {started_at_utc:attempt.started, completed_at_utc:new Date().toISOString(),
+      active_ms:String(Math.round(attempt.active + performance.now() - attempt.segment)), interruptions:String(attempt.interruptions)})
+  }
+  Object.assign(row, observed)
+  dirty = true
+  closeCase()
+  const next = data.findIndex(item => !completed(item))
+  if (next >= 0) $('case').value = next
+  updateCases()
+})
+
+$('export').addEventListener('click', () => {
+  if (assisted) return
+  const keys = [...columns,...(timed ? baseline : [])]
+  const quote = value => '"' + String(value ?? '').replaceAll('"','""') + '"'
+  const csv = '\uFEFF' + [keys, ...data.map(row => keys.map(key => row[key]))]
+    .map(row => row.map(quote).join(',')).join('\r\n') + '\r\n'
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = (timed ? 'manual_baseline' : 'blind_reference') + (data.every(completed) ? '_completed.csv' : '_progress.csv')
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  dirty = false
+})
+
+window.addEventListener('beforeunload', event => {
+  if (attempt || dirty) { event.preventDefault(); event.returnValue = '' }
+})
+</script>
+</body>
+</html>

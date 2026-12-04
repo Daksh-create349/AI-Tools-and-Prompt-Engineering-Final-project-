@@ -1,0 +1,9 @@
+metric,matched_cases,fast_higher,reasoning_higher,same_score
+category_correct,60,2,0,58
+urgency_correct,60,7,1,52
+department_correct,60,2,0,58
+queue_correct,60,7,0,53
+location_correct,60,3,0,57
+json_compliant,60,2,0,58
+grounded,60,2,0,58
+quality_points,60,3,0,57

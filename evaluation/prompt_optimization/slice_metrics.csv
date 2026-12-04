@@ -1,0 +1,7 @@
+slice,version,cases,classification_correct,classification_accuracy_pct,urgency_correct,urgency_accuracy_pct,json_compliant,json_compliance_pct,mean_quality_points_of_4,timed_http_200_results,median_ms,p90_ms,total_attempts,cases_with_transport_retry
+families_absent_from_examples,v1,6,6,100,0,0,6,100,4,6,6528.0,13452.5,6,0
+families_shared_with_examples,v1,12,12,100,12,100,12,100,4,12,3338.5,13615.2,12,0
+families_absent_from_examples,v2,6,6,100,2,33.33,6,100,4,6,1594.5,2302.0,6,0
+families_shared_with_examples,v2,12,12,100,12,100,12,100,3.917,12,1432.0,2306.2,12,0
+families_absent_from_examples,v3,6,6,100,1,16.67,6,100,3.833,6,1422.5,1583.0,6,0
+families_shared_with_examples,v3,12,12,100,12,100,12,100,4,12,1423.0,1519.3,12,0

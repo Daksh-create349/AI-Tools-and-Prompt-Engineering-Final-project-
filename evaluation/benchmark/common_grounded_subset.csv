@@ -1,0 +1,3 @@
+profile,cases,category_correct,urgency_correct,department_correct,queue_correct,location_correct,json_compliant,grounded,priority_misses,quality_mean_of_4
+fast,58,58,54,58,58,58,58,58,1,4
+reasoning,58,58,50,58,53,57,58,58,5,3.983

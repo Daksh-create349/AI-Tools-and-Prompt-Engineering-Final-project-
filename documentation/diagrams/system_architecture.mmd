@@ -1,0 +1,56 @@
+---
+title: "CityCare system architecture"
+config:
+  theme: base
+  look: classic
+  layout: dagre
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  flowchart:
+    curve: linear
+    nodeSpacing: 25
+    rankSpacing: 28
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "16px"
+    textColor: "#111111"
+    lineColor: "#333333"
+    edgeLabelBackground: "#ffffff"
+    clusterBkg: "#ffffff"
+    clusterBorder: "#777777"
+---
+flowchart TB
+    accTitle: CityCare system architecture
+    accDescr: The resident portal and officer workspace interact with FastAPI. The pipeline sends synthetic inputs to the model gateway. SQLite holds the versioned ticket and approval records. Reference labels remain in offline evaluation.
+    RES["Resident portal<br/>Submit and track"]
+    OFF{{"Officer workspace<br/>Correct, approve or reject"}}
+    API["React + TypeScript UI to FastAPI<br/>Vite proxy and token-based officer access"]
+    ORCH["Prompt chain<br/>Validate, classify, extract, flag and check fairness"]
+    ROUTE["Deterministic router<br/>CSV category map and queue precedence"]
+    REVIEW["Draft gate and officer decision<br/>Bind approval to current revision"]
+    DATA[("SQLite<br/>Tickets, stages, routes, drafts and audit")]
+    GATEWAY["Model gateway<br/>Gemini and configured free fallbacks"]
+    MODEL["External provider API<br/>Structured JSON and request telemetry"]
+    SCORE["Offline evaluation<br/>Accuracy, fairness, timing and reliability"]
+    REF["CSV manifest and approved references<br/>Local evaluation data"]
+
+    RES --> API
+    OFF <-->|Review and approval| API
+    API --> ORCH
+    ORCH --> ROUTE --> REVIEW
+    ORCH <-->|Synthetic case and task only| GATEWAY
+    GATEWAY <--> MODEL
+    ORCH -->|Record gates| DATA
+    REVIEW -->|Persist revisions and actions| DATA
+    API -->|Read current records| DATA
+    DATA -.->|Recorded outputs| SCORE
+    REF --> SCORE
+
+    classDef system fill:#ffffff,stroke:#333333,color:#111111,stroke-width:1.2px
+    classDef data fill:#ededed,stroke:#333333,color:#111111,stroke-width:1.35px
+    classDef human fill:#dddddd,stroke:#111111,color:#000000,stroke-width:1.8px
+    classDef external fill:#ffffff,stroke:#444444,color:#111111,stroke-dasharray:5 3
+    class RES,API,ORCH,ROUTE,REVIEW,GATEWAY,SCORE system
+    class OFF human
+    class DATA,REF data
+    class MODEL external

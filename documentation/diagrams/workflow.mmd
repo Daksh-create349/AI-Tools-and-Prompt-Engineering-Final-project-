@@ -1,0 +1,95 @@
+---
+title: "CityCare | Grievance workflow"
+config:
+  theme: base
+  look: classic
+  layout: dagre
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  flowchart:
+    curve: linear
+    wrappingWidth: 370
+    padding: 10
+    subGraphTitleMargin: { top: 8, bottom: 14 }
+    nodeSpacing: 26
+    rankSpacing: 27
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "16px"
+    textColor: "#111111"
+    lineColor: "#333333"
+    edgeLabelBackground: "#ffffff"
+    clusterBkg: "#ffffff"
+    clusterBorder: "#888888"
+---
+flowchart TB
+    accTitle: CityCare four-stage grievance workflow
+    accDescr: Synthetic sanitation complaints pass through grounded extraction, fairness and format checks, queue assignment and mandatory officer approval. Failed or unsafe submissions may be held. High or critical cues trigger immediate officer review.
+
+    subgraph S1["1 · Synthetic grievances"]
+        START([Start])
+        READ["Load synthetic complaint + case ID<br/>English, Hindi or Hinglish"]
+        INPUT{"Usable synthetic input<br/>with no personal data?"}
+        LOGINTAKE["Log intake hold reason"]
+        STOP([End · intake held])
+        START --> READ --> INPUT
+        INPUT -->|No| LOGINTAKE --> STOP
+    end
+
+    subgraph S2["2 · Classification and extraction of location and issue"]
+        EXTRACT["Classify issue and extract location + evidence<br/>Use unknown or unclassified when needed"]
+        TRIAGE["Extract urgency + one-line evidence-based reason<br/>Flag sensitive cases and record the trigger"]
+        EXTRACT --> TRIAGE
+    end
+
+    subgraph S3["3 · Fairness and format checks"]
+        PRIORITY{"Concrete high or<br/>critical hazard cue?"}
+        DUTY{{"Duty officer · priority review<br/>Restrict access if sensitive"}}
+        CHECK["Check schema, label, location and reason<br/>Use the same criteria across languages and wards<br/>Check matched variants offline<br/>Log attempt and gate result"]
+        PASS{"Checks pass?"}
+        RETRY{"Repairable and<br/>retry available?"}
+        REPAIR["Log failure and retry once<br/>with validation feedback"]
+        FAIL["Audit failed checks<br/>Hold for officer handling"]
+        PRIORITY -->|Yes| DUTY
+        PRIORITY -->|No| CHECK
+        DUTY --> CHECK
+        CHECK --> PASS
+        PASS -->|No| RETRY
+        RETRY -->|Yes| REPAIR
+        RETRY -->|No| FAIL
+    end
+
+    subgraph S4["4 · Routed ticket with officer-approved draft reply"]
+        ROUTE["Look up proposed department in CSV and log route<br/>Queue order · duty → restricted → triage → department"]
+        REVIEW{{"Assigned officer reviews case and route<br/>Resolve gaps or escalate; revalidate corrections"}}
+        DRAFT["Draft or revise reply with AI disclosure<br/>Check facts, format and tone"]
+        OFFICER{{"Officer reviews the exact reply version<br/>and confirms the route"}}
+        DECIDE{"Valid draft and<br/>approval recorded?"}
+        APPROVE["Log approval and simulate<br/>ticket handoff and reply release"]
+        REJECT["Log rejection or return for revision<br/>Hold handoff and reply release"]
+        CLOSE([End · approved])
+        HOLD([End · held])
+        ROUTE --> REVIEW
+        REVIEW -->|Resolved| DRAFT --> OFFICER --> DECIDE
+        DECIDE -->|Approved| APPROVE --> CLOSE
+        DECIDE -->|Rejected or returned| REJECT --> HOLD
+        REVIEW -->|Unresolved or rejected| REJECT
+    end
+
+    INPUT -->|Yes| EXTRACT
+    STOP ~~~ EXTRACT
+    TRIAGE --> PRIORITY
+    REPAIR -->|Retry| EXTRACT
+    PASS -->|Yes| ROUTE
+    FAIL --> ROUTE
+
+    classDef terminal fill:#e5e5e5,stroke:#222222,color:#111111,stroke-width:1.4px
+    classDef action fill:#ffffff,stroke:#333333,color:#111111,stroke-width:1.2px
+    classDef gate fill:#f5f5f5,stroke:#222222,color:#111111,stroke-width:1.3px
+    classDef review fill:#e1e1e1,stroke:#111111,color:#000000,stroke-width:1.8px
+    classDef rejected fill:#f2f2f2,stroke:#444444,color:#111111,stroke-width:1.25px
+    class START,CLOSE terminal
+    class STOP,HOLD,LOGINTAKE,FAIL,REJECT rejected
+    class READ,EXTRACT,TRIAGE,CHECK,REPAIR,ROUTE,DRAFT,APPROVE action
+    class INPUT,PRIORITY,PASS,RETRY,DECIDE gate
+    class DUTY,REVIEW,OFFICER review

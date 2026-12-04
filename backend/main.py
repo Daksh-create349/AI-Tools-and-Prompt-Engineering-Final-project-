@@ -1,0 +1,475 @@
+"""CityCare FastAPI entry point."""
+
+import csv
+import hashlib
+import io
+import json
+import os
+import re
+import secrets
+import sqlite3
+import time
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated, Literal
+
+from dotenv import dotenv_values
+from fastapi import Depends, FastAPI, Header, HTTPException, Path as ApiPath, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+from .database import AI_REVIEW_ACTOR, DATABASE_PATH, Store, audit, check_database, current_draft, disclosed_reply, get_case, now
+from .model_client import ROOT
+from .fallback_client import ProviderRouter
+from .portal_reports import (
+    FAIRNESS_ROWS, OPERATIONS, OPERATIONS_FILES, fairness_report, model_report, operations_report,
+)
+from .triage import CATALOG, CONTACT, Conflict, GateError, Missing, RoutingRules, input_gate, require
+from .workflow import Workflow, elapsed
+
+CaseId = Annotated[str, StringConstraints(pattern=r"^CCG-[0-9]{4}$")]
+Language = Literal["english", "hindi", "hinglish"]
+Status = Literal["queued", "processing", "manual_review", "awaiting_review", "approved", "rejected", "returned"]
+Reason = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+bearer = HTTPBearer(auto_error=False)
+
+
+class HealthStatus(BaseModel):
+    status: Literal["ready", "unavailable"]
+    database: Literal["ready", "unavailable"]
+
+
+class RequestBody(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class PublicGrievance(RequestBody):
+    complaint_text: Annotated[str, StringConstraints(min_length=1, max_length=8000)]
+    language: Language
+    synthetic: Literal[True]
+
+
+class Grievance(PublicGrievance):
+    case_id: CaseId
+    model: Literal["fast", "reasoning"] = "fast"
+
+
+class Batch(RequestBody):
+    grievances: list[Grievance] = Field(min_length=1, max_length=360)
+
+
+class OfficerChange(RequestBody):
+    expected_version: int = Field(ge=1)
+    reason: Reason
+
+
+class ManualAssessment(OfficerChange):
+    classification: dict
+    extraction: dict
+    sensitivity: dict
+
+
+class EditDraft(OfficerChange):
+    message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
+
+
+class OfficerDecision(OfficerChange):
+    decision: Literal["approved", "rejected", "returned"]
+    route_revision: int | None = Field(default=None, ge=1)
+    draft_revision: int | None = Field(default=None, ge=1)
+    draft_sha256: Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")] | None = None
+
+
+def officer_configuration():
+    configured = os.environ.get("CITYCARE_OFFICER_TOKENS")
+    if configured is None:
+        configured = dotenv_values(ROOT / ".env", interpolate=False).get("CITYCARE_OFFICER_TOKENS")
+    if not configured:
+        return {}
+    try:
+        officers = json.loads(configured)
+        if not isinstance(officers, dict) or not all(
+            re.fullmatch(r"[A-Za-z0-9_-]{1,64}", identity) and isinstance(token, str)
+            and re.fullmatch(r"[A-Za-z0-9_-]{32,256}", token) for identity, token in officers.items()
+        ) or len(set(officers.values())) != len(officers):
+            raise ValueError
+        return officers
+    except ValueError:
+        raise RuntimeError("Invalid CITYCARE_OFFICER_TOKENS configuration") from None
+
+
+def export_cell(value):
+    if isinstance(value, str) and value.lstrip("\x00\r\n\t ").startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
+EXPORTS = {
+    "tickets": """SELECT case_id,language,model,status,version,current_queue,urgency,urgency_reason,ward,
+                         restricted,processing_ms,failure_code,route_revision,draft_revision,handoff_ready
+                  FROM grievances ORDER BY case_id""",
+    "routes": """SELECT case_id,revision,issue_id,rule_version,input_json,decision_json
+                 FROM route_decisions ORDER BY case_id,revision,issue_id""",
+    "stages": """SELECT case_id,stage,gate,code,elapsed_ms,details_json,created_at FROM stages ORDER BY id""",
+    "drafts": """SELECT case_id,revision,route_revision,digest,draft_json,actor FROM drafts ORDER BY case_id,revision""",
+    "officer-actions": """SELECT case_id,officer_id,action,reason,record_json,created_at
+                         FROM officer_actions ORDER BY id""",
+    "audit": """SELECT case_id,event,actor,data_json,created_at FROM audit_events ORDER BY id""",
+    "fairness": FAIRNESS_ROWS,
+}
+
+
+def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, officer_tokens=None,
+               interval_s=5) -> FastAPI:
+    store = Store(database_path)
+    rules = RoutingRules(ROOT / "data" / "routing_rules.csv")
+    router = ProviderRouter() if client_factory is None else None
+    workflow = Workflow(store, rules, router if router is not None else client_factory, interval_s=interval_s)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        store.initialize()
+        app.state.officer_tokens = officer_configuration() if officer_tokens is None else officer_tokens
+        yield
+
+    app = FastAPI(title="CityCare Portal", lifespan=lifespan)
+
+    def officer(request: Request, credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> str:
+        accounts = request.app.state.officer_tokens
+        if not accounts:
+            raise HTTPException(503, detail="officer_access_unconfigured")
+        if credentials and credentials.credentials.isascii():
+            for identity, token in accounts.items():
+                if secrets.compare_digest(token, credentials.credentials):
+                    return identity
+        raise HTTPException(401, detail="officer_authentication_required", headers={"WWW-Authenticate": "Bearer"})
+
+    Officer = Annotated[str, Depends(officer)]
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_request, error):
+        safe = [{"location": list(item["loc"]), "type": item["type"]} for item in error.errors()]
+        return JSONResponse(status_code=422, content={"detail": safe})
+
+    @app.exception_handler(GateError)
+    async def gate_error(_request, error):
+        return JSONResponse(status_code=422, content={"detail": str(error)})
+
+    @app.exception_handler(Missing)
+    async def missing_error(_request, error):
+        return JSONResponse(status_code=404, content={"detail": str(error)})
+
+    @app.exception_handler(Conflict)
+    async def conflict_error(_request, error):
+        return JSONResponse(status_code=409, content={"detail": str(error)})
+
+    @app.exception_handler(sqlite3.Error)
+    async def storage_error(_request, _error):
+        return JSONResponse(status_code=503, content={"detail": "storage_unavailable"})
+
+    @app.get("/api/health", response_model=HealthStatus)
+    def health(response: Response) -> HealthStatus:
+        try:
+            check_database(database_path)
+        except sqlite3.Error:
+            response.status_code = 503
+            return HealthStatus(status="unavailable", database="unavailable")
+        return HealthStatus(status="ready", database="ready")
+
+    def intake(payload, actor):
+        data = payload.model_dump(exclude={"synthetic"})
+        started = time.monotonic()
+        try:
+            input_gate({"case_id": data["case_id"], "complaint_text": data["complaint_text"]})
+        except GateError as error:
+            with store.session(write=True) as db:
+                audit(db, data["case_id"], "intake_held", {"code": str(error)}, actor)
+            raise
+        return data | {"intake_ms": elapsed(started)}
+
+    @app.post("/api/public/grievances", status_code=201)
+    def submit_public(payload: PublicGrievance, response: Response):
+        started = time.monotonic()
+        input_gate({"case_id": "CCG-4000", "complaint_text": payload.complaint_text})
+        tracking_key = secrets.token_urlsafe(24)
+        with store.session(write=True) as db:
+            used = {row[0] for row in db.execute(
+                "SELECT case_id FROM grievances WHERE case_id BETWEEN 'CCG-4000' AND 'CCG-8999'")}
+            case_id = next((case for n in range(4000, 9000) if (case := f"CCG-{n}") not in used), None)
+            if case_id is None:
+                raise HTTPException(503, detail="prototype_intake_full")
+            stamp = now()
+            db.execute("""INSERT INTO grievances(case_id,complaint_text,language,model,created_at,updated_at)
+                          VALUES (?,?,?,'fast',?,?)""",
+                       (case_id, payload.complaint_text, payload.language, stamp, stamp))
+            db.execute("INSERT INTO public_receipts VALUES (?,?)",
+                       (case_id, hashlib.sha256(tracking_key.encode()).hexdigest()))
+            store._stage(db, case_id, "input_validation", "passed", "ok", elapsed(started), {})
+            audit(db, case_id, "registered", {"synthetic": True, "channel": "public_portal"})
+        response.headers["Cache-Control"] = "no-store"
+        return {"case_id": case_id, "tracking_key": tracking_key, "status": "queued"}
+
+    @app.get("/api/public/grievances/{case_id}")
+    def track_public(case_id: CaseId, response: Response, x_tracking_key: Annotated[str | None, Header()] = None):
+        with store.session() as db:
+            receipt = db.execute("SELECT tracking_digest FROM public_receipts WHERE case_id=?", (case_id,)).fetchone()
+            if (not receipt or not x_tracking_key or len(x_tracking_key) != 32 or
+                    not secrets.compare_digest(receipt[0], hashlib.sha256(x_tracking_key.encode()).hexdigest())):
+                raise Missing("tracking_receipt_not_found")
+            row = get_case(db, case_id)
+            ticket = {key: row[key] for key in ("case_id", "status", "language", "created_at", "updated_at")}
+            if row["status"] == "approved":
+                draft = current_draft(db, row)
+                if draft and draft["route_revision"] == row["route_revision"]:
+                    reply = disclosed_reply(draft)
+                    ticket["approved_reply"] = {key: reply[key] for key in ("message", "transparency_line")}
+        response.headers["Cache-Control"] = "no-store"
+        return ticket
+
+    @app.get("/api/session")
+    def session(actor: Officer):
+        return {"officer_id": actor}
+
+    @app.post("/api/grievances", status_code=201)
+    async def register(payload: Grievance, actor: Officer, process: bool = True):
+        case = intake(payload, actor)
+        store.add([case], actor)
+        if process and store.ticket(payload.case_id)["status"] == "queued":
+            try:
+                await workflow.process(payload.case_id, actor)
+            except Conflict:
+                pass  # A simultaneous submission already claimed this exact case.
+        return store.ticket(payload.case_id)
+
+    @app.post("/api/grievances/{case_id}/process")
+    async def process_ticket(case_id: CaseId, actor: Officer):
+        await workflow.process(case_id, actor)
+        return store.ticket(case_id)
+
+    @app.post("/api/grievances/{case_id}/retry-draft")
+    async def retry_draft(case_id: CaseId, actor: Officer):
+        await workflow.process(case_id, actor, retry_draft=True)
+        return store.ticket(case_id)
+
+    @app.get("/api/grievances")
+    def list_tickets(_actor: Officer, response: Response, status: Status | None = None,
+                     language: Language | None = None,
+                     urgency: Literal["low", "medium", "high", "critical"] | None = None,
+                     search: Annotated[str, Query(max_length=100)] = "",
+                     offset: Annotated[int, Query(ge=0)] = 0, limit: Annotated[int, Query(ge=1, le=200)] = 50):
+        filters = """WHERE (? IS NULL OR status=?) AND (? IS NULL OR language=?)
+                     AND (? IS NULL OR urgency=?)
+                     AND (instr(lower(case_id),?) OR instr(lower(COALESCE(current_queue,'')),?)
+                          OR instr(lower(complaint_text),?))"""
+        term = search.strip().lower()
+        args = (status, status, language, language, urgency, urgency, term, term, term)
+        with store.session() as db:
+            response.headers["X-Total-Count"] = str(db.execute(
+                "SELECT COUNT(*) FROM grievances " + filters, args).fetchone()[0])
+            return [dict(row) for row in db.execute("""
+                SELECT case_id,language,model,status,version,updated_at,current_queue,urgency,ward,restricted
+                FROM grievances
+            """ + filters + " ORDER BY updated_at DESC,case_id LIMIT ? OFFSET ?", (*args, limit, offset))]
+
+    @app.get("/api/grievances/{case_id}")
+    def track(case_id: CaseId, _actor: Officer):
+        return store.ticket(case_id)
+
+    @app.post("/api/batches", status_code=201)
+    def register_batch(payload: Batch, actor: Officer):
+        ids = [item.case_id for item in payload.grievances]
+        require(len(set(ids)) == len(ids), "duplicate_batch_case_ids")
+        return store.batch_info(store.add([intake(item, actor) for item in payload.grievances], actor, batch=True))
+
+    @app.get("/api/batches")
+    def list_batches(_actor: Officer):
+        with store.session() as db:
+            return [dict(row) for row in db.execute("""
+                SELECT b.batch_id,b.created_at,COUNT(m.case_id) AS total,
+                       SUM(g.status='queued') AS queued
+                FROM batches b JOIN batch_members m USING(batch_id)
+                JOIN grievances g USING(case_id) GROUP BY b.batch_id ORDER BY b.created_at DESC
+            """)]
+
+    @app.get("/api/batches/{batch_id}")
+    def batch_status(batch_id: Annotated[str, ApiPath(pattern=r"^[a-f0-9]{32}$")], _actor: Officer):
+        return store.batch_info(batch_id)
+
+    @app.post("/api/batches/{batch_id}/process")
+    async def process_batch(batch_id: Annotated[str, ApiPath(pattern=r"^[a-f0-9]{32}$")], actor: Officer,
+                            limit: Annotated[int, Query(ge=1, le=20)] = 3,
+                            use_fallback_during_gemini_pause: bool = False):
+        snapshot = store.batch_info(batch_id)
+        if snapshot["pause_until"] and snapshot["pause_until"] > time.time():
+            if not use_fallback_during_gemini_pause or router is None:
+                return snapshot
+            router.defer_gemini(snapshot["pause_until"] - time.time())
+            if not router.fallback_ready():
+                return snapshot
+            # The checkpoint predates failover. Keep Gemini deferred and allow another provider.
+            workflow.quota_until = 0.0
+        queued = [row["case_id"] for row in snapshot["cases"] if row["status"] == "queued"]
+        for case_id in queued[:limit]:
+            try:
+                wait = await workflow.process(case_id, actor)
+            except Conflict:
+                continue
+            if wait:
+                with store.session(write=True) as db:
+                    db.execute("UPDATE batches SET pause_until=MAX(COALESCE(pause_until,0),?) WHERE batch_id=?",
+                               (time.time() + wait, batch_id))
+                break
+            if store.ticket(case_id)["failure_code"] in {"model_configuration", "http_401", "http_403", "http_402"}:
+                break
+        return store.batch_info(batch_id)
+
+    @app.put("/api/grievances/{case_id}/assessment")
+    def assess(case_id: CaseId, payload: ManualAssessment, actor: Officer):
+        require(not CONTACT.search(payload.reason), "possible_personal_data")
+        workflow.manual_assessment(case_id, payload, actor)
+        return store.ticket(case_id)
+
+    @app.put("/api/grievances/{case_id}/draft")
+    def edit(case_id: CaseId, payload: EditDraft, actor: Officer):
+        require(not CONTACT.search(payload.reason), "possible_personal_data")
+        workflow.edit(case_id, payload, actor)
+        return store.ticket(case_id)
+
+    @app.post("/api/grievances/{case_id}/decision")
+    def decide(case_id: CaseId, payload: OfficerDecision, actor: Officer):
+        require(not CONTACT.search(payload.reason), "possible_personal_data")
+        workflow.decide(case_id, payload, actor)
+        return store.ticket(case_id)
+
+    @app.get("/api/grievances/{case_id}/audit")
+    def case_audit(case_id: CaseId, _actor: Officer):
+        with store.session() as db:
+            get_case(db, case_id)
+            return [{"event": row["event"], "actor": row["actor"], "created_at": row["created_at"],
+                     "data": json.loads(row["data_json"])} for row in db.execute(
+                "SELECT event,actor,data_json,created_at FROM audit_events WHERE case_id=? ORDER BY id", (case_id,))]
+
+    @app.get("/api/officer/prepared-replies")
+    def prepared_replies(_actor: Officer):
+        with store.session() as db:
+            rows = db.execute("""
+                SELECT g.case_id,g.version,g.complaint_text,g.urgency,g.urgency_reason,g.ward,
+                       g.current_queue,g.restricted,d.revision AS draft_revision,d.route_revision,
+                       d.digest AS draft_sha256,d.draft_json,
+                       (SELECT json_extract(r.decision_json,'$.proposed_department')
+                        FROM route_decisions r WHERE r.case_id=g.case_id AND r.revision=g.route_revision
+                        ORDER BY r.issue_id LIMIT 1) AS department
+                FROM grievances g JOIN drafts d
+                  ON g.case_id=d.case_id AND g.draft_revision=d.revision AND g.route_revision=d.route_revision
+                WHERE g.status='awaiting_review' AND d.actor=?
+                ORDER BY g.priority_alert DESC, g.case_id
+            """, (AI_REVIEW_ACTOR,))
+            replies = []
+            for row in rows:
+                reply = dict(row)
+                reply["draft"] = json.loads(reply.pop("draft_json"))
+                replies.append(reply)
+            return replies
+
+    @app.get("/api/analytics")
+    def analytics(_actor: Officer):
+        with store.session() as db:
+            rollup = {}
+            for field in ("status", "urgency", "language", "ward"):
+                rollup[field] = dict(db.execute(f"""
+                    SELECT COALESCE({field},'unknown'),COUNT(*) FROM grievances GROUP BY {field}
+                """))
+            routes = dict(db.execute("""
+                SELECT json_extract(r.decision_json,'$.proposed_department'), COUNT(*)
+                FROM route_decisions r JOIN grievances g USING(case_id)
+                WHERE r.revision=g.route_revision GROUP BY 1
+            """))
+            issue_urgency = [dict(row) for row in db.execute("""
+                SELECT json_extract(r.input_json,'$.category_code') AS category,
+                       json_extract(r.input_json,'$.urgency') AS urgency, COUNT(*) AS count
+                FROM route_decisions r JOIN grievances g USING(case_id)
+                WHERE r.revision=g.route_revision GROUP BY 1,2 ORDER BY 1,2
+            """)]
+            total, average = db.execute("SELECT COUNT(*),AVG(processing_ms) FROM grievances").fetchone()
+            return {"total": total, "average_processing_ms": average, "counts": rollup,
+                    "issue_routes": routes, "provisional_issue_urgency": issue_urgency}
+
+    @app.get("/api/routing-catalog")
+    def routing_catalog(_actor: Officer):
+        return {"categories": [{"code": row["category_code"], "name": row["category_name"]}
+                               for row in rules.rows.values()],
+                "sensitivity_codes": CATALOG["$defs"]["sensitivity_code"]["enum"]}
+
+    @app.get("/api/analytics/evaluation")
+    def evaluation_analytics(_actor: Officer):
+        try:
+            return operations_report()
+        except FileNotFoundError:
+            raise HTTPException(503, "evaluation_report_unavailable") from None
+
+    @app.get("/api/analytics/evaluation/files/{filename}")
+    def evaluation_file(filename: str, _actor: Officer):
+        if filename not in OPERATIONS_FILES or not (OPERATIONS / filename).is_file():
+            raise HTTPException(404, "evaluation_file_not_found")
+        csv_file = filename.endswith(".csv")
+        return FileResponse(
+            OPERATIONS / filename, media_type="text/csv" if csv_file else "image/png",
+            filename=filename, content_disposition_type="attachment" if csv_file else "inline",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @app.get("/api/fairness")
+    def fairness(_actor: Officer):
+        with store.session() as db:
+            return fairness_report(db)
+
+    @app.get("/api/model-comparison")
+    def comparison(_actor: Officer):
+        return model_report()
+
+    @app.get("/api/decision-log")
+    def decisions(_actor: Officer, response: Response, search: Annotated[str, Query(max_length=100)] = "",
+                  action: Literal["assess", "edit", "approved", "rejected", "returned"] | None = None,
+                  offset: Annotated[int, Query(ge=0)] = 0, limit: Annotated[int, Query(ge=1, le=200)] = 50):
+        condition = """WHERE (? IS NULL OR action=?) AND
+                     (instr(lower(case_id),?) OR instr(lower(officer_id),?) OR instr(lower(reason),?))"""
+        term = search.strip().lower()
+        args = (action, action, term, term, term)
+        with store.session() as db:
+            response.headers["X-Total-Count"] = str(db.execute(
+                "SELECT COUNT(*) FROM officer_actions " + condition, args).fetchone()[0])
+            return [dict(row) for row in db.execute("""
+                SELECT id,case_id,officer_id,action,reason,created_at FROM officer_actions
+            """ + condition + " ORDER BY id DESC LIMIT ? OFFSET ?", (*args, limit, offset))]
+
+    @app.get("/api/exports/model-checks.csv")
+    def export_model_checks(_actor: Officer):
+        rows = model_report()["checks"]
+        output = io.StringIO(newline="")
+        if rows:
+            writer = csv.DictWriter(output, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows({key: export_cell(value) for key, value in row.items()} for row in rows)
+        return Response(output.getvalue(), media_type="text/csv",
+                        headers={"Content-Disposition": 'attachment; filename="citycare-model-checks.csv"',
+                                 "Cache-Control": "no-store"})
+
+    @app.get("/api/exports/{kind}.csv")
+    def export(kind: Literal["tickets", "routes", "stages", "drafts", "officer-actions", "audit", "fairness"], _actor: Officer):
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        with store.session() as db:
+            records = db.execute(EXPORTS[kind])
+            writer.writerow([column[0] for column in records.description])
+            writer.writerows([export_cell(value) for value in row] for row in records)
+        return Response(output.getvalue(), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="citycare-{kind}.csv"',
+                                 "Cache-Control": "no-store"})
+
+    return app
+
+
+app = create_app()

@@ -1,0 +1,9 @@
+﻿measure,observations,mean_ms,median_ms,total_ms,percentage_improvement
+manual_active_to_draft_ms,0,,,,
+manual_e2e_ms,0,,,,
+ai_automated_ms,30,88911.2,120940.0,2667335,
+ai_registered_to_checkpoint_ms,30,2279904.6,2431059.5,68397138,
+ai_e2e_ms,30,17643889.0,17890046.5,529316669,
+paired_manual_e2e_ms,0,,,,
+paired_ai_e2e_ms,0,,,,
+paired_e2e_ms_saved,0,,,,

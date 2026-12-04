@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+node_modules/
+dist/
+*.sqlite*
+!/data/demo/workflow_qa.sqlite3
+!.env.example
+.citycare-runs/
+/Sample PPT.pptx
+/Sample Report.docx
