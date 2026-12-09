@@ -2,7 +2,7 @@
 
 **Case Study 137, Variant B**  
 **Student** Daksh Ranjan Srivastava, Roll no. 150096725087  
-**Course** B.Tech CSE 2025–29, Semester II, AI and Prompt Engineering
+**Course** B.Tech CSE 2025–29, Semester III, AI and Prompt Engineering
 
 CityCare is an academic prototype for sanitation complaints in Indore. A resident can report a problem in English, Hindi or Hinglish. The portal identifies the issue, extracts reported location details, estimates urgency and drafts a reply. Deterministic rules propose the route. An officer checks the evidence and makes the release decision.
 
