@@ -222,3 +222,20 @@ The main prompt development comparison and 60-case held-out model benchmark are 
 
 - Included a checked, synthetic-only copy of the 96-ticket replay database and documented how a fresh checkout builds the frontend and starts the demo from a local copy. Private configuration, runtime databases, dependencies, build output and supplied sample templates are excluded.
 - Tested a clean copy of the staged project. The frontend installed and built successfully, all 25 backend tests passed, and the demo served its UI, enforced officer authentication, retrieved an approved ticket and exported the 96-ticket cohort.
+
+## 11 December 2026 — Resident redesign and hosting preparation
+
+- Redesigned the homepage, report form and tracking flow with editorial typography, plain-language guidance and direct service actions. Replaced the visible course branding with a short notice about the sample-report preview.
+- Added an illustrated street-cleanup comparison with play and pause, direct drag, keyboard input and a reduced-motion alternative.
+- Added a container build and a same-origin serving entry point with host validation, response security headers, API cache controls and persistent storage configuration. [Deployment instructions](documentation/deployment.md)
+- Verified the production build, all 25 backend tests and an in-browser sample submission, receipt download and private tracking. Checked the comparison at desktop and narrow mobile sizes. The container image still needs a build on a host with a container runtime.
+
+### 11 December 2026 · Resident and officer interface
+
+Updated the shared navigation, typography, ticket queue, review panels and urgency indicators. The dashboard now shows ticket counts for each urgency level and the number awaiting a rating. On phones, each queue entry opens as a full-width ticket link. The officer menu keeps all workspace destinations accessible.
+
+Verified the production frontend build and all 25 backend tests. Browser checks against an isolated database covered resident submission and tracking, the before-and-after control, officer sign-in, dashboard and report navigation, urgency filtering, and opening ticket details from the mobile queue.
+
+### 11 December 2026 · Original portal design restored
+
+Restored the original navy-and-white navigation, Rajwada Palace homepage, table-based officer workspace and review forms. Removed the academic branding from the interface, browser title and receipt. Verified the frontend build and the home, submit, track and officer entry screens at desktop and mobile widths.

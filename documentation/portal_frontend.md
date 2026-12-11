@@ -1,6 +1,6 @@
 # CityCare web portal
 
-Case Study 137, Variant B. CityCare is a local academic prototype for synthetic sanitation reports in Indore. The resident site and officer workbench use React, TypeScript, Vite and the existing FastAPI and SQLite backend.
+Case Study 137, Variant B. CityCare is a reporting preview for sanitation issues in Indore. The resident site and officer workbench use React, TypeScript, Vite and the existing FastAPI and SQLite backend.
 
 ## Run it locally
 
@@ -11,11 +11,10 @@ Start FastAPI in one terminal and Vite in another, both from the project root.
 ```
 
 ```sh
-npm --prefix frontend ci
-npm --prefix frontend run dev -- --host 127.0.0.1
+(cd frontend && npm ci && npm run dev -- --host 127.0.0.1)
 ```
 
-Vite serves the UI at `http://127.0.0.1:5173` by default and proxies API requests to FastAPI on port 8000. The production build and local preview use the same API proxy. [Vite preview proxy documentation](https://vite.dev/config/preview-options.html#preview-proxy)
+Vite serves the UI at `http://127.0.0.1:5173` by default and proxies API requests to FastAPI on port 8000. The [deployment entry point](deployment.md) serves the production build and API from the same origin.
 
 ## Resident and officer flows
 
@@ -26,7 +25,7 @@ Vite serves the UI at `http://127.0.0.1:5173` by default and proxies API request
 
 ## Media credit
 
-The homepage photograph is [Rajwada Palace, Indore, by Bernard Gagnon](https://commons.wikimedia.org/wiki/File:Rajwada_Palace,_Indore.jpg), licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). It is resized and cropped in the interface. The building icon is the prototype's own interface icon from Lucide.
+The homepage photograph is [Rajwada Palace, Indore, by Bernard Gagnon](https://commons.wikimedia.org/wiki/File:Rajwada_Palace,_Indore.jpg), licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The building icon is from Lucide.
 
 ## Verification
 

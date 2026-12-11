@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { api, body, label, urgencies, useQuery, useTask } from '../api'
+import { api, body, urgencies, useQuery, useTask } from '../api'
 import type { Detail } from '../api'
+import { useI18n } from '../i18n'
 import { Notice, QueryState } from '../ui'
 
 type Issue = {
@@ -32,14 +33,15 @@ export function AssessmentForm({ ticket, token, onUpdate }: { ticket: Detail; to
   const catalog = useQuery<Catalog>(open ? '/routing-catalog' : null, token)
   const task = useTask()
   const [error, setError] = useState('')
+  const { t, trLabel } = useI18n()
 
   function update(index: number, key: keyof Issue, value: string | Issue['triggers']) {
     setIssues(items => items.map((item, position) => position === index ? { ...item, [key]: value } : item))
   }
 
   return <section className="panel">
-    <div className="panel-heading"><h2>Officer assessment</h2><button type="button" className="button button-small"
-      aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? 'Close assessment' : 'Edit assessment'}</button></div>
+    <div className="panel-heading"><h2>{t('officerAssessment')}</h2><button type="button" className="button button-small"
+      aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? t('closeAssessment') : t('editAssessment')}</button></div>
     {open && <><QueryState {...catalog} retry={catalog.reload} />{catalog.data && <form className="form-stack" onSubmit={async event => {
       event.preventDefault()
       setError('')
@@ -48,7 +50,7 @@ export function AssessmentForm({ ticket, token, onUpdate }: { ticket: Detail; to
       for (const issue of issues) {
         if ([issue.issueEvidence, issue.urgencyEvidence, ...evidence(issue.locationEvidence), ...issue.triggers.map(item => item.evidence)]
           .some(excerpt => excerpt.trim() && !ticket.complaint_text.includes(excerpt.trim()))) {
-          setError('Copy evidence exactly as it appears in the complaint.')
+          setError(t('copyEvidenceError'))
           return
         }
       }
@@ -73,51 +75,51 @@ export function AssessmentForm({ ticket, token, onUpdate }: { ticket: Detail; to
       }, 'PUT') }))
       if (result) onUpdate(result.data)
     }}>
-      <p className="muted">Use a short, exact excerpt for each evidence field. A new assessment requires a fresh draft and decision.</p>
+      <p className="muted">{t('assessmentHelp')}</p>
       {issues.map((issue, index) => <fieldset className="assessment-issue" key={index}>
-        <legend>Issue {index + 1}</legend>
+        <legend>{t('issue')} {index + 1}</legend>
         <div className="editor-grid">
-          <label className="field"><span>Category</span><select aria-label="Category" value={issue.category} onChange={event => update(index, 'category', event.target.value)}>
+          <label className="field"><span>{t('category')}</span><select aria-label={t('category')} value={issue.category} onChange={event => update(index, 'category', event.target.value)}>
             {catalog.data!.categories.map(category => <option key={category.code} value={category.code}>{category.name}</option>)}
           </select></label>
-          <label className="field"><span>Issue evidence</span><input required maxLength={700} value={issue.issueEvidence} onChange={event => update(index, 'issueEvidence', event.target.value)} /></label>
-          <label className="field"><span>Location status</span><select aria-label="Location status" value={issue.locationStatus} onChange={event => update(index, 'locationStatus', event.target.value)}>
-            {['unknown', 'dispatchable', 'ward_only', 'conflicting'].map(value => <option key={value} value={value}>{label(value)}</option>)}
+          <label className="field"><span>{t('issueEvidence')}</span><input required maxLength={700} value={issue.issueEvidence} onChange={event => update(index, 'issueEvidence', event.target.value)} /></label>
+          <label className="field"><span>{t('locationStatus')}</span><select aria-label={t('locationStatus')} value={issue.locationStatus} onChange={event => update(index, 'locationStatus', event.target.value)}>
+            {['unknown', 'dispatchable', 'ward_only', 'conflicting'].map(value => <option key={value} value={value}>{trLabel(value)}</option>)}
           </select></label>
-          <label className="field"><span>Ward</span><select aria-label="Ward" required={issue.locationStatus === 'ward_only'} disabled={issue.locationStatus === 'unknown'} value={issue.ward} onChange={event => update(index, 'ward', event.target.value)}>
-            <option value="">Unknown</option>{['CW-01', 'CW-02', 'CW-03', 'CW-04'].map(ward => <option key={ward}>{ward}</option>)}
+          <label className="field"><span>{t('ward')}</span><select aria-label={t('ward')} required={issue.locationStatus === 'ward_only'} disabled={issue.locationStatus === 'unknown'} value={issue.ward} onChange={event => update(index, 'ward', event.target.value)}>
+            <option value="">{trLabel('unknown')}</option>{['CW-01', 'CW-02', 'CW-03', 'CW-04'].map(ward => <option key={ward}>{ward}</option>)}
           </select></label>
-          {issue.locationStatus !== 'unknown' && <label className="field field-wide"><span>Location evidence</span>
-            <textarea rows={2} required aria-label="Location evidence" aria-describedby={`location-help-${index}`} value={issue.locationEvidence} onChange={event => update(index, 'locationEvidence', event.target.value)} />
-            <small id={`location-help-${index}`}>Use one exact excerpt per line. Conflicting locations require two excerpts.</small>
+          {issue.locationStatus !== 'unknown' && <label className="field field-wide"><span>{t('locationEvidence')}</span>
+            <textarea rows={2} required aria-label={t('locationEvidence')} aria-describedby={`location-help-${index}`} value={issue.locationEvidence} onChange={event => update(index, 'locationEvidence', event.target.value)} />
+            <small id={`location-help-${index}`}>{t('locationEvidenceHelp')}</small>
           </label>}
-          <label className="field"><span>Urgency</span><select aria-label="Urgency" value={issue.urgency} onChange={event => update(index, 'urgency', event.target.value)}>
-            {urgencies.map(item => <option key={item} value={item}>{label(item)}</option>)}
+          <label className="field"><span>{t('urgency')}</span><select aria-label={t('urgency')} value={issue.urgency} onChange={event => update(index, 'urgency', event.target.value)}>
+            {urgencies.map(item => <option key={item} value={item}>{trLabel(item)}</option>)}
           </select></label>
-          <label className="field"><span>Urgency evidence</span><input required maxLength={700} value={issue.urgencyEvidence} onChange={event => update(index, 'urgencyEvidence', event.target.value)} /></label>
-          <label className="field field-wide"><span>One-sentence urgency reason</span><input required maxLength={240} value={issue.urgencyReason} onChange={event => update(index, 'urgencyReason', event.target.value)} /></label>
+          <label className="field"><span>{t('urgencyEvidence')}</span><input required maxLength={700} value={issue.urgencyEvidence} onChange={event => update(index, 'urgencyEvidence', event.target.value)} /></label>
+          <label className="field field-wide"><span>{t('oneSentenceUrgencyReason')}</span><input required maxLength={240} value={issue.urgencyReason} onChange={event => update(index, 'urgencyReason', event.target.value)} /></label>
         </div>
         <div className="assessment-triggers form-stack">
           {ticket.routes[index]?.input.sensitive && issue.triggers.length === 0 &&
-            <Notice>The existing route is marked sensitive. Add any triggers that still apply.</Notice>}
+            <Notice>{t('sensitiveRouteNotice')}</Notice>}
           {issue.triggers.map((trigger, position) => <div className="editor-grid" key={position}>
-            <label className="field"><span>Sensitivity trigger {position + 1}</span><select aria-label={`Sensitivity trigger ${position + 1}`} required value={trigger.code}
+            <label className="field"><span>{t('sensitivityTrigger')} {position + 1}</span><select aria-label={`${t('sensitivityTrigger')} ${position + 1}`} required value={trigger.code}
               onChange={event => update(index, 'triggers', issue.triggers.map((item, i) => i === position ? { ...item, code: event.target.value } : item))}>
-              <option value="" disabled>Select a trigger</option>{catalog.data!.sensitivity_codes.map(code => <option value={code} key={code}>{label(code)}</option>)}
+              <option value="" disabled>{t('selectTrigger')}</option>{catalog.data!.sensitivity_codes.map(code => <option value={code} key={code}>{trLabel(code)}</option>)}
             </select></label>
-            <label className="field"><span>Sensitivity evidence {position + 1}</span><input required maxLength={700} value={trigger.evidence}
+            <label className="field"><span>{t('sensitivityEvidence')} {position + 1}</span><input required maxLength={700} value={trigger.evidence}
               onChange={event => update(index, 'triggers', issue.triggers.map((item, i) => i === position ? { ...item, evidence: event.target.value } : item))} /></label>
-            <button type="button" className="text-button" onClick={() => update(index, 'triggers', issue.triggers.filter((_, i) => i !== position))}>Remove trigger {position + 1}</button>
+            <button type="button" className="text-button" onClick={() => update(index, 'triggers', issue.triggers.filter((_, i) => i !== position))}>{t('removeTrigger')} {position + 1}</button>
           </div>)}
           {issue.triggers.length < 12 && <div><button className="text-button" type="button"
-            onClick={() => update(index, 'triggers', [...issue.triggers, { code: '', evidence: '' }])}>Add sensitivity trigger</button></div>}
+            onClick={() => update(index, 'triggers', [...issue.triggers, { code: '', evidence: '' }])}>{t('addSensitivityTrigger')}</button></div>}
         </div>
-        {issues.length > 1 && <button type="button" className="text-button" onClick={() => setIssues(items => items.filter((_, position) => position !== index))}>Remove issue {index + 1}</button>}
+        {issues.length > 1 && <button type="button" className="text-button" onClick={() => setIssues(items => items.filter((_, position) => position !== index))}>{t('removeIssue')} {index + 1}</button>}
       </fieldset>)}
-      {issues.length < 12 && <div><button type="button" className="button button-small" onClick={() => setIssues(items => [...items, blank()])}>Add issue</button></div>}
-      <label className="field"><span>Reason for your assessment</span><input required value={reason} maxLength={500} onChange={event => setReason(event.target.value)} /></label>
+      {issues.length < 12 && <div><button type="button" className="button button-small" onClick={() => setIssues(items => [...items, blank()])}>{t('addIssue')}</button></div>}
+      <label className="field"><span>{t('reasonForAssessment')}</span><input required value={reason} maxLength={500} onChange={event => setReason(event.target.value)} /></label>
       {(task.error || error) && <Notice error>{task.error || error}</Notice>}
-      <div><button className="button button-primary" disabled={task.pending}>{task.pending ? 'Saving…' : 'Save assessment'}</button></div>
+      <div><button className="button button-primary" disabled={task.pending}>{task.pending ? t('saving') : t('saveAssessment')}</button></div>
     </form>}</>}
   </section>
 }

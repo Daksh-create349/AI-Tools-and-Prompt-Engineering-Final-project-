@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { api, body, useQuery } from '../api'
 import type { DraftReply } from '../api'
+import { useI18n } from '../i18n'
 import { Badge, Notice, PageTitle, QueryState } from '../ui'
 
 type PreparedReply = {
@@ -16,6 +17,7 @@ export function PreparedReplies({ token }: { token: string }) {
   const [reason, setReason] = useState('')
   const [pending, setPending] = useState(false)
   const [result, setResult] = useState<{ approved: number; failures: string[] }>()
+  const { t } = useI18n()
   const rows = report.data ?? []
   const choices = rows.filter(row => selected.has(row.case_id))
 
@@ -57,15 +59,14 @@ export function PreparedReplies({ token }: { token: string }) {
   }
 
   return <>
-    <a className="text-button back-link" href="#/officer/tickets"><ArrowLeft size={16} /> Back to queue</a>
-    <PageTitle title="Review prepared replies"
-      description="Read the AI-assisted assessments and drafts, then choose which replies you approve." />
+    <a className="text-button back-link" href="#/officer/tickets"><ArrowLeft size={16} /> {t('backToQueue')}</a>
+    <PageTitle title={t('preparedTitle')} description={t('preparedDesc')} />
     <QueryState {...report} retry={report.reload} />
     {result && <>
-      {result.approved > 0 && <Notice>{result.approved} {result.approved === 1 ? 'approval' : 'approvals'} recorded.</Notice>}
+      {result.approved > 0 && <Notice>{result.approved} {result.approved === 1 ? t('approvalRecorded') : t('approvalsRecorded')}</Notice>}
       {result.failures.map(failure => <Notice key={failure} error>{failure}</Notice>)}
     </>}
-    {report.data && !rows.length && <p className="panel empty">No prepared draft is awaiting review.</p>}
+    {report.data && !rows.length && <p className="panel empty">{t('noPreparedDraft')}</p>}
     {rows.length > 0 && <form onSubmit={event => { event.preventDefault(); void approve() }}>
       {rows.map(row => <section className="panel form-stack" key={row.case_id}>
         <div className="panel-heading"><h2><a className="table-link" href={`#/officer/tickets/${row.case_id}`}>{row.case_id}</a></h2>
@@ -74,19 +75,19 @@ export function PreparedReplies({ token }: { token: string }) {
         <p className="complaint">{row.complaint_text}</p>
         <p className="small">{row.urgency_reason}</p>
         <p className="small muted">{[row.ward, row.department, row.current_queue === row.department ? null : row.current_queue,
-          row.restricted ? 'Restricted review' : null].filter(Boolean).join(' · ')}</p>
+          row.restricted ? t('restrictedReview') : null].filter(Boolean).join(' · ')}</p>
         <div className="reply-preview"><p>{row.draft.message}</p><small>{row.draft.transparency_line}</small></div>
         <label className="approval-choice"><input type="checkbox" checked={selected.has(row.case_id)} disabled={pending}
-          onChange={event => choose(row.case_id, event.target.checked)} /> I approve this reply</label>
+          onChange={event => choose(row.case_id, event.target.checked)} /> {t('approveThisReply')}</label>
       </section>)}
       <section className="panel form-stack">
         <label className="approval-choice"><input type="checkbox" checked={choices.length === rows.length} disabled={pending}
           onChange={event => setSelected(new Set(event.target.checked ? rows.map(row => row.case_id) : []))} />
-          I have reviewed all {rows.length} replies above and approve them</label>
-        <label className="field"><span>Reason for this sign-off</span><input required maxLength={200} value={reason} disabled={pending}
+          {t('reviewedAllPrefix')} {rows.length} {t('reviewedAllSuffix')}</label>
+        <label className="field"><span>{t('reasonForSignoff')}</span><input required maxLength={200} value={reason} disabled={pending}
           onChange={event => setReason(event.target.value)} /></label>
         <div><button className="button button-primary" disabled={pending || !choices.length || !reason.trim()}>
-          {pending ? 'Recording approvals…' : `Approve selected (${choices.length})`}
+          {pending ? t('recordingApprovals') : `${t('approveSelected')} (${choices.length})`}
         </button></div>
       </section>
     </form>}

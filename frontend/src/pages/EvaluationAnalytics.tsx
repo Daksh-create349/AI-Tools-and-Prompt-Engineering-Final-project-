@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 import { saveFile, useQuery, useTask } from '../api'
+import { useI18n } from '../i18n'
 import { DataTable, Notice, QueryState } from '../ui'
 
 type Counts = {
@@ -25,10 +26,11 @@ async function evaluationFile(token: string, file: string, signal?: AbortSignal)
 
 function EvidenceDownload({ token, file, children }: { token: string; file: string; children: string }) {
   const task = useTask()
+  const { t } = useI18n()
   return <div>
     <button className="text-button" type="button" disabled={task.pending}
       onClick={() => task.run(async () => saveFile(await evaluationFile(token, file), file))}>
-      <Download size={15} aria-hidden="true" />{task.pending ? 'Downloading…' : children}
+      <Download size={15} aria-hidden="true" />{task.pending ? t('downloading') : children}
     </button>
     {task.error && <Notice error>{task.error}</Notice>}
   </div>
@@ -37,6 +39,7 @@ function EvidenceDownload({ token, file, children }: { token: string; file: stri
 function EvaluationChart({ token, chart }: { token: string; chart: Chart }) {
   const [state, setState] = useState<{ url?: string; error?: string }>({})
   const [attempt, setAttempt] = useState(0)
+  const { t } = useI18n()
   useEffect(() => {
     const controller = new AbortController()
     let objectUrl: string | undefined
@@ -60,8 +63,8 @@ function EvaluationChart({ token, chart }: { token: string; chart: Chart }) {
       <img className="evaluation-chart" src={state.url} alt={chart.title} />
     </div>}
     <div className="button-row">
-      <EvidenceDownload token={token} file={chart.file}>Download PNG</EvidenceDownload>
-      <EvidenceDownload token={token} file={chart.table}>Download chart data</EvidenceDownload>
+      <EvidenceDownload token={token} file={chart.file}>{t('downloadPng')}</EvidenceDownload>
+      <EvidenceDownload token={token} file={chart.table}>{t('downloadChartData')}</EvidenceDownload>
     </div>
   </>
 }
@@ -71,6 +74,7 @@ export function EvaluationAnalytics({ token }: { token: string }) {
   const [source, setSource] = useState('reference')
   const [sort, setSort] = useState<Sort>('urgent_count_rank')
   const [figure, setFigure] = useState('urgency_by_category.png')
+  const { t, trLabel } = useI18n()
   const reference = report.data?.categories.filter(row => row.source === 'reference') ?? []
   const rows = (report.data?.categories.filter(row => row.source === source) ?? []).sort((a, b) =>
     (a[sort] ?? Infinity) - (b[sort] ?? Infinity) || b.urgent - a.urgent || a.category.localeCompare(b.category))
@@ -78,65 +82,59 @@ export function EvaluationAnalytics({ token }: { token: string }) {
   const rate = reference.filter(row => row.urgent_pct_rank === 1)
   const critical = reference.filter(row => row.critical).sort((a, b) => b.critical - a.critical)
   const chart = report.data?.charts.find(item => item.file === figure)
-  const headers = ['Complaints', 'Urgent', 'Urgent share', 'Low', 'Medium', 'High', 'Critical', 'Unavailable']
+  const headers = [t('cases'), t('urgency'), '%', trLabel('low'), trLabel('medium'), trLabel('high'), trLabel('critical'), 'N/A']
   const cells = (row: Counts) => [row.total, <strong>{row.urgent}</strong>, share(row.urgent_pct),
     row.low, row.medium, row.high, row.critical, row.unavailable]
 
   return <>
     <QueryState {...report} retry={report.reload} />
     {report.data && <>
-      <section className="panel evaluation-panel"><h2>Which complaint types were most urgent?</h2>
-        <Notice>Synthetic case study results. The evidence does not describe actual sanitation conditions in Indore.</Notice>
+      <section className="panel evaluation-panel"><h2>{t('whichUrgentQuestion')}</h2>
+        <Notice>{t('evalChartNotice')}</Notice>
         <div className="evaluation-leaders">
-          {[{ title: 'Most urgent complaints', items: volume }, { title: 'Highest urgent share', items: rate }]
+          {[{ title: t('mostUrgentComplaints'), items: volume }, { title: t('highestUrgentShare'), items: rate }]
             .map(({ title, items }) => (
             <div key={title}>
               <h3>{title}</h3>
-              {items.map(row => <p key={row.category_code}><strong>{row.category}</strong>
-                <span>{row.urgent} of {row.total} urgent · {share(row.urgent_pct)}</span></p>)}
+              {items.map(row => <p key={row.category_code}><strong>{trLabel(row.category_code)}</strong>
+                <span>{row.urgent} / {row.total} · {share(row.urgent_pct)}</span></p>)}
             </div>
           ))}
         </div>
-        {critical.length > 0 && <p className="muted small"><strong>Critical cases</strong> by category · {
-          critical.map(row => `${row.category} (${row.critical})`).join(', ')
+        {critical.length > 0 && <p className="muted small"><strong>{trLabel('critical')}</strong> · {
+          critical.map(row => `${trLabel(row.category_code)} (${row.critical})`).join(', ')
         }</p>}
-        <p className="muted small">Urgent means high or critical. The same 60 held-out complaints appear in each row.
-          The project owner approved the AI-assisted reference labels. Independent blind human labels are pending.</p>
-        <DataTable headers={['Evidence source', ...headers]} rows={report.data.totals.map(row => ({
+        <DataTable headers={[t('evidenceSource'), ...headers]} rows={report.data.totals.map(row => ({
           key: row.source, cells: [row.label, ...cells(row)],
         }))} />
       </section>
-      <section className="panel evaluation-panel"><div className="panel-heading"><h2>Category rankings</h2>
-        <EvidenceDownload token={token} file="urgency_by_category.csv">Export rankings</EvidenceDownload>
+      <section className="panel evaluation-panel"><div className="panel-heading"><h2>{t('categoryRankings')}</h2>
+        <EvidenceDownload token={token} file="urgency_by_category.csv">{t('exportRankings')}</EvidenceDownload>
       </div>
         <div className="filters">
-          <label className="field">Evidence source
+          <label className="field">{t('evidenceSource')}
             <select value={source} onChange={event => setSource(event.target.value)}>
               {report.data.totals.map(item => <option key={item.source} value={item.source}>{item.label}</option>)}
             </select>
           </label>
-          <label className="field">Rank by
+          <label className="field">{t('rankBy')}
             <select value={sort} onChange={event => setSort(event.target.value as Sort)}>
-              <option value="urgent_count_rank">Urgent complaint count</option>
-              <option value="urgent_pct_rank">Urgent share</option>
+              <option value="urgent_count_rank">{t('urgentComplaintCount')}</option>
+              <option value="urgent_pct_rank">{t('urgentComplaintShare')}</option>
             </select>
           </label>
         </div>
-        <p className="muted small">Urgent share uses all complaints in the category, including any with missing urgency.
-          The export also includes percentages among cases with a validated urgency. Ties share a rank.</p>
-        <p className="muted small evaluation-scroll-hint">Scroll across the table to see every urgency level and rank.</p>
-        <DataTable headers={['Category', ...headers, 'Count rank', 'Share rank']} rows={rows.map(row => ({
+        <DataTable headers={[t('category'), ...headers, '#1', '#2']} rows={rows.map(row => ({
           key: row.category_code,
-          cells: [row.category, ...cells(row), row.urgent_count_rank ?? '—', row.urgent_pct_rank ?? '—'],
+          cells: [trLabel(row.category_code), ...cells(row), row.urgent_count_rank ?? '—', row.urgent_pct_rank ?? '—'],
         }))} />
       </section>
-      <section className="panel"><h2>Evaluation charts</h2>
-        <div className="filters"><label className="field">Chart to display
+      <section className="panel"><h2>{t('figure')}</h2>
+        <div className="filters"><label className="field">{t('figure')}
           <select value={figure} onChange={event => setFigure(event.target.value)}>
             {report.data.charts.map(item => <option value={item.file} key={item.file}>{item.title}</option>)}
           </select>
         </label></div>
-        <p className="muted small evaluation-scroll-hint">Scroll across the chart to read the full figure.</p>
         {chart && <EvaluationChart key={chart.file} chart={chart} token={token} />}
       </section>
     </>}

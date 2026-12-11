@@ -52,8 +52,16 @@ def get_case(db, case_id):
     return dict(row)
 
 
+ALLOWED_TOUCH_FIELDS = frozenset({
+    "status", "current_queue", "priority_alert", "restricted", "urgency",
+    "urgency_reason", "ward", "processing_ms", "failure_code",
+    "route_revision", "draft_revision", "handoff_ready",
+})
+
+
 def touch(db, case_id, **fields):
-    # The field names come only from internal calls.
+    if not fields or not set(fields).issubset(ALLOWED_TOUCH_FIELDS):
+        raise ValueError("Invalid grievance update field")
     assignments = ", ".join(f"{name}=?" for name in fields)
     db.execute(f"UPDATE grievances SET {assignments}, updated_at=?, version=version+1 WHERE case_id=?",
                (*fields.values(), now(), case_id))

@@ -12,6 +12,8 @@ from referencing import Registry
 
 from prompts.render_prompt import PROMPT_DIR, VERSION, select_contract
 
+from .security import check_untrusted_text
+
 CATALOG = json.loads((PROMPT_DIR / VERSION / "contracts.schema.json").read_text(encoding="utf-8"))
 URGENCY = ("low", "medium", "high", "critical")
 DUTY = "Sanitation Duty Officer"
@@ -82,6 +84,8 @@ def require(condition, code):
 
 def input_gate(case):
     contract("case_input", case)
+    if issue := check_untrusted_text(case["complaint_text"]):
+        raise GateError(issue)
     require(not CONTACT.search(case["complaint_text"]), "possible_personal_data")
 
 
@@ -149,9 +153,13 @@ def reply_gate(context, reply, departments, *, automated):
             "reply_identity_mismatch")
     message = reply["message"]
     require(bool(HINDI.search(message)) == (context["reply_language"] == "hindi"), "reply_script_mismatch")
-    require(not CONTACT.search(message) and not UNSAFE_REPLY.search(message)
-            and not any(department.casefold() in message.casefold() for department in departments),
-            "unsafe_reply")
+    require(
+        not check_untrusted_text(message)
+        and not CONTACT.search(message)
+        and not UNSAFE_REPLY.search(message)
+        and not any(department.casefold() in message.casefold() for department in departments),
+        "unsafe_reply",
+    )
     if automated:
         require(message == NOTICES[context["reply_language"]][context["next_step"]], "unsupported_reply_wording")
 

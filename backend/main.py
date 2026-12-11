@@ -27,6 +27,10 @@ from .fallback_client import ProviderRouter
 from .portal_reports import (
     FAIRNESS_ROWS, OPERATIONS, OPERATIONS_FILES, fairness_report, model_report, operations_report,
 )
+from .security import (
+    CSP_POLICY, MUTATING_ALLOWED_ROLES, RateLimiter, VALID_ROLES,
+    check_untrusted_text, client_address, detect_prompt_injection, mask_pii,
+)
 from .triage import CATALOG, CONTACT, Conflict, GateError, Missing, RoutingRules, input_gate, require
 from .workflow import Workflow, elapsed
 
@@ -101,8 +105,30 @@ def officer_configuration():
         raise RuntimeError("Invalid CITYCARE_OFFICER_TOKENS configuration") from None
 
 
+def officer_role_configuration(accounts: dict[str, str]):
+    configured = os.environ.get("CITYCARE_OFFICER_ROLES")
+    if configured is None:
+        configured = dotenv_values(ROOT / ".env", interpolate=False).get("CITYCARE_OFFICER_ROLES")
+    roles = {identity: "supervisor" for identity in accounts}
+    if not configured:
+        return roles
+    try:
+        parsed = json.loads(configured)
+        if not isinstance(parsed, dict) or not all(
+            isinstance(identity, str) and isinstance(role, str) and role in VALID_ROLES
+            for identity, role in parsed.items()
+        ):
+            raise ValueError
+        for identity, role in parsed.items():
+            if identity in roles:
+                roles[identity] = role
+        return roles
+    except ValueError:
+        raise RuntimeError("Invalid CITYCARE_OFFICER_ROLES configuration") from None
+
+
 def export_cell(value):
-    if isinstance(value, str) and value.lstrip("\x00\r\n\t ").startswith(("=", "+", "-", "@")):
+    if isinstance(value, str) and value.lstrip("\x00\r\n\t ").startswith(("=", "+", "-", "@", "|", "%")):
         return "'" + value
     return value
 
@@ -123,19 +149,57 @@ EXPORTS = {
 
 
 def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, officer_tokens=None,
-               interval_s=5) -> FastAPI:
+               officer_roles=None, interval_s=5, docs_enabled=True, rate_limit_enabled=True) -> FastAPI:
     store = Store(database_path)
     rules = RoutingRules(ROOT / "data" / "routing_rules.csv")
     router = ProviderRouter() if client_factory is None else None
     workflow = Workflow(store, rules, router if router is not None else client_factory, interval_s=interval_s)
+    limiter = RateLimiter(enabled=rate_limit_enabled)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         store.initialize()
-        app.state.officer_tokens = officer_configuration() if officer_tokens is None else officer_tokens
+        tokens = officer_configuration() if officer_tokens is None else officer_tokens
+        app.state.officer_tokens = tokens
+        app.state.officer_roles = officer_role_configuration(tokens) if officer_roles is None else officer_roles
         yield
 
-    app = FastAPI(title="CityCare Portal", lifespan=lifespan)
+    app = FastAPI(
+        title="CityCare Portal", lifespan=lifespan,
+        docs_url="/docs" if docs_enabled else None,
+        redoc_url="/redoc" if docs_enabled else None,
+        openapi_url="/openapi.json" if docs_enabled else None,
+    )
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+        response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
+        if not (docs_enabled and request.url.path in {"/docs", "/redoc", "/openapi.json"}):
+            response.headers.setdefault("Content-Security-Policy", CSP_POLICY)
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
+    def security_log(case_id: str, event: str, data: dict, actor: str | None = None):
+        try:
+            with store.session(write=True) as db:
+                audit(db, case_id, event, data, actor)
+        except sqlite3.Error:
+            pass
+
+    def enforce_rate_limit(request: Request, bucket: str, *, limit: int, window_s: int,
+                           case_id: str = "SECURITY", actor: str | None = None):
+        ip = client_address(request)
+        retry_after = limiter.check(bucket, ip, limit=limit, window_s=window_s)
+        if retry_after is not None:
+            security_log(case_id, "rate_limited", {"bucket": bucket, "client_ip": ip, "retry_after_s": retry_after}, actor)
+            raise HTTPException(429, detail="rate_limit_exceeded", headers={"Retry-After": str(retry_after)})
 
     def officer(request: Request, credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> str:
         accounts = request.app.state.officer_tokens
@@ -145,7 +209,32 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
             for identity, token in accounts.items():
                 if secrets.compare_digest(token, credentials.credentials):
                     return identity
+        ip = client_address(request)
+        retry_after = limiter.check("auth_failure", ip, limit=15, window_s=60)
+        security_log("SECURITY", "auth_failed", {"path": request.url.path, "client_ip": ip})
+        if retry_after is not None:
+            security_log("SECURITY", "rate_limited", {"bucket": "auth_failure", "client_ip": ip, "retry_after_s": retry_after})
+            raise HTTPException(429, detail="rate_limit_exceeded", headers={"Retry-After": str(retry_after)})
         raise HTTPException(401, detail="officer_authentication_required", headers={"WWW-Authenticate": "Bearer"})
+
+    def actor_role(request: Request, identity: str) -> str:
+        return request.app.state.officer_roles.get(identity, "supervisor")
+
+    def require_mutating_role(request: Request, identity: str, *, case_id: str = "SECURITY"):
+        role = actor_role(request, identity)
+        if role not in MUTATING_ALLOWED_ROLES:
+            security_log(case_id, "rbac_denied", {"role": role, "path": request.url.path}, identity)
+            raise HTTPException(403, detail="insufficient_role_permissions")
+        return role
+
+    def require_case_access(request: Request, identity: str, case_id: str):
+        role = actor_role(request, identity)
+        with store.session() as db:
+            row = get_case(db, case_id)
+        if row["restricted"] and role not in {"supervisor", "auditor"}:
+            security_log(case_id, "rbac_denied", {"role": role, "reason": "restricted_case"}, identity)
+            raise HTTPException(403, detail="restricted_case_requires_supervisor")
+        return role
 
     Officer = Annotated[str, Depends(officer)]
 
@@ -186,14 +275,24 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
             input_gate({"case_id": data["case_id"], "complaint_text": data["complaint_text"]})
         except GateError as error:
             with store.session(write=True) as db:
-                audit(db, data["case_id"], "intake_held", {"code": str(error)}, actor)
+                audit(db, data["case_id"], "intake_held",
+                      {"code": str(error), "preview": mask_pii(data["complaint_text"][:120])}, actor)
             raise
+        if cues := detect_prompt_injection(data["complaint_text"]):
+            security_log(data["case_id"], "prompt_injection_suspected", {"patterns": cues}, actor)
         return data | {"intake_ms": elapsed(started)}
 
     @app.post("/api/public/grievances", status_code=201)
-    def submit_public(payload: PublicGrievance, response: Response):
+    def submit_public(payload: PublicGrievance, request: Request, response: Response):
+        enforce_rate_limit(request, "public_submit", limit=20, window_s=60)
         started = time.monotonic()
-        input_gate({"case_id": "CCG-4000", "complaint_text": payload.complaint_text})
+        try:
+            input_gate({"case_id": "CCG-4000", "complaint_text": payload.complaint_text})
+        except GateError as error:
+            security_log("SECURITY", "unsafe_input_blocked",
+                         {"channel": "public_portal", "code": str(error), "client_ip": client_address(request)})
+            raise
+        cues = detect_prompt_injection(payload.complaint_text)
         tracking_key = secrets.token_urlsafe(24)
         with store.session(write=True) as db:
             used = {row[0] for row in db.execute(
@@ -209,15 +308,20 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
                        (case_id, hashlib.sha256(tracking_key.encode()).hexdigest()))
             store._stage(db, case_id, "input_validation", "passed", "ok", elapsed(started), {})
             audit(db, case_id, "registered", {"synthetic": True, "channel": "public_portal"})
+            if cues:
+                audit(db, case_id, "prompt_injection_suspected", {"patterns": cues, "channel": "public_portal"})
         response.headers["Cache-Control"] = "no-store"
         return {"case_id": case_id, "tracking_key": tracking_key, "status": "queued"}
 
     @app.get("/api/public/grievances/{case_id}")
-    def track_public(case_id: CaseId, response: Response, x_tracking_key: Annotated[str | None, Header()] = None):
+    def track_public(case_id: CaseId, request: Request, response: Response,
+                     x_tracking_key: Annotated[str | None, Header()] = None):
+        enforce_rate_limit(request, "public_track", limit=30, window_s=60, case_id=case_id)
         with store.session() as db:
             receipt = db.execute("SELECT tracking_digest FROM public_receipts WHERE case_id=?", (case_id,)).fetchone()
             if (not receipt or not x_tracking_key or len(x_tracking_key) != 32 or
                     not secrets.compare_digest(receipt[0], hashlib.sha256(x_tracking_key.encode()).hexdigest())):
+                security_log(case_id, "public_track_failed", {"client_ip": client_address(request)})
                 raise Missing("tracking_receipt_not_found")
             row = get_case(db, case_id)
             ticket = {key: row[key] for key in ("case_id", "status", "language", "created_at", "updated_at")}
@@ -230,11 +334,12 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
         return ticket
 
     @app.get("/api/session")
-    def session(actor: Officer):
-        return {"officer_id": actor}
+    def session(request: Request, actor: Officer):
+        return {"officer_id": actor, "role": actor_role(request, actor)}
 
     @app.post("/api/grievances", status_code=201)
-    async def register(payload: Grievance, actor: Officer, process: bool = True):
+    async def register(payload: Grievance, request: Request, actor: Officer, process: bool = True):
+        require_mutating_role(request, actor, case_id=payload.case_id)
         case = intake(payload, actor)
         store.add([case], actor)
         if process and store.ticket(payload.case_id)["status"] == "queued":
@@ -245,12 +350,16 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
         return store.ticket(payload.case_id)
 
     @app.post("/api/grievances/{case_id}/process")
-    async def process_ticket(case_id: CaseId, actor: Officer):
+    async def process_ticket(case_id: CaseId, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
         await workflow.process(case_id, actor)
         return store.ticket(case_id)
 
     @app.post("/api/grievances/{case_id}/retry-draft")
-    async def retry_draft(case_id: CaseId, actor: Officer):
+    async def retry_draft(case_id: CaseId, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
         await workflow.process(case_id, actor, retry_draft=True)
         return store.ticket(case_id)
 
@@ -275,11 +384,13 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
             """ + filters + " ORDER BY updated_at DESC,case_id LIMIT ? OFFSET ?", (*args, limit, offset))]
 
     @app.get("/api/grievances/{case_id}")
-    def track(case_id: CaseId, _actor: Officer):
+    def track(case_id: CaseId, request: Request, actor: Officer):
+        require_case_access(request, actor, case_id)
         return store.ticket(case_id)
 
     @app.post("/api/batches", status_code=201)
-    def register_batch(payload: Batch, actor: Officer):
+    def register_batch(payload: Batch, request: Request, actor: Officer):
+        require_mutating_role(request, actor)
         ids = [item.case_id for item in payload.grievances]
         require(len(set(ids)) == len(ids), "duplicate_batch_case_ids")
         return store.batch_info(store.add([intake(item, actor) for item in payload.grievances], actor, batch=True))
@@ -299,9 +410,10 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
         return store.batch_info(batch_id)
 
     @app.post("/api/batches/{batch_id}/process")
-    async def process_batch(batch_id: Annotated[str, ApiPath(pattern=r"^[a-f0-9]{32}$")], actor: Officer,
+    async def process_batch(batch_id: Annotated[str, ApiPath(pattern=r"^[a-f0-9]{32}$")], request: Request, actor: Officer,
                             limit: Annotated[int, Query(ge=1, le=20)] = 3,
                             use_fallback_during_gemini_pause: bool = False):
+        require_mutating_role(request, actor)
         snapshot = store.batch_info(batch_id)
         if snapshot["pause_until"] and snapshot["pause_until"] > time.time():
             if not use_fallback_during_gemini_pause or router is None:
@@ -327,25 +439,55 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
         return store.batch_info(batch_id)
 
     @app.put("/api/grievances/{case_id}/assessment")
-    def assess(case_id: CaseId, payload: ManualAssessment, actor: Officer):
+    def assess(case_id: CaseId, payload: ManualAssessment, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
+        if issue := check_untrusted_text(payload.reason):
+            raise GateError(issue)
         require(not CONTACT.search(payload.reason), "possible_personal_data")
         workflow.manual_assessment(case_id, payload, actor)
         return store.ticket(case_id)
 
     @app.put("/api/grievances/{case_id}/draft")
-    def edit(case_id: CaseId, payload: EditDraft, actor: Officer):
+    def edit(case_id: CaseId, payload: EditDraft, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
+        if issue := check_untrusted_text(payload.reason) or check_untrusted_text(payload.message):
+            raise GateError(issue)
         require(not CONTACT.search(payload.reason), "possible_personal_data")
         workflow.edit(case_id, payload, actor)
         return store.ticket(case_id)
 
     @app.post("/api/grievances/{case_id}/decision")
-    def decide(case_id: CaseId, payload: OfficerDecision, actor: Officer):
+    def decide(case_id: CaseId, payload: OfficerDecision, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
+        if issue := check_untrusted_text(payload.reason):
+            raise GateError(issue)
         require(not CONTACT.search(payload.reason), "possible_personal_data")
         workflow.decide(case_id, payload, actor)
         return store.ticket(case_id)
 
+    @app.get("/api/security/audit")
+    def security_audit(request: Request, actor: Officer,
+                       limit: Annotated[int, Query(ge=1, le=200)] = 50):
+        role = actor_role(request, actor)
+        if role not in {"supervisor", "auditor"}:
+            security_log("SECURITY", "rbac_denied", {"role": role, "path": request.url.path}, actor)
+            raise HTTPException(403, detail="insufficient_role_permissions")
+        with store.session() as db:
+            return [{"case_id": row["case_id"], "event": row["event"], "actor": row["actor"],
+                     "created_at": row["created_at"], "data": json.loads(row["data_json"])}
+                    for row in db.execute(
+                        """SELECT case_id,event,actor,data_json,created_at FROM audit_events
+                           WHERE case_id='SECURITY' OR event IN (
+                             'auth_failed','rate_limited','public_track_failed','rbac_denied',
+                             'prompt_injection_suspected','unsafe_input_blocked','intake_held'
+                           ) ORDER BY id DESC LIMIT ?""", (limit,))]
+
     @app.get("/api/grievances/{case_id}/audit")
-    def case_audit(case_id: CaseId, _actor: Officer):
+    def case_audit(case_id: CaseId, request: Request, actor: Officer):
+        require_case_access(request, actor, case_id)
         with store.session() as db:
             get_case(db, case_id)
             return [{"event": row["event"], "actor": row["actor"], "created_at": row["created_at"],

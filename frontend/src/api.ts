@@ -52,12 +52,13 @@ export type Analytics = {
 
 const errors: Record<string, string> = {
   tracking_receipt_not_found: 'We couldn’t find this ticket with the details provided. Check both fields and try again.',
-  officer_authentication_required: 'The officer token was not accepted. Sign in with a valid local token.',
+  officer_authentication_required: 'The officer token was not accepted. Sign in with a valid access token.',
   officer_access_unconfigured: 'Officer access has not been configured on this backend.',
   stale_ticket_version: 'Another officer changed this ticket. Reload it before saving.',
   stale_draft_or_route: 'The version under review has changed. Reload the ticket and review it again.',
   possible_personal_data: 'Remove real contact information or links and use invented details only.',
   case_id_already_used: 'A different grievance already uses this case ID.',
+  prototype_intake_full: 'This preview has reached its report limit.',
   storage_unavailable: 'The ticket database is temporarily unavailable.',
   schema_validation_failed: 'Some fields do not match the expected format. Check the entered details.',
   unsafe_reply: 'Remove contact details, named departments, deadlines or unsupported promises from the reply.',
@@ -75,7 +76,7 @@ export async function api<T>(path: string, options: RequestInit & { token?: stri
   try { response = await fetch(`/api${path}`, { ...init, headers, cache: 'no-store' }) }
   catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') throw error
-    throw new Error('The backend could not be reached. Check the local server and try again.')
+    throw new Error('CityCare is temporarily unavailable. Please try again.')
   }
   if (!response.ok) {
     const result = await response.json().catch(() => null)

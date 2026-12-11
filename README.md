@@ -4,11 +4,11 @@
 **Student** Daksh Ranjan Srivastava, Roll no. 150096725087  
 **Course** B.Tech CSE 2025–29, Semester III, AI and Prompt Engineering
 
-CityCare is an academic prototype for sanitation complaints in Indore. A resident can report a problem in English, Hindi or Hinglish. The portal identifies the issue, extracts reported location details, estimates urgency and drafts a reply. Deterministic rules propose the route. An officer checks the evidence and makes the release decision.
+CityCare is a sanitation reporting and tracking preview for Indore. A resident can report a problem in English, Hindi or Hinglish. The portal identifies the issue, extracts reported location details, estimates urgency and drafts a reply. Deterministic rules propose the route. An officer checks the evidence and makes the release decision.
 
 The design workload is **3,500 grievances per month**. The dataset contains **360 invented complaints**, and the saved demo contains **96 synthetic tickets** across two separate runs. This project uses hypothetical departments and four synthetic wards.
 
-[Flowchart](#grievance-flowchart) · [Reports and slides](#start-here) · [Run the demo](#run-the-saved-demonstration) · [Architecture](#system-architecture) · [Results](#how-the-system-was-tested)
+[Flowchart](#grievance-flowchart) · [Reports and slides](#start-here) · [Run the demo](#run-the-saved-demonstration) · [Deployment preview](documentation/deployment.md) · [Architecture](#system-architecture) · [Results](#how-the-system-was-tested)
 
 ## Grievance flowchart
 
@@ -16,7 +16,7 @@ The design workload is **3,500 grievances per month**. The dataset contains **36
 
 Rounded shapes mark the start or an outcome. Diamonds mark decisions. Green hexagons mark human review.
 
-The priority and sensitivity checks can alert the duty officer or restrict a ticket while the chain runs. A validated route and draft are saved for an officer to review. Approval releases the reply in the prototype. A clarification reply can be approved while a field handoff remains held for incomplete location or unclassified issues. The audit log records the checks, route changes and officer actions.
+The priority and sensitivity checks can alert the duty officer or restrict a ticket while the chain runs. A validated route and draft are saved for an officer to review. Approval makes the reply visible in ticket tracking. A clarification reply can be approved while a field handoff remains held for incomplete location or unclassified issues. The audit log records the checks, route changes and officer actions.
 
 [Editable Mermaid](documentation/diagrams/readme_workflow.mmd) · [Full workflow with escalation and audit branches](documentation/diagrams/workflow.svg) · [Workflow design](documentation/workflow_design.md)
 
@@ -116,13 +116,13 @@ Use the three-page report for the brief's 2–3 page deliverable. The expanded r
 | Submit a synthetic grievance and receive a tracking receipt. | Open the queue and filter grievances by status, language or urgency. |
 | Track a ticket and see its released reply when available. | Inspect quotes, routes, model-stage results and current draft wording. |
 | Read the acknowledgment in the language used to file the grievance. | Correct assessments, revise drafts, return or reject replies, and record approvals. |
-| See the academic prototype label throughout the portal. | Compare model results, inspect matched fairness and view urgency analytics and decision logs. |
+| See that sample reports are for the preview. | Compare model results, inspect matched fairness and view urgency analytics and decision logs. |
 
 The same frontend supports live model processing and an evidence replay using the saved SQLite database. The replay demonstrates the user journey and already recorded decisions without consuming an API quota.
 
 ### Screenshots from the running portal
 
-![CityCare homepage showing the academic prototype label, the Submit a grievance and Track a ticket actions, and a photograph of Rajwada Palace](documentation/screenshots/01_home.png)
+![CityCare homepage with reporting and tracking actions and the Rajwada Palace photograph](documentation/screenshots/01_home.png)
 
 | View | What to look for |
 |---|---|
@@ -297,7 +297,7 @@ The genuine officer decisions are in the [30-case approval record](evaluation/pr
 
 ## Responsible use and deployment decision
 
-**Go for a supervised academic demonstration with synthetic data.** Public deployment would require independent local evaluation, safeguards for personal data and evidence that the workflow is safe for real service use.
+**Go for a supervised preview with sample reports.** Public deployment would require independent local evaluation, safeguards for personal data and evidence that the workflow is safe for real service use.
 
 | Control | Implementation and evidence |
 |---|---|
