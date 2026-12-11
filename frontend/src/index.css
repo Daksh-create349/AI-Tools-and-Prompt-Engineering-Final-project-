@@ -78,6 +78,14 @@ main:focus { outline: none; }
 .hero-photo figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 .workflow-overview { padding-block: 31px 38px; }
 .workflow-overview > h2 { margin-bottom: 15px; font-size: 1.45rem; }
+.channel-overview { padding-top: 28px; }
+.channel-overview > h2 { margin-bottom: 15px; font-size: 1.45rem; }
+.channel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.channel-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; margin-bottom: 0; border-top: 3px solid var(--navy); }
+.channel-card p { color: var(--muted); font-size: .92rem; }
+.channel-head { display: flex; align-items: center; gap: 9px; color: var(--navy); }
+.channel-head svg { color: var(--link); flex-shrink: 0; }
+@media (max-width: 760px) { .channel-grid { grid-template-columns: 1fr; } }
 .step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: #fff; }
 .step-grid article { display: flex; align-items: flex-start; gap: 13px; padding: 17px 19px; }
 .step-grid article + article { border-left: 1px solid var(--line); }

@@ -164,11 +164,12 @@ async def generate_chat(http, route, system, user, schema, *, on_response=None):
 
 
 class ProviderRouter:
-    def __init__(self, *, transport=None, gemini_factory=GeminiClient):
+    def __init__(self, *, transport=None, gemini_factory=GeminiClient, only_provider: str | None = None):
         self.cooldowns = {}
         self.groq_usage = deque()
         self.transport = transport
         self.gemini_factory = gemini_factory
+        self.only_provider = only_provider
 
     def defer_gemini(self, seconds):
         self.cooldowns["gemini"] = max(self.cooldowns.get("gemini", 0), time.monotonic() + seconds)
@@ -200,21 +201,30 @@ class ProviderRouter:
 class RoutedClient:
     def __init__(self, router):
         self.router = router
-        self.preferred = "gemini"
+        self.preferred = router.only_provider or "gemini"
         self.stack = AsyncExitStack()
         self.gemini = None
 
     async def __aenter__(self):
         await self.stack.__aenter__()
         try:
-            self.routes = configured_routes()
-            try:
-                free_tier_key()
-                self.has_gemini = True
-            except ConfigurationError:
-                self.has_gemini = False
-                if not self.routes:
-                    raise
+            routes = configured_routes()
+            if self.router.only_provider:
+                self.routes = [r for r in routes if r.provider == self.router.only_provider]
+                self.has_gemini = self.router.only_provider == "gemini"
+                if self.has_gemini:
+                    free_tier_key()
+                elif not self.routes:
+                    raise ConfigurationError(f"{self.router.only_provider.upper()}_API_KEY is required.")
+            else:
+                self.routes = routes
+                try:
+                    free_tier_key()
+                    self.has_gemini = True
+                except ConfigurationError:
+                    self.has_gemini = False
+                    if not self.routes:
+                        raise
             self.http = await self.stack.enter_async_context(httpx2.AsyncClient(
                 timeout=httpx2.Timeout(45, connect=10), follow_redirects=False, trust_env=False,
                 transport=self.router.transport))

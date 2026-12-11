@@ -1,6 +1,6 @@
-import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, MapPin, Search, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, Globe, MapPin, Mic, Search, Send, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
-import { api, body, languages, saveFile, useTask, dateTime } from '../api'
+import { api, body, languages, saveFile, useQuery, useTask, dateTime } from '../api'
 import type { DraftReply, Receipt } from '../api'
 import { useI18n } from '../i18n'
 import { Badge, Notice, PageTitle } from '../ui'
@@ -8,8 +8,13 @@ import { Badge, Notice, PageTitle } from '../ui'
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Rajwada_Palace,_Indore.jpg'
 const receiptStorage = 'citycare-latest-receipt'
 
+type ChannelsInfo = { telegram_enabled: boolean; telegram_bot_url: string | null }
+
 export function Home() {
   const { t } = useI18n()
+  const channels = useQuery<ChannelsInfo>('/channels')
+  const tgUrl = channels.data?.telegram_bot_url
+
   return <>
     <section className="hero" aria-labelledby="home-title">
       <div className="shell hero-grid">
@@ -19,6 +24,7 @@ export function Home() {
           <p className="hero-summary">{t('heroSummary')}</p>
           <div className="button-row hero-actions">
             <a className="button button-primary" href="#/submit"><FilePlus2 size={18} aria-hidden="true" /> {t('heroSubmitCta')} <ArrowRight size={17} aria-hidden="true" /></a>
+            {tgUrl && <a className="button" href={tgUrl} target="_blank" rel="noopener noreferrer"><Send size={17} aria-hidden="true" /> {t('heroTelegramCta')}</a>}
             <a className="button" href="#/track"><Search size={18} aria-hidden="true" /> {t('heroTrackCta')}</a>
           </div>
           <p className="hero-note"><ShieldCheck size={16} aria-hidden="true" /> {t('heroNote')}</p>
@@ -29,6 +35,22 @@ export function Home() {
             <a href={photoSource} title="Photo by Bernard Gagnon. Resized and cropped for display.">{t('heroPhotoCredit')}</a>
           </figcaption>
         </figure>
+      </div>
+    </section>
+    <section className="shell channel-overview" aria-labelledby="channels-heading">
+      <h2 id="channels-heading">{t('channelsHeading')}</h2>
+      <div className="channel-grid">
+        <article className="panel channel-card">
+          <div className="channel-head"><Globe size={20} aria-hidden="true" /><h3>{t('channelWebTitle')}</h3></div>
+          <p>{t('channelWebDesc')}</p>
+          <div><a className="button button-primary" href="#/submit">{t('channelWebBtn')} <ArrowRight size={16} aria-hidden="true" /></a></div>
+        </article>
+        <article className="panel channel-card">
+          <div className="channel-head"><Mic size={20} aria-hidden="true" /><h3>{t('channelTgTitle')}</h3></div>
+          <p>{t('channelTgDesc')}</p>
+          {tgUrl ? <div><a className="button" href={tgUrl} target="_blank" rel="noopener noreferrer"><Send size={16} aria-hidden="true" /> {t('channelTgBtn')}</a></div>
+            : <p className="small muted">{t('channelTgUnconfigured')}</p>}
+        </article>
       </div>
     </section>
     <section className="shell workflow-overview" aria-labelledby="workflow-heading">
@@ -44,14 +66,20 @@ export function Home() {
 
 export function Submit() {
   const [language, setLanguage] = useState('english')
+  const [zone, setZone] = useState('')
   const [description, setDescription] = useState('')
   const [synthetic, setSynthetic] = useState(false)
   const [receipt, setReceipt] = useState<Receipt>()
   const task = useTask()
   const { t, trLabel } = useI18n()
+  const channels = useQuery<ChannelsInfo>('/channels')
+  const tgUrl = channels.data?.telegram_bot_url
 
   return <div className="shell public-page">
-    <PageTitle title={t('submitTitle')} description={t('submitDesc')} />
+    <PageTitle title={t('submitTitle')} description={t('submitDesc')}>
+      {tgUrl && <a className="button button-small" href={tgUrl} target="_blank" rel="noopener noreferrer"><Send size={15} aria-hidden="true" /> {t('heroTelegramCta')}</a>}
+    </PageTitle>
+    {tgUrl && !receipt && <Notice>{t('preferTelegramNote')} <a className="table-link" href={tgUrl} target="_blank" rel="noopener noreferrer">{t('channelTgBtn')}</a></Notice>}
     {receipt ? <section className="panel receipt">
       <Badge value={receipt.status} />
       <h2>{t('grievanceRegistered')}</h2>
@@ -62,13 +90,17 @@ export function Submit() {
         <button type="button" className="button" onClick={() => saveFile(new Blob([
           `CityCare Portal\nTicket ID: ${receipt.case_id}\nPrivate tracking key: ${receipt.tracking_key}\n`,
         ], { type: 'text/plain' }), `${receipt.case_id}-receipt.txt`)}>{t('saveReceipt')}</button>
-        <button type="button" className="text-button" onClick={() => { setReceipt(undefined); setDescription(''); setSynthetic(false) }}>{t('submitAnother')}</button>
+        <button type="button" className="text-button" onClick={() => { setReceipt(undefined); setDescription(''); setZone(''); setSynthetic(false) }}>{t('submitAnother')}</button>
       </div>
     </section> : <div className="form-layout">
       <form className="panel form-stack" onSubmit={async event => {
         event.preventDefault()
+        const baseText = description.trim()
+        const tag = zone && !baseText.includes(zone) ? `\nPilot ward: ${zone}` : ''
+        const maxBase = 8000 - tag.length
+        const complaint_text = (baseText.length > maxBase ? baseText.slice(0, maxBase).trimEnd() : baseText) + tag
         const result = await task.run(() => api<Receipt>('/public/grievances', body({
-          complaint_text: description.trim(), language, synthetic,
+          complaint_text, language, synthetic,
         })))
         if (result) {
           try { sessionStorage.setItem(receiptStorage, JSON.stringify(result.data)) } catch { /* Private storage may be unavailable. */ }
@@ -79,6 +111,13 @@ export function Submit() {
         <label className="field"><span>{t('languageLabel')}</span><select aria-label={t('languageLabel')} value={language} onChange={event => setLanguage(event.target.value)}>
           {languages.map(item => <option value={item} key={item}>{trLabel(item)}</option>)}
         </select></label>
+        <label className="field"><span>{t('syntheticZoneLabel')}</span><select aria-label={t('syntheticZoneLabel')} value={zone} onChange={event => setZone(event.target.value)}>
+          <option value="">{t('syntheticZoneAuto')}</option>
+          <option value="CW-01">{t('zoneCW01')}</option>
+          <option value="CW-02">{t('zoneCW02')}</option>
+          <option value="CW-03">{t('zoneCW03')}</option>
+          <option value="CW-04">{t('zoneCW04')}</option>
+        </select><small>{t('syntheticZoneHelp')}</small></label>
         <label className="field"><span>{t('describeIssue')}</span><textarea aria-label={t('describeIssue')} required rows={7} maxLength={8000}
           value={description} onChange={event => setDescription(event.target.value)} aria-describedby="description-help"
           placeholder={t('issuePlaceholder')} />

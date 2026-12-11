@@ -1,5 +1,6 @@
 """CityCare FastAPI entry point."""
 
+import asyncio
 import csv
 import hashlib
 import io
@@ -31,6 +32,7 @@ from .security import (
     CSP_POLICY, MUTATING_ALLOWED_ROLES, RateLimiter, VALID_ROLES,
     check_untrusted_text, client_address, detect_prompt_injection, mask_pii,
 )
+from .telegram_bot import TelegramBot, telegram_configuration
 from .triage import CATALOG, CONTACT, Conflict, GateError, Missing, RoutingRules, input_gate, require
 from .workflow import Workflow, elapsed
 
@@ -162,7 +164,27 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
         tokens = officer_configuration() if officer_tokens is None else officer_tokens
         app.state.officer_tokens = tokens
         app.state.officer_roles = officer_role_configuration(tokens) if officer_roles is None else officer_roles
-        yield
+        tg_config = telegram_configuration()
+        app.state.telegram_config = tg_config
+        tg_workflow = Workflow(
+            store, rules,
+            ProviderRouter(only_provider="openai") if client_factory is None else client_factory,
+            interval_s=1,
+        )
+        bot = TelegramBot(tg_config, store, tg_workflow) if tg_config else None
+        app.state.telegram_bot = bot
+        poll_task = asyncio.create_task(bot.poll_forever()) if (bot and tg_config.polling) else None
+        try:
+            yield
+        finally:
+            if poll_task:
+                poll_task.cancel()
+                try:
+                    await poll_task
+                except asyncio.CancelledError:
+                    pass
+            if bot:
+                await bot.close()
 
     app = FastAPI(
         title="CityCare Portal", lifespan=lifespan,
@@ -267,6 +289,31 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
             response.status_code = 503
             return HealthStatus(status="unavailable", database="unavailable")
         return HealthStatus(status="ready", database="ready")
+
+    @app.get("/api/channels")
+    def channels(request: Request):
+        tg_config = getattr(request.app.state, "telegram_config", None)
+        return {
+            "telegram_enabled": bool(tg_config),
+            "telegram_bot_url": f"https://t.me/{tg_config.username}" if (tg_config and tg_config.username) else None,
+        }
+
+    @app.post("/api/telegram/webhook")
+    async def telegram_webhook(request: Request, x_telegram_bot_api_secret_token: Annotated[str | None, Header()] = None):
+        enforce_rate_limit(request, "tg_webhook", limit=60, window_s=60)
+        bot = getattr(request.app.state, "telegram_bot", None)
+        tg_config = getattr(request.app.state, "telegram_config", None)
+        if not bot or not tg_config:
+            raise HTTPException(404, detail="telegram_bot_unconfigured")
+        if not tg_config.webhook_secret:
+            raise HTTPException(503, detail="webhook_secret_unconfigured")
+        if not secrets.compare_digest(tg_config.webhook_secret, x_telegram_bot_api_secret_token or ""):
+            security_log("SECURITY", "auth_failed", {"path": request.url.path, "client_ip": client_address(request)})
+            raise HTTPException(403, detail="invalid_webhook_secret")
+        payload = await request.json()
+        if isinstance(payload, dict):
+            await bot.handle_update(payload)
+        return {"ok": True}
 
     def intake(payload, actor):
         data = payload.model_dump(exclude={"synthetic"})
