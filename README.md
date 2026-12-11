@@ -10,6 +10,14 @@ The design workload is **3,500 grievances per month**. The dataset contains **36
 
 [Flowchart](#grievance-flowchart) · [Reports and slides](#start-here) · [Run the demo](#run-the-saved-demonstration) · [Deployment preview](documentation/deployment.md) · [Architecture](#system-architecture) · [Results](#how-the-system-was-tested)
 
+## Use CityCare on Telegram
+
+Choose **Use on Telegram** on the homepage or grievance form to open the configured CityCare bot. Tap **Start → Report an issue**, choose English, Hindi or Hinglish for the complaint, then select or skip the zone. Send a sample complaint as text or a voice note. For voice, check the transcript and confirm it before submission. Save the ticket ID and private tracking key to check the status in Telegram or on the website.
+
+The homepage includes an English and Hindi phone walkthrough. Play or pause it, or select a step to see an example conversation. The example runs locally and sends no messages. The buttons use the [official Telegram logo](https://telegram.org/tour/screenshots).
+
+For a local installation, configure `TELEGRAM_BOT_TOKEN` and `CITYCARE_TELEGRAM_BOT_USERNAME` on the backend. The frontend reads the public bot link from `/api/channels`. If the channel is unavailable, the web form remains available.
+
 ## Grievance flowchart
 
 [![CityCare flowchart from intake to AI triage, validation and rule-based routing. Failed checks can retry or go to an officer. An approved draft is visible in tracking. Returned drafts can be revised and rejected drafts stay withheld.](documentation/diagrams/readme_workflow.png)](documentation/diagrams/readme_workflow.svg)

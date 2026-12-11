@@ -1,9 +1,11 @@
-import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, Globe, MapPin, Mic, Search, Send, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, Globe, MapPin, Search, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { api, body, languages, saveFile, useQuery, useTask, dateTime } from '../api'
 import type { DraftReply, Receipt } from '../api'
 import { useI18n } from '../i18n'
 import { Badge, Notice, PageTitle } from '../ui'
+
+import { TelegramGuide, TelegramLogo } from './TelegramGuide'
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Rajwada_Palace,_Indore.jpg'
 const receiptStorage = 'citycare-latest-receipt'
@@ -24,7 +26,7 @@ export function Home() {
           <p className="hero-summary">{t('heroSummary')}</p>
           <div className="button-row hero-actions">
             <a className="button button-primary" href="#/submit"><FilePlus2 size={18} aria-hidden="true" /> {t('heroSubmitCta')} <ArrowRight size={17} aria-hidden="true" /></a>
-            {tgUrl && <a className="button" href={tgUrl} target="_blank" rel="noopener noreferrer"><Send size={17} aria-hidden="true" /> {t('heroTelegramCta')}</a>}
+            {tgUrl && <a className="button" href={tgUrl} target="_blank" rel="noopener noreferrer"><TelegramLogo /> {t('heroTelegramCta')}</a>}
             <a className="button" href="#/track"><Search size={18} aria-hidden="true" /> {t('heroTrackCta')}</a>
           </div>
           <p className="hero-note"><ShieldCheck size={16} aria-hidden="true" /> {t('heroNote')}</p>
@@ -46,13 +48,14 @@ export function Home() {
           <div><a className="button button-primary" href="#/submit">{t('channelWebBtn')} <ArrowRight size={16} aria-hidden="true" /></a></div>
         </article>
         <article className="panel channel-card">
-          <div className="channel-head"><Mic size={20} aria-hidden="true" /><h3>{t('channelTgTitle')}</h3></div>
+          <div className="channel-head"><TelegramLogo /><h3>{t('channelTgTitle')}</h3></div>
           <p>{t('channelTgDesc')}</p>
-          {tgUrl ? <div><a className="button" href={tgUrl} target="_blank" rel="noopener noreferrer"><Send size={16} aria-hidden="true" /> {t('channelTgBtn')}</a></div>
+          {tgUrl ? <div><a className="button" href={tgUrl} target="_blank" rel="noopener noreferrer"><TelegramLogo /> {t('channelTgBtn')}</a></div>
             : <p className="small muted">{t('channelTgUnconfigured')}</p>}
         </article>
       </div>
     </section>
+    <TelegramGuide />
     <section className="shell workflow-overview" aria-labelledby="workflow-heading">
       <h2 id="workflow-heading">{t('workflowHeading')}</h2>
       <div className="step-grid">
@@ -77,7 +80,7 @@ export function Submit() {
 
   return <div className="shell public-page">
     <PageTitle title={t('submitTitle')} description={t('submitDesc')}>
-      {tgUrl && <a className="button button-small" href={tgUrl} target="_blank" rel="noopener noreferrer"><Send size={15} aria-hidden="true" /> {t('heroTelegramCta')}</a>}
+      {tgUrl && <a className="button button-small" href={tgUrl} target="_blank" rel="noopener noreferrer"><TelegramLogo /> {t('heroTelegramCta')}</a>}
     </PageTitle>
     {tgUrl && !receipt && <Notice>{t('preferTelegramNote')} <a className="table-link" href={tgUrl} target="_blank" rel="noopener noreferrer">{t('channelTgBtn')}</a></Notice>}
     {receipt ? <section className="panel receipt">
