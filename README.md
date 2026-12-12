@@ -159,7 +159,9 @@ For a fresh copy of the project, put your own private officer token in a root `.
 CITYCARE_OFFICER_TOKENS={"demo-officer":"replace-with-your-own-private-token"}
 ```
 
-Copy the included synthetic snapshot into a local working database if one does not already exist, then run the replay server.
+For normal web and Telegram intake, run the live portal with `.venv/bin/python -m uvicorn backend.serve:app --host 127.0.0.1 --port 8000`. The resident site, officer workspace and configured bot share `data/citycare.sqlite3`. See [deployment and storage](documentation/deployment.md).
+
+For an isolated evaluation replay, copy the included synthetic snapshot if the replay database does not already exist. Run the replay instead of the live portal on this port. Telegram intake is disabled in replay mode.
 
 ```sh
 if [ ! -e data/workflow_qa.sqlite3 ]; then

@@ -13,7 +13,7 @@ from pathlib import Path
 import httpx2
 from dotenv import dotenv_values
 
-from .database import audit, current_draft, disclosed_reply, get_case, now
+from .database import audit, current_draft, disclosed_reply, get_case, now, resolve_public_receipt
 from .model_client import ROOT
 from .security import RateLimiter, check_untrusted_text, detect_prompt_injection, mask_pii
 from .triage import CONTACT, Conflict, GateError, Missing, input_gate
@@ -453,13 +453,12 @@ class TelegramBot:
             await self._send(chat_id, self._t(sess, "rate_limited"))
             return
         with self.store.session() as db:
-            receipt = db.execute("SELECT tracking_digest FROM public_receipts WHERE case_id=?", (case_id,)).fetchone()
-            if (not receipt or len(tracking_key) != 32 or
-                    not secrets.compare_digest(receipt[0], hashlib.sha256(tracking_key.encode()).hexdigest())):
+            resolved_id = resolve_public_receipt(db, case_id, tracking_key)
+            if resolved_id is None:
                 audit(db, case_id, "public_track_failed", {"channel": "telegram_bot"})
                 await self._send(chat_id, self._t(sess, "track_not_found"))
                 return
-            row = get_case(db, case_id)
+            row = get_case(db, resolved_id)
             reply_block = self._t(sess, "reply_pending")
             if row["status"] == "approved":
                 draft = current_draft(db, row)

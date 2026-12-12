@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import os
+import secrets
 import sqlite3
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
@@ -11,6 +13,27 @@ from uuid import uuid4
 from .triage import Conflict, Missing
 
 DATABASE_PATH = Path(__file__).resolve().parent.parent / "data" / "citycare.sqlite3"
+
+def configured_database_path() -> Path:
+    path = Path(os.environ.get("CITYCARE_DATABASE_PATH", DATABASE_PATH))
+    if not path.is_absolute():
+        raise RuntimeError("CITYCARE_DATABASE_PATH must be an absolute path.")
+    return path
+
+
+def resolve_public_receipt(db, case_id, tracking_key):
+    if not tracking_key or len(tracking_key) != 32:
+        return None
+    digest = hashlib.sha256(tracking_key.encode()).hexdigest()
+    candidates = db.execute("""
+        SELECT case_id, tracking_digest FROM public_receipts WHERE case_id=?
+        UNION ALL
+        SELECT r.case_id, r.tracking_digest FROM public_receipt_aliases a
+        JOIN public_receipts r USING(case_id) WHERE a.original_case_id=?
+    """, (case_id, case_id))
+    return next((candidate for candidate, expected in candidates
+                 if secrets.compare_digest(expected, digest)), None)
+
 
 def now():
     return datetime.now(UTC).isoformat(timespec="milliseconds")

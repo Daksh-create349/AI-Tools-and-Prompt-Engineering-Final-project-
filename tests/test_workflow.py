@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from fastapi.testclient import TestClient
 
-from backend.database import OFFICER_DISCLOSURES
+from backend.database import OFFICER_DISCLOSURES, Store
 from backend.main import create_app
 from backend.model_client import Attempt, GeminiClient, ModelResult, ROOT, Usage
 from backend.triage import DUTY, NOTICES, RESTRICTED, TRIAGE, GateError, RoutingRules, contract
@@ -114,8 +114,9 @@ class WorkflowTests(unittest.TestCase):
     def setUp(self):
         directory = self.enterContext(TemporaryDirectory())
         self.double = ModelDouble()
+        self.database = Path(directory) / "test.sqlite3"
         self.client = self.enterContext(TestClient(create_app(
-            Path(directory) / "test.sqlite3", client_factory=lambda: self.double, interval_s=0,
+            self.database, client_factory=lambda: self.double, interval_s=0,
             officer_tokens={"officer-one": "local-software-test-officer-token"},
         )))
         self.headers = {"Authorization": "Bearer local-software-test-officer-token"}
@@ -241,6 +242,25 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(ticket["status"], "manual_review")
         self.assertIsNone(ticket["urgency"])
         self.assertIsNone(ticket["draft"])
+
+    def test_recovered_receipt_resolves_collision_without_sharing_access(self):
+        payload = grievance()
+        payload.pop("case_id")
+        first = self.client.post("/api/public/grievances", json=payload).json()
+        second = self.client.post("/api/public/grievances", json=payload).json()
+        with Store(self.database).session(write=True) as db:
+            db.execute("INSERT INTO public_receipt_aliases VALUES (?,?)",
+                       (first["case_id"], second["case_id"]))
+
+        def lookup(case_id, key):
+            return self.client.get(f"/api/public/grievances/{case_id}", headers={"X-Tracking-Key": key})
+
+        for receipt in (first, second):
+            result = lookup(first["case_id"], receipt["tracking_key"])
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(result.json()["case_id"], receipt["case_id"])
+        self.assertEqual(lookup(second["case_id"], first["tracking_key"]).status_code, 404)
+        self.assertEqual(lookup(first["case_id"], "x" * 32).status_code, 404)
 
     def test_public_receipt_gates_access_and_only_releases_approved_reply(self):
         payload = grievance()

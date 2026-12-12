@@ -88,3 +88,9 @@ CREATE TABLE IF NOT EXISTS public_receipts (
     case_id TEXT PRIMARY KEY REFERENCES grievances(case_id),
     tracking_digest TEXT NOT NULL UNIQUE
 );
+
+CREATE TABLE IF NOT EXISTS public_receipt_aliases (
+    original_case_id TEXT NOT NULL,
+    case_id TEXT NOT NULL REFERENCES public_receipts(case_id),
+    PRIMARY KEY (original_case_id, case_id)
+);

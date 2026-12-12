@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from .database import AI_REVIEW_ACTOR, DATABASE_PATH, Store, audit, check_database, current_draft, disclosed_reply, get_case, now
+from .database import AI_REVIEW_ACTOR, Store, audit, check_database, configured_database_path, resolve_public_receipt, current_draft, disclosed_reply, get_case, now
 from .model_client import ROOT
 from .fallback_client import ProviderRouter
 from .portal_reports import (
@@ -150,8 +150,9 @@ EXPORTS = {
 }
 
 
-def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, officer_tokens=None,
-               officer_roles=None, interval_s=5, docs_enabled=True, rate_limit_enabled=True) -> FastAPI:
+def create_app(database_path: Path | None = None, *, client_factory=None, officer_tokens=None,
+               officer_roles=None, interval_s=5, docs_enabled=True, rate_limit_enabled=True, telegram_enabled=True) -> FastAPI:
+    database_path = configured_database_path() if database_path is None else database_path
     store = Store(database_path)
     rules = RoutingRules(ROOT / "data" / "routing_rules.csv")
     router = ProviderRouter() if client_factory is None else None
@@ -164,7 +165,7 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
         tokens = officer_configuration() if officer_tokens is None else officer_tokens
         app.state.officer_tokens = tokens
         app.state.officer_roles = officer_role_configuration(tokens) if officer_roles is None else officer_roles
-        tg_config = telegram_configuration()
+        tg_config = telegram_configuration() if telegram_enabled else None
         app.state.telegram_config = tg_config
         tg_workflow = Workflow(
             store, rules,
@@ -365,12 +366,11 @@ def create_app(database_path: Path = DATABASE_PATH, *, client_factory=None, offi
                      x_tracking_key: Annotated[str | None, Header()] = None):
         enforce_rate_limit(request, "public_track", limit=30, window_s=60, case_id=case_id)
         with store.session() as db:
-            receipt = db.execute("SELECT tracking_digest FROM public_receipts WHERE case_id=?", (case_id,)).fetchone()
-            if (not receipt or not x_tracking_key or len(x_tracking_key) != 32 or
-                    not secrets.compare_digest(receipt[0], hashlib.sha256(x_tracking_key.encode()).hexdigest())):
+            resolved_id = resolve_public_receipt(db, case_id, x_tracking_key)
+            if resolved_id is None:
                 security_log(case_id, "public_track_failed", {"client_ip": client_address(request)})
                 raise Missing("tracking_receipt_not_found")
-            row = get_case(db, case_id)
+            row = get_case(db, resolved_id)
             ticket = {key: row[key] for key in ("case_id", "status", "language", "created_at", "updated_at")}
             if row["status"] == "approved":
                 draft = current_draft(db, row)

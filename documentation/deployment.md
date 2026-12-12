@@ -11,7 +11,7 @@ From the project root, use Node.js 22 and Python 3.12.
 .venv/bin/python -m uvicorn backend.serve:app --host 127.0.0.1 --port 8000
 ```
 
-Open the local homepage at `http://127.0.0.1:8000/` and check `/api/health`. This command uses the normal local database. To keep a smoke test isolated, set `CITYCARE_DATABASE_PATH` to an absolute path in a temporary directory before booting the app. For the historical demonstration and evaluation records, use the separate replay instructions in the README.
+Open the local homepage at `http://127.0.0.1:8000/` and check `/api/health`. The resident site, officer workspace and Telegram bot use `data/citycare.sqlite3` by default. Both FastAPI entry points honor the same absolute `CITYCARE_DATABASE_PATH` environment variable. Run one live backend. The evaluation replay has a separate database and leaves Telegram intake disabled. To keep a smoke test isolated, set `CITYCARE_DATABASE_PATH` to an absolute path in a temporary directory before booting the app. For the historical demonstration and evaluation records, use the separate replay instructions in the README.
 
 ## Build and configure a hosted preview
 

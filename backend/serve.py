@@ -11,7 +11,6 @@ from .main import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
 frontend = ROOT / "frontend" / "dist"
-database = Path(os.environ.get("CITYCARE_DATABASE_PATH", ROOT / "data" / "citycare.sqlite3"))
 allowed_hosts = [
     host.strip()
     for host in os.environ.get("CITYCARE_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
@@ -20,12 +19,10 @@ allowed_hosts = [
 
 if not (frontend / "index.html").is_file():
     raise RuntimeError("Build the frontend before starting the CityCare preview.")
-if not database.is_absolute():
-    raise RuntimeError("CITYCARE_DATABASE_PATH must be an absolute path.")
 if not allowed_hosts or "*" in allowed_hosts:
     raise RuntimeError("CITYCARE_ALLOWED_HOSTS must list specific hostnames.")
 
-app = create_app(database, docs_enabled=False)
+app = create_app(docs_enabled=False)
 
 
 @app.middleware("http")
