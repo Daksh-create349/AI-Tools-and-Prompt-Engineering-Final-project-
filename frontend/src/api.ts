@@ -19,7 +19,7 @@ export const urgencies = ['low', 'medium', 'high', 'critical']
 
 export type Ticket = {
   case_id: string; status: string; language: string; model: string; version: number;
-  urgency: string | null; ward: string | null; current_queue: string | null; restricted: number; updated_at: string
+  pending_follow_ups?: number; urgency: string | null; ward: string | null; current_queue: string | null; restricted: number; updated_at: string
 }
 export type DraftReply = { message: string; transparency_line: string }
 export type Route = {
@@ -33,6 +33,9 @@ export type AssessmentIssue = {
   location?: { status: string; ward: string | null; evidence: string[] }
   triggers: { code: string; evidence: string }[]
 }
+export type FollowUp = {
+  id: number; sender: 'resident' | 'officer'; message: string; created_at: string; reviewed_at?: string | null
+}
 export type Detail = Ticket & {
   complaint_text: string; urgency_reason: string | null; failure_code: string | null; handoff_ready: number
   stages: { stage: string; gate: string; code: string; elapsed_ms: number }[]
@@ -41,6 +44,8 @@ export type Detail = Ticket & {
   officer_actions: { officer_id: string; action: string; reason: string; created_at: string }[]
   routes: Route[]
   assessment_issues?: AssessmentIssue[]
+  follow_ups?: FollowUp[]
+  has_public_receipt?: boolean
 }
 export type Receipt = { case_id: string; tracking_key: string; status: string }
 export type Analytics = {
@@ -54,7 +59,7 @@ const errors: Record<string, string> = {
   tracking_receipt_not_found: 'We couldn’t find this ticket with the details provided. Check both fields and try again.',
   officer_authentication_required: 'The officer token was not accepted. Sign in with a valid access token.',
   officer_access_unconfigured: 'Officer access has not been configured on this backend.',
-  stale_ticket_version: 'Another officer changed this ticket. Reload it before saving.',
+  stale_ticket_version: 'This ticket changed. Reload it and check for new follow-ups before saving.',
   stale_draft_or_route: 'The version under review has changed. Reload the ticket and review it again.',
   possible_personal_data: 'Remove real contact information or links and use invented details only.',
   case_id_already_used: 'A different grievance already uses this case ID.',
@@ -62,6 +67,8 @@ const errors: Record<string, string> = {
   storage_unavailable: 'The ticket database is temporarily unavailable.',
   schema_validation_failed: 'Some fields do not match the expected format. Check the entered details.',
   unsafe_reply: 'Remove contact details, named departments, deadlines or unsupported promises from the reply.',
+  public_receipt_required: 'This ticket has no resident tracking receipt.',
+  follow_up_request_already_used: 'This message was already submitted. Reload the ticket to check the conversation.',
   draft_wording_unchanged: 'Change the reply wording before saving a new draft.',
   current_draft_required: 'Save a current draft before recording approval.',
   unsupported_issue_evidence: 'Copy the issue evidence directly from the complaint.',

@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from .database import AI_REVIEW_ACTOR, Store, audit, check_database, configured_database_path, resolve_public_receipt, current_draft, public_reply, get_case, now
+from .database import AI_REVIEW_ACTOR, Store, add_follow_up, audit, follow_ups, check_database, configured_database_path, resolve_public_receipt, current_draft, public_reply, get_case, now
 from .model_client import ROOT
 from .fallback_client import ProviderRouter
 from .portal_reports import (
@@ -56,6 +56,15 @@ class PublicGrievance(RequestBody):
     complaint_text: Annotated[str, StringConstraints(min_length=1, max_length=8000)]
     language: Language
     synthetic: Literal[True]
+
+
+class FollowUp(RequestBody):
+    message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
+    request_id: Annotated[str, StringConstraints(pattern=r"^[a-f0-9-]{36}$")]
+
+
+class ReviewFollowUps(RequestBody):
+    through_id: int = Field(ge=1)
 
 
 class Grievance(PublicGrievance):
@@ -361,6 +370,34 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
         response.headers["Cache-Control"] = "no-store"
         return {"case_id": case_id, "tracking_key": tracking_key, "status": "queued"}
 
+    def validate_follow_up(message):
+        if issue := check_untrusted_text(message):
+            raise GateError(issue)
+        require(not CONTACT.search(message), "possible_personal_data")
+
+    def public_ticket(db, case_id):
+        row = get_case(db, case_id)
+        ticket = {key: row[key] for key in ("case_id", "status", "language", "created_at", "updated_at")}
+        ticket["follow_ups"] = follow_ups(db, case_id)
+        if row["status"] == "approved":
+            draft = current_draft(db, row)
+            if draft and draft["route_revision"] == row["route_revision"]:
+                ticket["approved_reply"] = public_reply(draft)
+        return ticket
+
+    @app.post("/api/public/grievances/{case_id}/follow-ups", status_code=201)
+    def add_resident_follow_up(case_id: CaseId, payload: FollowUp, request: Request, response: Response,
+                               x_tracking_key: Annotated[str | None, Header()] = None):
+        enforce_rate_limit(request, "public_follow_up", limit=15, window_s=60, case_id=case_id)
+        with store.session(write=True) as db:
+            resolved_id = resolve_public_receipt(db, case_id, x_tracking_key)
+            if resolved_id is None:
+                raise Missing("tracking_receipt_not_found")
+            validate_follow_up(payload.message)
+            add_follow_up(db, resolved_id, "resident", payload.message, payload.request_id)
+            response.headers["Cache-Control"] = "no-store"
+            return public_ticket(db, resolved_id)
+
     @app.get("/api/public/grievances/{case_id}")
     def track_public(case_id: CaseId, request: Request, response: Response,
                      x_tracking_key: Annotated[str | None, Header()] = None):
@@ -370,12 +407,7 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
             if resolved_id is None:
                 security_log(case_id, "public_track_failed", {"client_ip": client_address(request)})
                 raise Missing("tracking_receipt_not_found")
-            row = get_case(db, resolved_id)
-            ticket = {key: row[key] for key in ("case_id", "status", "language", "created_at", "updated_at")}
-            if row["status"] == "approved":
-                draft = current_draft(db, row)
-                if draft and draft["route_revision"] == row["route_revision"]:
-                    ticket["approved_reply"] = public_reply(draft)
+            ticket = public_ticket(db, resolved_id)
         response.headers["Cache-Control"] = "no-store"
         return ticket
 
@@ -410,28 +442,64 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
         return store.ticket(case_id)
 
     @app.get("/api/grievances")
-    def list_tickets(_actor: Officer, response: Response, status: Status | None = None,
+    def list_tickets(actor: Officer, request: Request, response: Response, status: Status | None = None,
                      language: Language | None = None,
                      urgency: Literal["low", "medium", "high", "critical"] | None = None,
                      search: Annotated[str, Query(max_length=100)] = "",
+                     follow_up_pending: bool = False,
                      offset: Annotated[int, Query(ge=0)] = 0, limit: Annotated[int, Query(ge=1, le=200)] = 50):
-        filters = """WHERE (? IS NULL OR status=?) AND (? IS NULL OR language=?)
+        can_view_restricted = actor_role(request, actor) in {"supervisor", "auditor"}
+        pending_count = """(SELECT COUNT(*) FROM follow_up_messages f
+            WHERE f.case_id=grievances.case_id AND f.sender='resident' AND f.reviewed_at IS NULL)"""
+        filters = f"""WHERE (? IS NULL OR status=?) AND (? IS NULL OR language=?)
                      AND (? IS NULL OR urgency=?)
                      AND (instr(lower(case_id),?) OR instr(lower(COALESCE(current_queue,'')),?)
-                          OR instr(lower(complaint_text),?))"""
+                          OR ((restricted=0 OR ?) AND instr(lower(complaint_text),?)))
+                     AND (NOT ? OR ((restricted=0 OR ?) AND {pending_count}>0))"""
         term = search.strip().lower()
-        args = (status, status, language, language, urgency, urgency, term, term, term)
+        args = (status, status, language, language, urgency, urgency, term, term, can_view_restricted,
+                term, follow_up_pending, can_view_restricted)
         with store.session() as db:
             response.headers["X-Total-Count"] = str(db.execute(
                 "SELECT COUNT(*) FROM grievances " + filters, args).fetchone()[0])
-            return [dict(row) for row in db.execute("""
-                SELECT case_id,language,model,status,version,updated_at,current_queue,urgency,ward,restricted
+            return [dict(row) for row in db.execute(f"""
+                SELECT case_id,language,model,status,version,updated_at,current_queue,urgency,ward,restricted,
+                       CASE WHEN restricted=0 OR ? THEN {pending_count} ELSE 0 END AS pending_follow_ups
                 FROM grievances
-            """ + filters + " ORDER BY updated_at DESC,case_id LIMIT ? OFFSET ?", (*args, limit, offset))]
+            """ + filters + " ORDER BY updated_at DESC,case_id LIMIT ? OFFSET ?",
+                       (can_view_restricted, *args, limit, offset))]
 
     @app.get("/api/grievances/{case_id}")
     def track(case_id: CaseId, request: Request, actor: Officer):
         require_case_access(request, actor, case_id)
+        return store.ticket(case_id)
+
+    @app.post("/api/grievances/{case_id}/follow-ups", status_code=201)
+    def send_officer_follow_up(case_id: CaseId, payload: FollowUp, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
+        validate_follow_up(payload.message)
+        with store.session(write=True) as db:
+            if not db.execute("SELECT 1 FROM public_receipts WHERE case_id=?", (case_id,)).fetchone():
+                raise Conflict("public_receipt_required")
+            if get_case(db, case_id)["restricted"] and actor_role(request, actor) != "supervisor":
+                raise HTTPException(403, detail="restricted_case_requires_supervisor")
+            add_follow_up(db, case_id, "officer", payload.message, payload.request_id, actor)
+        return store.ticket(case_id)
+
+    @app.post("/api/grievances/{case_id}/follow-ups/review")
+    def review_resident_follow_ups(case_id: CaseId, payload: ReviewFollowUps, request: Request, actor: Officer):
+        require_mutating_role(request, actor, case_id=case_id)
+        require_case_access(request, actor, case_id)
+        with store.session(write=True) as db:
+            if get_case(db, case_id)["restricted"] and actor_role(request, actor) != "supervisor":
+                raise HTTPException(403, detail="restricted_case_requires_supervisor")
+            changes = db.execute("""
+                UPDATE follow_up_messages SET reviewed_at=?
+                WHERE case_id=? AND sender='resident' AND reviewed_at IS NULL AND id<=?
+            """, (now(), case_id, payload.through_id)).rowcount
+            if changes:
+                audit(db, case_id, "follow_ups_reviewed", {"count": changes}, actor)
         return store.ticket(case_id)
 
     @app.post("/api/batches", status_code=201)
@@ -541,7 +609,8 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
                 "SELECT event,actor,data_json,created_at FROM audit_events WHERE case_id=? ORDER BY id", (case_id,))]
 
     @app.get("/api/officer/prepared-replies")
-    def prepared_replies(_actor: Officer):
+    def prepared_replies(request: Request, actor: Officer):
+        can_view_restricted = actor_role(request, actor) in {"supervisor", "auditor"}
         with store.session() as db:
             rows = db.execute("""
                 SELECT g.case_id,g.version,g.complaint_text,g.urgency,g.urgency_reason,g.ward,
@@ -552,9 +621,13 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
                         ORDER BY r.issue_id LIMIT 1) AS department
                 FROM grievances g JOIN drafts d
                   ON g.case_id=d.case_id AND g.draft_revision=d.revision AND g.route_revision=d.route_revision
-                WHERE g.status='awaiting_review' AND d.actor=?
+                WHERE g.status='awaiting_review' AND d.actor=? AND (g.restricted=0 OR ?)
+                  AND NOT EXISTS (
+                      SELECT 1 FROM follow_up_messages f WHERE f.case_id=g.case_id
+                        AND f.sender='resident' AND f.reviewed_at IS NULL
+                  )
                 ORDER BY g.priority_alert DESC, g.case_id
-            """, (AI_REVIEW_ACTOR,))
+            """, (AI_REVIEW_ACTOR, can_view_restricted))
             replies = []
             for row in rows:
                 reply = dict(row)
@@ -610,22 +683,25 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
         )
 
     @app.get("/api/fairness")
-    def fairness(_actor: Officer):
+    def fairness(request: Request, actor: Officer):
         with store.session() as db:
-            return fairness_report(db)
+            return fairness_report(db, include_restricted=actor_role(request, actor) in {"supervisor", "auditor"})
 
     @app.get("/api/model-comparison")
     def comparison(_actor: Officer):
         return model_report()
 
     @app.get("/api/decision-log")
-    def decisions(_actor: Officer, response: Response, search: Annotated[str, Query(max_length=100)] = "",
+    def decisions(actor: Officer, request: Request, response: Response, search: Annotated[str, Query(max_length=100)] = "",
                   action: Literal["assess", "edit", "approved", "rejected", "returned"] | None = None,
                   offset: Annotated[int, Query(ge=0)] = 0, limit: Annotated[int, Query(ge=1, le=200)] = 50):
         condition = """WHERE (? IS NULL OR action=?) AND
-                     (instr(lower(case_id),?) OR instr(lower(officer_id),?) OR instr(lower(reason),?))"""
+                     (instr(lower(case_id),?) OR instr(lower(officer_id),?) OR instr(lower(reason),?))
+                     AND (? OR NOT EXISTS (
+                         SELECT 1 FROM grievances g WHERE g.case_id=officer_actions.case_id AND g.restricted=1
+                     ))"""
         term = search.strip().lower()
-        args = (action, action, term, term, term)
+        args = (action, action, term, term, term, actor_role(request, actor) in {"supervisor", "auditor"})
         with store.session() as db:
             response.headers["X-Total-Count"] = str(db.execute(
                 "SELECT COUNT(*) FROM officer_actions " + condition, args).fetchone()[0])
@@ -646,11 +722,16 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
                                  "Cache-Control": "no-store"})
 
     @app.get("/api/exports/{kind}.csv")
-    def export(kind: Literal["tickets", "routes", "stages", "drafts", "officer-actions", "audit", "fairness"], _actor: Officer):
+    def export(kind: Literal["tickets", "routes", "stages", "drafts", "officer-actions", "audit", "fairness"],
+               request: Request, actor: Officer):
         output = io.StringIO(newline="")
         writer = csv.writer(output)
         with store.session() as db:
-            records = db.execute(EXPORTS[kind])
+            query = EXPORTS[kind]
+            if actor_role(request, actor) == "officer":
+                query = f"""SELECT visible.* FROM ({query}) visible WHERE visible.case_id<>'SECURITY'
+                    AND NOT EXISTS (SELECT 1 FROM grievances g WHERE g.case_id=visible.case_id AND g.restricted=1)"""
+            records = db.execute(query)
             writer.writerow([column[0] for column in records.description])
             writer.writerows([export_cell(value) for value in row] for row in records)
         return Response(output.getvalue(), media_type="text/csv; charset=utf-8",

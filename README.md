@@ -18,6 +18,12 @@ The homepage includes an English and Hindi phone walkthrough. Play or pause it, 
 
 For a local installation, configure `TELEGRAM_BOT_TOKEN` and `CITYCARE_TELEGRAM_BOT_USERNAME` on the backend. The frontend reads the public bot link from `/api/channels`. If the channel is unavailable, the web form remains available.
 
+## Follow up on a ticket
+
+On the **Track Ticket** page, enter the ticket ID and private tracking key from either a web or Telegram receipt. Use **Add or correct details** to share a public landmark, update a detail, or answer an officer's question. The original report and any approved reply stay on the ticket.
+
+In the **Officer workspace**, filter for tickets with new resident messages. Open a ticket to see the conversation, send a message the resident can read on the tracking page, or mark the resident's messages as reviewed. Use **Return for edits** for internal draft revisions and **Message the resident** when you need information from them.
+
 ## Grievance flowchart
 
 [![CityCare flowchart from intake to AI triage, validation and rule-based routing. Failed checks can retry or go to an officer. An approved draft is visible in tracking. Returned drafts can be revised and rejected drafts stay withheld.](documentation/diagrams/readme_workflow.png)](documentation/diagrams/readme_workflow.svg)

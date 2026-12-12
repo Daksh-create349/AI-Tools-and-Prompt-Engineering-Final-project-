@@ -75,7 +75,7 @@ export function AssessmentForm({ ticket, token, onUpdate }: { ticket: Detail; to
       }, 'PUT') }))
       if (result) onUpdate(result.data)
     }}>
-      <p className="muted">{t('assessmentHelp')}</p>
+      <p className="muted">{t(ticket.follow_ups?.some(item => item.sender === 'resident') ? 'followUpEvidenceHint' : 'assessmentHelp')}</p>
       {issues.map((issue, index) => <fieldset className="assessment-issue" key={index}>
         <legend>{t('issue')} {index + 1}</legend>
         <div className="editor-grid">

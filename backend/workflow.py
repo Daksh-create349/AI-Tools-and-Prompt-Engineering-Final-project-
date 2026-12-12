@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 
 from prompts.render_prompt import build_messages
 
-from .database import action, audit, check_version, current_draft, current_routes, disclosed_reply, get_case, public_reply, save_draft, save_routes, touch
+from .database import action, audit, check_version, current_draft, current_routes, disclosed_reply, follow_ups, get_case, public_reply, save_draft, save_routes, touch
 from .model_client import ConfigurationError, GENERATE_RETRY_CODES, GeminiClient
 from .triage import (
     CATALOG, DUTY, NOTICES, PRIORITY_CUE, RESTRICTED, TRIAGE, URGENCY, Conflict, GateError,
@@ -160,6 +160,8 @@ class Workflow:
             if row["status"] not in {"manual_review", "returned", "awaiting_review"} and not stale:
                 raise Conflict("manual_assessment_not_available")
             case = case_payload(row)
+            resident_text = [item["message"] for item in follow_ups(db, case_id) if item["sender"] == "resident"]
+            case["complaint_text"] = "\n\n".join([case["complaint_text"], *resident_text])
             classified = contract("classification_output", payload.classification)
             classification_gate(case, classified)
             extracted = contract("extraction_output", payload.extraction)

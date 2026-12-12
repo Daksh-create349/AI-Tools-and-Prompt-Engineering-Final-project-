@@ -139,6 +139,34 @@ def public_reply(draft):
     return result
 
 
+def follow_ups(db, case_id, *, officer=False):
+    columns = "id,sender,message,created_at" + (",reviewed_at" if officer else "")
+    return [dict(row) for row in db.execute(
+        f"SELECT {columns} FROM follow_up_messages WHERE case_id=? ORDER BY id", (case_id,),
+    )]
+
+
+def add_follow_up(db, case_id, sender, message, request_id, actor=None):
+    previous = db.execute("""
+        SELECT message FROM follow_up_messages WHERE case_id=? AND sender=? AND request_id=?
+    """, (case_id, sender, request_id)).fetchone()
+    if previous:
+        if previous["message"] != message:
+            raise Conflict("follow_up_request_already_used")
+        return
+    stamp = now()
+    cursor = db.execute("""
+        INSERT INTO follow_up_messages(case_id,sender,message,created_at,request_id)
+        VALUES (?,?,?,?,?)
+    """, (case_id, sender, message, stamp, request_id))
+    if sender == "resident":
+        # Invalidate an open assessment or approval so it cannot miss new evidence.
+        db.execute("UPDATE grievances SET updated_at=?,version=version+1 WHERE case_id=?", (stamp, case_id))
+    else:
+        db.execute("UPDATE grievances SET updated_at=? WHERE case_id=?", (stamp, case_id))
+    audit(db, case_id, f"{sender}_follow_up", {"message_id": cursor.lastrowid}, actor)
+
+
 def review_evidence(stages, officer_actions, route_revision, ai_preparation=None):
     recorded = next((json.loads(row["record_json"]) for row in reversed(officer_actions)
                      if row["action"] == "assess"), None)
@@ -259,6 +287,10 @@ class Store:
     def ticket(self, case_id):
         with self.session() as db:
             row = get_case(db, case_id)
+            row["follow_ups"] = follow_ups(db, case_id, officer=True)
+            row["has_public_receipt"] = db.execute(
+                "SELECT 1 FROM public_receipts WHERE case_id=?", (case_id,),
+            ).fetchone() is not None
             row["routes"] = current_routes(db, row)
             draft = current_draft(db, row)
             # A superseded draft remains in the history, but is not the current reply.

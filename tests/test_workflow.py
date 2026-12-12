@@ -262,6 +262,56 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(lookup(second["case_id"], first["tracking_key"]).status_code, 404)
         self.assertEqual(lookup(first["case_id"], "x" * 32).status_code, 404)
 
+    def test_follow_up_thread_remains_private_and_requires_fresh_approval(self):
+        payload = grievance()
+        payload.pop("case_id")
+        receipt = self.client.post("/api/public/grievances", json=payload).json()
+        case_id = receipt["case_id"]
+        public_url = f"/api/public/grievances/{case_id}"
+        officer_url = f"/api/grievances/{case_id}"
+        tracking = {"X-Tracking-Key": receipt["tracking_key"]}
+        before = self.client.post(f"{officer_url}/process", headers=self.headers).json()
+        message = {
+            "message": "Correction: the public site is CC-08 in pilot ward CW-02.",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+        }
+        self.assertEqual(self.client.post(f"{public_url}/follow-ups", json=message).status_code, 404)
+        blocked = self.client.post(f"{public_url}/follow-ups", headers=tracking,
+                                   json=message | {"message": "Email name@example.com."})
+        self.assertEqual(blocked.status_code, 422)
+        for _ in range(2):
+            sent = self.client.post(f"{public_url}/follow-ups", headers=tracking, json=message)
+            self.assertEqual(sent.status_code, 201, sent.text)
+            self.assertEqual(len(sent.json()["follow_ups"]), 1)
+        self.assertEqual(self.decide(before, "approved").status_code, 409)
+        listed = self.client.get("/api/grievances?follow_up_pending=true", headers=self.headers).json()
+        self.assertEqual([(row["case_id"], row["pending_follow_ups"]) for row in listed], [(case_id, 1)])
+        detail = self.client.get(officer_url, headers=self.headers).json()
+        item = detail["follow_ups"][0]
+        self.assertEqual(detail["complaint_text"], payload["complaint_text"])
+        self.assertIsNone(item["reviewed_at"])
+        self.assertNotIn("reviewed_at", sent.json()["follow_ups"][0])
+        response = self.client.post(f"{officer_url}/follow-ups", headers=self.headers, json={
+            "request_id": "00000000-0000-4000-8000-000000000002",
+            "message": "Thank you for confirming the public landmark.",
+        })
+        self.assertEqual(response.status_code, 201, response.text)
+        read = self.client.post(f"{officer_url}/follow-ups/review", headers=self.headers, json={"through_id": item["id"]})
+        self.assertEqual(read.status_code, 200, read.text)
+        self.assertTrue(read.json()["follow_ups"][0]["reviewed_at"])
+        self.assertEqual(self.client.get("/api/grievances?follow_up_pending=true", headers=self.headers).json(), [])
+        tracked = self.client.get(public_url, headers=tracking).json()
+        self.assertEqual([item["sender"] for item in tracked["follow_ups"]], ["resident", "officer"])
+        self.assertNotIn("approved_reply", tracked)
+        self.assertEqual(self.decide(read.json(), "approved").status_code, 200)
+        later = self.client.post(f"{public_url}/follow-ups", headers=tracking, json={
+            "request_id": "00000000-0000-4000-8000-000000000003",
+            "message": "I can still see standing water near the entrance.",
+        }).json()
+        self.assertEqual(later["status"], "approved")
+        self.assertIn("approved_reply", later)
+        self.assertEqual(len(later["follow_ups"]), 3)
+
     def test_public_receipt_gates_access_and_only_releases_approved_reply(self):
         payload = grievance()
         payload.pop("case_id")

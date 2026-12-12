@@ -140,6 +140,17 @@ class SecurityHardeningTests(unittest.TestCase):
             self.assertEqual(off_res.status_code, 403)
             self.assertEqual(off_res.json()["detail"], "restricted_case_requires_supervisor")
 
+            officer_headers = {"Authorization": f"Bearer {OFFICER_TOKEN}"}
+            search = client.get("/api/grievances", params={"search": "Sensitive case"}, headers=officer_headers)
+            self.assertEqual(search.json(), [])
+            exports = client.get("/api/exports/tickets.csv", headers=officer_headers)
+            self.assertEqual(exports.status_code, 200)
+            self.assertNotIn(case_id, exports.text)
+            send = client.post(f"/api/grievances/{case_id}/follow-ups", headers=officer_headers,
+                               json={"message": "Please confirm the public landmark.",
+                                     "request_id": "00000000-0000-4000-8000-000000000009"})
+            self.assertEqual(send.status_code, 403)
+
             sup_res = client.get(
                 f"/api/grievances/{case_id}",
                 headers={"Authorization": f"Bearer {SUPERVISOR_TOKEN}"},

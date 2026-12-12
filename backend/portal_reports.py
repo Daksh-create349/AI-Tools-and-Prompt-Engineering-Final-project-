@@ -35,12 +35,17 @@ FAIRNESS_ROWS = """
 """
 
 
-def fairness_report(db):
+def fairness_report(db, *, include_restricted=True):
     with (ROOT / "evaluation/evaluation_manifest.csv").open(encoding="utf-8-sig", newline="") as file:
         holdout = [row for row in csv.DictReader(file) if row["split"] == "held_out"]
     cases = []
     groups = {}
-    for row in db.execute(FAIRNESS_ROWS):
+    rows = db.execute(FAIRNESS_ROWS if include_restricted else f"""
+        SELECT visible.* FROM ({FAIRNESS_ROWS}) visible WHERE NOT EXISTS (
+            SELECT 1 FROM grievances g WHERE g.case_id=visible.case_id AND g.restricted=1
+        )
+    """)
+    for row in rows:
         case = dict(row)
         case["findings"] = json.loads(case["findings"]) if case["findings"] else []
         cases.append(case)

@@ -94,3 +94,15 @@ CREATE TABLE IF NOT EXISTS public_receipt_aliases (
     case_id TEXT NOT NULL REFERENCES public_receipts(case_id),
     PRIMARY KEY (original_case_id, case_id)
 );
+
+CREATE TABLE IF NOT EXISTS follow_up_messages (
+    id INTEGER PRIMARY KEY,
+    case_id TEXT NOT NULL REFERENCES grievances(case_id),
+    sender TEXT NOT NULL CHECK (sender IN ('resident','officer')),
+    message TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    request_id TEXT NOT NULL,
+    reviewed_at TEXT,
+    UNIQUE (case_id, sender, request_id)
+);
+CREATE INDEX IF NOT EXISTS follow_up_case ON follow_up_messages(case_id, id);

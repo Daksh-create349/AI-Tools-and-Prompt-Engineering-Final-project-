@@ -1,10 +1,11 @@
 import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, Globe, MapPin, Search, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { api, body, languages, saveFile, useQuery, useTask, dateTime } from '../api'
-import type { DraftReply, Receipt } from '../api'
+import type { DraftReply, FollowUp, Receipt } from '../api'
 import { useI18n } from '../i18n'
 import { Badge, Notice, PageTitle } from '../ui'
 
+import { FollowUps } from './FollowUps'
 import { TelegramGuide, TelegramLogo } from './TelegramGuide'
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Rajwada_Palace,_Indore.jpg'
@@ -137,7 +138,7 @@ export function Submit() {
   </div>
 }
 
-type PublicTicket = { case_id: string; status: string; language: string; created_at: string; updated_at: string; approved_reply?: Pick<DraftReply, 'message'> & Partial<Pick<DraftReply, 'transparency_line'>> }
+type PublicTicket = { case_id: string; status: string; language: string; created_at: string; updated_at: string; follow_ups?: FollowUp[]; approved_reply?: Pick<DraftReply, 'message'> & Partial<Pick<DraftReply, 'transparency_line'>> }
 
 function getReceipt(): Partial<Receipt> {
   try { return JSON.parse(sessionStorage.getItem(receiptStorage) ?? '{}') } catch { return {} }
@@ -160,22 +161,31 @@ export function Track() {
           { headers: { 'X-Tracking-Key': trackingKey.trim() } }))
         if (result) setTicket(result.data)
       }}>
-        <label className="field"><span>{t('ticketId')}</span><input autoComplete="off" pattern="CCG-[0-9]{4}" required maxLength={8}
+        <label className="field"><span>{t('ticketId')}</span><input autoComplete="off" pattern="CCG-[0-9]{4}" required maxLength={8} disabled={task.pending}
           value={caseId} onChange={event => { setTicket(undefined); setCaseId(event.target.value.toUpperCase()) }} placeholder="CCG-4000" /></label>
-        <label className="field"><span>{t('privateTrackingKey')}</span><input required type="password" autoComplete="off" maxLength={32}
+        <label className="field"><span>{t('privateTrackingKey')}</span><input required type="password" autoComplete="off" maxLength={32} disabled={task.pending}
           value={trackingKey} onChange={event => { setTicket(undefined); setTrackingKey(event.target.value) }} /></label>
         {task.error && <Notice error>{task.error}</Notice>}
         <div><button className="button button-primary" disabled={task.pending}><Search size={17} /> {task.pending ? t('lookingUp') : t('lookUpTicket')}</button></div>
       </form>
       <aside className="panel guide"><h2>{t('whatYouSee')}</h2><p>{t('whatYouSeeDesc')}</p></aside>
     </div>
-    {ticket && <section className="panel tracked-result" aria-live="polite">
-      <div className="panel-heading"><h2>{ticket.case_id}</h2><Badge value={ticket.status} /></div>
+    {ticket && <>
+    <section className="panel tracked-result" aria-live="polite">
+      <div className="panel-heading"><h2>{ticket.case_id}</h2>{ticket.status === 'returned' ? <Badge value="awaiting_review" /> : <Badge value={ticket.status} />}</div>
       <dl className="definition-grid"><div><dt>{t('registered')}</dt><dd>{dateTime(ticket.created_at)}</dd></div>
         <div><dt>{t('lastUpdated')}</dt><dd>{dateTime(ticket.updated_at)}</dd></div><div><dt>{t('languageLabel')}</dt><dd>{trLabel(ticket.language)}</dd></div></dl>
       {ticket.approved_reply ? <div className="reply-preview"><h3>{t('officerApprovedReply')}</h3>
         <p>{ticket.approved_reply.message}</p>{ticket.approved_reply.transparency_line && <small>{ticket.approved_reply.transparency_line}</small>}</div>
         : <p className="muted">{t('noApprovedReplyYet')}</p>}
-    </section>}
+    </section>
+    <FollowUps key={ticket.case_id} messages={ticket.follow_ups ?? []} send={async (message, requestId) => {
+      const { data } = await api<PublicTicket>(
+        `/public/grievances/${encodeURIComponent(caseId.trim().toUpperCase())}/follow-ups`,
+        { headers: { 'X-Tracking-Key': trackingKey.trim() }, ...body({ message, request_id: requestId }) },
+      )
+      setTicket(current => current === ticket ? data : current)
+    }} />
+    </>}
   </div>
 }

@@ -9,6 +9,7 @@ import { BatchPage } from './Batch'
 import { DecisionLog, FairnessAudit, ModelComparison, UrgencyAnalytics } from './Reports'
 import { AssessmentForm } from './Assessment'
 import { PreparedReplies } from './PreparedReplies'
+import { FollowUps } from './FollowUps'
 
 const nav: readonly [string, StringKey, typeof LayoutDashboard][] = [
   ['/officer', 'navOverview', LayoutDashboard],
@@ -75,7 +76,8 @@ function QueueTable({ tickets }: { tickets: Ticket[] }) {
     rows={tickets.map(ticket => ({
       key: ticket.case_id, cells: [
         <a className="table-link mono" href={`#/officer/tickets/${ticket.case_id}`}>{ticket.case_id}</a>,
-        <Badge value={ticket.status} />, <Badge value={ticket.urgency} />, trLabel(ticket.language),
+        <div className="queue-status"><Badge value={ticket.status} />
+          {!!ticket.pending_follow_ups && <small>{t('followUpNew')} · {ticket.pending_follow_ups}</small>}</div>, <Badge value={ticket.urgency} />, trLabel(ticket.language),
         ticket.current_queue ?? '—', dateTime(ticket.updated_at),
         <a className="text-button" href={`#/officer/tickets/${ticket.case_id}`}>{t('open')} <ArrowRight size={15} /></a>,
       ],
@@ -108,12 +110,14 @@ function Queue({ token }: { token: string }) {
   const [status, setStatus] = useState('')
   const [language, setLanguage] = useState('')
   const [urgency, setUrgency] = useState('')
+  const [pendingFollowUps, setPendingFollowUps] = useState(false)
   const [page, setPage] = useState(0)
   const { t } = useI18n()
   const size = 10
   const params = new URLSearchParams({ offset: String(page * size), limit: String(size), search })
   if (status) params.set('status', status)
   if (language) params.set('language', language)
+  if (pendingFollowUps) params.set('follow_up_pending', 'true')
   if (urgency) params.set('urgency', urgency)
   const tickets = useQuery<Ticket[]>(`/grievances?${params}`, token)
 
@@ -129,6 +133,8 @@ function Queue({ token }: { token: string }) {
         <Filter title={t('languageLabel')} value={language} values={languages} change={value => { setLanguage(value); setPage(0) }} />
         <Filter title={t('urgency')} value={urgency} values={urgencies} change={value => { setUrgency(value); setPage(0) }} />
       </div>
+      <label className="check-field follow-up-filter"><input type="checkbox" checked={pendingFollowUps}
+        onChange={event => { setPendingFollowUps(event.target.checked); setPage(0) }} />{t('followUpPendingFilter')}</label>
       <QueryState {...tickets} retry={tickets.reload} />
       {tickets.data && <><QueueTable tickets={tickets.data} />
         <Pager page={page} size={size} total={tickets.total ?? 0} change={setPage} /></>}
@@ -146,7 +152,7 @@ function Review({ token, id }: { token: string; id: string }) {
   return <>
     <a className="text-button back-link" href="#/officer/tickets"><ArrowLeft size={16} /> {t('backToQueue')}</a>
     <PageTitle title={`${t('reviewPrefix')} ${id}`} description={t('reviewDesc')}>
-      <button type="button" className="button button-small" onClick={() => { setUpdated(undefined); request.reload() }}>{t('reloadTicket')}</button>
+      <button type="button" className="button button-small" disabled={request.loading} onClick={() => { setUpdated(undefined); request.reload() }}>{t('reloadTicket')}</button>
     </PageTitle>
     {!ticket && <QueryState {...request} retry={request.reload} />}
     {ticket && <>
@@ -169,6 +175,19 @@ function Review({ token, id }: { token: string; id: string }) {
         </section>
         <DraftReview key={ticket.version} ticket={ticket} token={token} onUpdate={setUpdated} />
       </div>
+      {ticket.has_public_receipt && <FollowUps officer messages={ticket.follow_ups ?? []}
+        send={async (message, requestId) => {
+          const result = await api<Detail>(`/grievances/${id}/follow-ups`, {
+            token, ...body({ message, request_id: requestId }),
+          })
+          setUpdated(result.data)
+        }}
+        markReviewed={async throughId => {
+          const result = await api<Detail>(`/grievances/${id}/follow-ups/review`, {
+            token, ...body({ through_id: throughId }),
+          })
+          setUpdated(result.data)
+        }} />}
       {['manual_review', 'returned', 'awaiting_review'].includes(ticket.status) &&
         <AssessmentForm key={`assessment-${ticket.version}`} ticket={ticket} token={token} onUpdate={setUpdated} />}
       {!!ticket.assessment_issues?.length && <section className="panel"><h2>{t('evidenceForTriage')}</h2>
@@ -224,12 +243,15 @@ function DraftReview({ ticket, token, onUpdate }: { ticket: Detail; token: strin
         <small>{draft?.reply.transparency_line ?? t('disclosureNote')}</small></label>
       : draft ? <div className="reply-preview"><p>{draft.reply.message}</p><small>{draft.reply.transparency_line}</small></div>
       : <p className="muted">{t('noDraftSaved')}</p>}
+    {canEdit && /awaiting officer review|officer review ke liye pending|अधिकारी की समीक्षा के लिए लंबित/i.test(message)
+      && <Notice>{t('pendingDraftWordingHint')}</Notice>}
+    {ticket.status === 'returned' && <Notice>{t('returnedEditHint')}</Notice>}
     {open && <>
       <label className="field"><span>{t('reasonForAction')}</span><input value={reason} maxLength={500} onChange={event => setReason(event.target.value)} /></label>
-      {canEdit && <div><button type="button" className="button" disabled={task.pending || !message.trim() || !reason.trim() || message.trim() === draft?.reply.message}
+      {canEdit && <div><button type="button" className="button" disabled={task.pending || !message.trim() || !reason.trim() || message.trim() === draft?.reply.message.trim()}
         onClick={() => void perform('draft', { message: message.trim() })}>{t('saveDraft')}</button></div>}
       <div className="button-row">
-        <button type="button" className="button button-primary" disabled={task.pending || !reason.trim() || !draft || ticket.status !== 'awaiting_review' || message.trim() !== draft.reply.message}
+        <button type="button" className="button button-primary" disabled={task.pending || !reason.trim() || !draft || ticket.status !== 'awaiting_review' || message.trim() !== draft.reply.message.trim()}
           onClick={() => void decide('approved')}>{t('approveReply')}</button>
         <button type="button" className="button" disabled={task.pending || !reason.trim()}
           onClick={() => void decide('returned')}>{t('returnForEdits')}</button>

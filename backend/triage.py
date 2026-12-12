@@ -38,19 +38,19 @@ UNSAFE_REPLY = re.compile(
 )
 NOTICES = {
     "english": {
-        "pending_officer_review": "Thank you for your report. It is awaiting officer review.",
+        "pending_officer_review": "Thank you for your report. You can check the ticket for updates or share more details there.",
         "request_public_landmark": "Thank you for your report. Could you share a nearby public landmark?",
-        "priority_officer_review": "Thank you for your report. It needs priority officer review.",
+        "priority_officer_review": "Thank you for reporting this. Use your ticket to check for updates or share new details.",
     },
     "hindi": {
-        "pending_officer_review": "जानकारी देने के लिए धन्यवाद। आपकी शिकायत अधिकारी की समीक्षा के लिए लंबित है।",
+        "pending_officer_review": "जानकारी देने के लिए धन्यवाद। टिकट पर स्थिति देख सकते हैं या नई जानकारी भेज सकते हैं।",
         "request_public_landmark": "जानकारी देने के लिए धन्यवाद। क्या आप पास की कोई सार्वजनिक पहचान बता सकते हैं?",
-        "priority_officer_review": "जानकारी देने के लिए धन्यवाद। आपकी शिकायत की प्राथमिकता से अधिकारी द्वारा समीक्षा की जानी है।",
+        "priority_officer_review": "जानकारी देने के लिए धन्यवाद। टिकट पर स्थिति देखें या कोई नई जानकारी भेजें।",
     },
     "hinglish": {
-        "pending_officer_review": "Jankari dene ke liye dhanyavaad. Aapki complaint officer review ke liye pending hai.",
+        "pending_officer_review": "Jankari dene ke liye dhanyavaad. Ticket par status dekh sakte hain ya nayi details bhej sakte hain.",
         "request_public_landmark": "Jankari dene ke liye dhanyavaad. Kya aap paas ka koi public landmark bata sakte hain?",
-        "priority_officer_review": "Jankari dene ke liye dhanyavaad. Aapki complaint ko priority officer review chahiye.",
+        "priority_officer_review": "Jankari dene ke liye dhanyavaad. Updates dekhne ya nayi details bhejne ke liye ticket kholen.",
     },
 }
 

@@ -239,3 +239,11 @@ Verified the production frontend build and all 25 backend tests. Browser checks 
 ### 11 December 2026 · Original portal design restored
 
 Restored the original navy-and-white navigation, Rajwada Palace homepage, table-based officer workspace and review forms. Removed the academic branding from the interface, browser title and receipt. Verified the frontend build and the home, submit, track and officer entry screens at desktop and mobile widths.
+
+### 12 December 2026 · Resident follow-ups and officer review
+
+Added a ticket conversation using the existing private receipt. New resident messages appear in the officer queue and invalidate older assessment or approval versions. Officers can reply directly, acknowledge messages through the latest one they saw, and use resident updates as evidence in manual assessment. The system keeps the original complaint and any existing approval. Message retries preserve a single copy.
+
+Reviewed the full tracking and approval path. The resident sees a neutral review status when an officer returns a draft internally. New draft wording no longer says review is pending after the reply is approved. The bulk approval list leaves out tickets with unread resident updates. Restricted case content is filtered from ordinary officer search, prepared replies, decision history, and exports.
+
+Verified the resident-to-officer conversation in browsers against an isolated database. The local upgrade adds the conversation table to existing SQLite databases. The hosted service still needs a separate deployment and persistent database migration. Telegram receipts support the website conversation, while the Telegram chat itself still uses its existing intake and tracking flow.

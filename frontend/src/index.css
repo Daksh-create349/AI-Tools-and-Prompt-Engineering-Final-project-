@@ -355,3 +355,12 @@ tbody tr:nth-child(even) { background: #f9fbfd; }
 }
 @media (max-width: 760px) { .tg-guide { grid-template-columns: minmax(0, 1fr); justify-items: center; } .tg-guide-text { width: 100%; } }
 @media (max-width: 340px) { .tg-demo, .tg-phone { width: 100%; } }
+
+.follow-up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.follow-up-list li { min-width: 0; background: #f4f7fa; border-left: 3px solid #97acbf; padding: .7rem .85rem; }
+.follow-up-list li[data-sender="officer"] { border-color: var(--navy); }
+.follow-up-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .8rem; color: var(--muted); }
+.follow-up-list p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .3rem; }
+.follow-up-filter { margin-bottom: .9rem; }
+.queue-status { display: grid; justify-items: start; gap: .3rem; }
+.queue-status small { color: #144963; font-weight: 700; }
