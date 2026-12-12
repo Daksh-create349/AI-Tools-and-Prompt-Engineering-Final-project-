@@ -131,6 +131,14 @@ def disclosed_reply(draft):
     return reply | {"transparency_line": OFFICER_DISCLOSURES[reply["reply_language"]]}
 
 
+def public_reply(draft):
+    reply = draft["reply"]
+    result = {"message": reply["message"]}
+    if draft["actor"] in (None, AI_REVIEW_ACTOR):
+        result["transparency_line"] = reply["transparency_line"]
+    return result
+
+
 def review_evidence(stages, officer_actions, route_revision, ai_preparation=None):
     recorded = next((json.loads(row["record_json"]) for row in reversed(officer_actions)
                      if row["action"] == "assess"), None)

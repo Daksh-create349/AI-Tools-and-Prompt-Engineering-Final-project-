@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 
 from prompts.render_prompt import build_messages
 
-from .database import action, audit, check_version, current_draft, current_routes, disclosed_reply, get_case, save_draft, save_routes, touch
+from .database import action, audit, check_version, current_draft, current_routes, disclosed_reply, get_case, public_reply, save_draft, save_routes, touch
 from .model_client import ConfigurationError, GENERATE_RETRY_CODES, GeminiClient
 from .triage import (
     CATALOG, DUTY, NOTICES, PRIORITY_CUE, RESTRICTED, TRIAGE, URGENCY, Conflict, GateError,
@@ -180,6 +180,10 @@ class Workflow:
             check_version(row, payload.expected_version)
             if row["status"] not in {"manual_review", "awaiting_review", "returned"} or not row["route_revision"]:
                 raise Conflict("draft_edit_unavailable")
+            previous = current_draft(db, row)
+            if (previous and previous["route_revision"] == row["route_revision"]
+                    and previous["reply"]["message"].strip() == payload.message.strip()):
+                raise Conflict("draft_wording_unchanged")
             disclosure = next(item["then"]["properties"]["transparency_line"]["const"]
                               for item in CATALOG["$defs"]["reply_output"]["allOf"]
                               if item["if"]["properties"]["reply_language"]["const"] == row["language"])
@@ -227,7 +231,8 @@ class Workflow:
                 record = {"case_id": case_id, "decision": payload.decision, "without_draft": True}
                 handoff = False
             if payload.decision == "approved":
-                record["released_transparency_line"] = disclosed_reply(draft)["transparency_line"]
+                record["released_transparency_line"] = public_reply(draft).get("transparency_line")
+                record["reply_provenance"] = disclosed_reply(draft)["transparency_line"]
             touch(db, case_id, status=payload.decision, handoff_ready=int(handoff))
             action(db, case_id, actor, payload.decision, payload.reason, record)
 

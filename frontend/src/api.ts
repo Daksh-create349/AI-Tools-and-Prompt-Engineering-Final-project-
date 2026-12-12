@@ -62,6 +62,7 @@ const errors: Record<string, string> = {
   storage_unavailable: 'The ticket database is temporarily unavailable.',
   schema_validation_failed: 'Some fields do not match the expected format. Check the entered details.',
   unsafe_reply: 'Remove contact details, named departments, deadlines or unsupported promises from the reply.',
+  draft_wording_unchanged: 'Change the reply wording before saving a new draft.',
   current_draft_required: 'Save a current draft before recording approval.',
   unsupported_issue_evidence: 'Copy the issue evidence directly from the complaint.',
   unsupported_extraction_evidence: 'Location and urgency excerpts must match the complaint exactly.',

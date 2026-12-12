@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from .database import AI_REVIEW_ACTOR, Store, audit, check_database, configured_database_path, resolve_public_receipt, current_draft, disclosed_reply, get_case, now
+from .database import AI_REVIEW_ACTOR, Store, audit, check_database, configured_database_path, resolve_public_receipt, current_draft, public_reply, get_case, now
 from .model_client import ROOT
 from .fallback_client import ProviderRouter
 from .portal_reports import (
@@ -375,8 +375,7 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
             if row["status"] == "approved":
                 draft = current_draft(db, row)
                 if draft and draft["route_revision"] == row["route_revision"]:
-                    reply = disclosed_reply(draft)
-                    ticket["approved_reply"] = {key: reply[key] for key in ("message", "transparency_line")}
+                    ticket["approved_reply"] = public_reply(draft)
         response.headers["Cache-Control"] = "no-store"
         return ticket
 

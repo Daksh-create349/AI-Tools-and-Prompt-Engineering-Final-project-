@@ -13,7 +13,7 @@ from pathlib import Path
 import httpx2
 from dotenv import dotenv_values
 
-from .database import audit, current_draft, disclosed_reply, get_case, now, resolve_public_receipt
+from .database import audit, current_draft, get_case, now, public_reply, resolve_public_receipt
 from .model_client import ROOT
 from .security import RateLimiter, check_untrusted_text, detect_prompt_injection, mask_pii
 from .triage import CONTACT, Conflict, GateError, Missing, input_gate
@@ -108,7 +108,7 @@ BOT_TEXT = {
             "Updated: `{updated_at}`\n\n"
             "{reply_block}"
         ),
-        "reply_approved": "*Officer-approved reply:*\n{message}\n_{transparency}_",
+        "reply_approved": "*Officer-approved reply:*\n{message}{disclosure}",
         "reply_pending": "_No officer-approved reply is available yet._",
         "cancelled": "Cancelled. Use /start anytime to begin again.",
         "rate_limited": "Too many requests. Please wait a minute and try again.",
@@ -159,7 +159,7 @@ BOT_TEXT = {
             "अद्यतित: `{updated_at}`\n\n"
             "{reply_block}"
         ),
-        "reply_approved": "*अधिकारी-स्वीकृत उत्तर:*\n{message}\n_{transparency}_",
+        "reply_approved": "*अधिकारी-स्वीकृत उत्तर:*\n{message}{disclosure}",
         "reply_pending": "_अभी अधिकारी-स्वीकृत उत्तर उपलब्ध नहीं है।_",
         "cancelled": "रद्द किया गया। फिर से शुरू करने के लिए /start लिखें।",
         "rate_limited": "बहुत अधिक अनुरोध। कृपया एक मिनट प्रतीक्षा करें।",
@@ -463,11 +463,12 @@ class TelegramBot:
             if row["status"] == "approved":
                 draft = current_draft(db, row)
                 if draft and draft["route_revision"] == row["route_revision"]:
-                    reply = disclosed_reply(draft)
+                    reply = public_reply(draft)
+                    disclosure = reply.get("transparency_line")
                     reply_block = self._t(
                         sess, "reply_approved",
                         message=_escape_md(reply["message"]),
-                        transparency=_escape_md(reply["transparency_line"]),
+                        disclosure=f"\n_{_escape_md(disclosure)}_" if disclosure else "",
                     )
             await self._send(
                 chat_id,

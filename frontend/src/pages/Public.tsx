@@ -137,7 +137,7 @@ export function Submit() {
   </div>
 }
 
-type PublicTicket = { case_id: string; status: string; language: string; created_at: string; updated_at: string; approved_reply?: DraftReply }
+type PublicTicket = { case_id: string; status: string; language: string; created_at: string; updated_at: string; approved_reply?: Pick<DraftReply, 'message'> & Partial<Pick<DraftReply, 'transparency_line'>> }
 
 function getReceipt(): Partial<Receipt> {
   try { return JSON.parse(sessionStorage.getItem(receiptStorage) ?? '{}') } catch { return {} }
@@ -174,7 +174,7 @@ export function Track() {
       <dl className="definition-grid"><div><dt>{t('registered')}</dt><dd>{dateTime(ticket.created_at)}</dd></div>
         <div><dt>{t('lastUpdated')}</dt><dd>{dateTime(ticket.updated_at)}</dd></div><div><dt>{t('languageLabel')}</dt><dd>{trLabel(ticket.language)}</dd></div></dl>
       {ticket.approved_reply ? <div className="reply-preview"><h3>{t('officerApprovedReply')}</h3>
-        <p>{ticket.approved_reply.message}</p><small>{ticket.approved_reply.transparency_line}</small></div>
+        <p>{ticket.approved_reply.message}</p>{ticket.approved_reply.transparency_line && <small>{ticket.approved_reply.transparency_line}</small>}</div>
         : <p className="muted">{t('noApprovedReplyYet')}</p>}
     </section>}
   </div>

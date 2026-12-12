@@ -324,6 +324,24 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("approved_reply", approved)
         self.assertFalse(approved["handoff_ready"])
 
+    def test_editing_ai_wording_changes_public_disclosure(self):
+        payload = grievance()
+        payload.pop("case_id")
+        receipt = self.client.post("/api/public/grievances", json=payload).json()
+        path = f'/api/grievances/{receipt["case_id"]}'
+        ticket = self.client.post(f"{path}/process", headers=self.headers).json()
+        original = ticket["draft"]["reply"]["message"]
+        edit = {"expected_version": ticket["version"], "reason": "Reviewed the wording."}
+        unchanged = self.client.put(f"{path}/draft", headers=self.headers, json=edit | {"message": original})
+        self.assertEqual(unchanged.status_code, 409)
+        self.assertEqual(unchanged.json()["detail"], "draft_wording_unchanged")
+        wording = "Thank you for reporting the blocked drain."
+        edited = self.client.put(f"{path}/draft", headers=self.headers, json=edit | {"message": wording}).json()
+        self.assertEqual(self.decide(edited, "approved").status_code, 200)
+        released = self.client.get(path.replace("/api/", "/api/public/"),
+                                   headers={"X-Tracking-Key": receipt["tracking_key"]}).json()
+        self.assertEqual(released["approved_reply"], {"message": wording})
+
     def test_officer_only_draft_retains_truthful_provenance_on_release(self):
         # Route successfully, then exhaust reply attempts and author the first draft manually.
         self.double.overrides["reply"] = lambda _: ("http_503", None)
@@ -344,10 +362,10 @@ class WorkflowTests(unittest.TestCase):
         public_url = f"/api/public/grievances/{key}"
         self.assertNotIn("approved_reply", self.client.get(public_url, headers=public_headers).json())
         self.assertEqual(self.decide(edited, "approved").status_code, 200)
-        self.assertEqual(self.client.get(public_url, headers=public_headers).json()["approved_reply"]["transparency_line"],
-                         disclosure)
+        self.assertNotIn("transparency_line", self.client.get(public_url, headers=public_headers).json()["approved_reply"])
         audit = self.client.get(f"/api/grievances/{key}/audit", headers=self.headers).json()
-        self.assertEqual(audit[-1]["data"]["released_transparency_line"], disclosure)
+        self.assertIsNone(audit[-1]["data"]["released_transparency_line"])
+        self.assertEqual(audit[-1]["data"]["reply_provenance"], disclosure)
 
     def test_malformed_provider_json_and_503_exhaust_shared_retry(self):
         seen = []
