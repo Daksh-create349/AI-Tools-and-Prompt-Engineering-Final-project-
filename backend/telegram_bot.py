@@ -428,7 +428,7 @@ class TelegramBot:
         sess.pending_text = ""
 
         # Process AI triage asynchronously so user gets receipt immediately.
-        task = asyncio.create_task(self._process_safe(case_id))
+        task = asyncio.create_task(self._process_safe(case_id, chat_id, sess))
         self._background_tasks.add(task)
         task.add_done_callback(self._background_tasks.discard)
 
@@ -441,9 +441,22 @@ class TelegramBot:
             ],
         )
 
-    async def _process_safe(self, case_id: str):
+    async def _process_safe(self, case_id: str, chat_id: int | None = None, sess: ChatSession | None = None):
         try:
             await self.workflow.process(case_id, "telegram-bot")
+            if chat_id is not None and sess is not None:
+                row = self.store.ticket(case_id)
+                if row["status"] == "awaiting_review":
+                    msg = (
+                        f"✅ `{case_id}` processed.\n"
+                        f"Status: `awaiting_review`\n"
+                        f"Queue: `{row['current_queue'] or 'Triage'}`"
+                        if sess.ui_lang == "en"
+                        else f"✅ `{case_id}` संसाधित हो गया।\nस्थिति: `awaiting_review`\nकतार: `{row['current_queue'] or 'Triage'}`"
+                    )
+                    await self._send(chat_id, msg)
+                elif row["status"] == "manual_review":
+                    LOGGER.warning("Telegram triage held case=%s code=%s", case_id, row["failure_code"])
         except (Conflict, Exception) as exc:
             LOGGER.warning("Background telegram triage stopped case=%s type=%s", case_id, type(exc).__name__)
 

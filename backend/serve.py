@@ -29,7 +29,7 @@ if not database.exists() and seed_db.is_file():
     database.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(seed_db, database)
 
-app = create_app(database, docs_enabled=False)
+app = create_app(database, docs_enabled=False, auto_process_public=True)
 
 
 @app.middleware("http")

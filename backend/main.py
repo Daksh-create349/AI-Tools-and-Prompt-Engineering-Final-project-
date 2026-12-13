@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from dotenv import dotenv_values
-from fastapi import Depends, FastAPI, Header, HTTPException, Path as ApiPath, Query, Request, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Path as ApiPath, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -160,7 +160,8 @@ EXPORTS = {
 
 
 def create_app(database_path: Path | None = None, *, client_factory=None, officer_tokens=None,
-               officer_roles=None, interval_s=5, docs_enabled=True, rate_limit_enabled=True, telegram_enabled=True) -> FastAPI:
+               officer_roles=None, interval_s=5, docs_enabled=True, rate_limit_enabled=True,
+               telegram_enabled=True, auto_process_public=False) -> FastAPI:
     database_path = configured_database_path() if database_path is None else database_path
     store = Store(database_path)
     rules = RoutingRules(ROOT / "data" / "routing_rules.csv")
@@ -340,7 +341,7 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
         return data | {"intake_ms": elapsed(started)}
 
     @app.post("/api/public/grievances", status_code=201)
-    def submit_public(payload: PublicGrievance, request: Request, response: Response):
+    def submit_public(payload: PublicGrievance, request: Request, response: Response, background_tasks: BackgroundTasks):
         enforce_rate_limit(request, "public_submit", limit=20, window_s=60)
         started = time.monotonic()
         try:
@@ -367,6 +368,8 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
             audit(db, case_id, "registered", {"synthetic": True, "channel": "public_portal"})
             if cues:
                 audit(db, case_id, "prompt_injection_suspected", {"patterns": cues, "channel": "public_portal"})
+        if auto_process_public:
+            background_tasks.add_task(workflow.process, case_id, "public-portal")
         response.headers["Cache-Control"] = "no-store"
         return {"case_id": case_id, "tracking_key": tracking_key, "status": "queued"}
 

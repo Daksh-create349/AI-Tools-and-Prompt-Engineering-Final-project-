@@ -44,7 +44,7 @@ class Route:
     model: str
 
 
-def configured_routes():
+def configured_routes(*, ignore_opt_in_for: str | None = None):
     settings = {**dotenv_values(ROOT / ".env", interpolate=False), **os.environ}
     flags = {"openrouter": None, "groq": "CITYCARE_GROQ_FREE_TIER_CONFIRMED",
              "openai": "CITYCARE_OPENAI_PAID_ENABLED"}
@@ -52,7 +52,8 @@ def configured_routes():
     for provider, default in DEFAULT_MODELS.items():
         flag = flags[provider]
         key = (settings.get(f"{provider.upper()}_API_KEY") or "").strip()
-        if not key or (flag and settings.get(flag) != "yes"):
+        skip_flag = ignore_opt_in_for == provider
+        if not key or (flag and not skip_flag and settings.get(flag) != "yes"):
             continue
         model = (settings.get(f"CITYCARE_{provider.upper()}_MODEL") or default).strip()
         if not key.isascii() or not key.isprintable() or any(c.isspace() for c in key):
@@ -208,7 +209,7 @@ class RoutedClient:
     async def __aenter__(self):
         await self.stack.__aenter__()
         try:
-            routes = configured_routes()
+            routes = configured_routes(ignore_opt_in_for=self.router.only_provider)
             if self.router.only_provider:
                 self.routes = [r for r in routes if r.provider == self.router.only_provider]
                 self.has_gemini = self.router.only_provider == "gemini"
