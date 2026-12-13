@@ -177,9 +177,10 @@ def create_app(database_path: Path | None = None, *, client_factory=None, office
         app.state.officer_roles = officer_role_configuration(tokens) if officer_roles is None else officer_roles
         tg_config = telegram_configuration() if telegram_enabled else None
         app.state.telegram_config = tg_config
+        tg_model = (os.environ.get("CITYCARE_TELEGRAM_OPENAI_MODEL") or "gpt-4o-mini").strip()
         tg_workflow = Workflow(
             store, rules,
-            ProviderRouter(only_provider="openai") if client_factory is None else client_factory,
+            ProviderRouter(only_provider="openai", model_override=tg_model) if client_factory is None else client_factory,
             interval_s=1,
         )
         bot = TelegramBot(tg_config, store, tg_workflow) if tg_config else None

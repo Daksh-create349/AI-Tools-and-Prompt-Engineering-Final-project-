@@ -165,12 +165,14 @@ async def generate_chat(http, route, system, user, schema, *, on_response=None):
 
 
 class ProviderRouter:
-    def __init__(self, *, transport=None, gemini_factory=GeminiClient, only_provider: str | None = None):
+    def __init__(self, *, transport=None, gemini_factory=GeminiClient,
+                 only_provider: str | None = None, model_override: str | None = None):
         self.cooldowns = {}
         self.groq_usage = deque()
         self.transport = transport
         self.gemini_factory = gemini_factory
         self.only_provider = only_provider
+        self.model_override = model_override
 
     def defer_gemini(self, seconds):
         self.cooldowns["gemini"] = max(self.cooldowns.get("gemini", 0), time.monotonic() + seconds)
@@ -211,7 +213,10 @@ class RoutedClient:
         try:
             routes = configured_routes(ignore_opt_in_for=self.router.only_provider)
             if self.router.only_provider:
-                self.routes = [r for r in routes if r.provider == self.router.only_provider]
+                matched = [r for r in routes if r.provider == self.router.only_provider]
+                if self.router.model_override:
+                    matched = [replace(r, model=self.router.model_override) for r in matched]
+                self.routes = matched
                 self.has_gemini = self.router.only_provider == "gemini"
                 if self.has_gemini:
                     free_tier_key()
