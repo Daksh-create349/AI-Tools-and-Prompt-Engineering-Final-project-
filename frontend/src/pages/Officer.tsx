@@ -163,7 +163,10 @@ function Review({ token, id }: { token: string; id: string }) {
           <dl className="definition-grid"><div><dt>{t('languageLabel')}</dt><dd>{trLabel(ticket.language)}</dd></div>
             <div><dt>{t('ward')}</dt><dd>{ticket.ward ?? t('unresolved')}</dd></div>
             <div><dt>{t('urgency')}</dt><dd><Badge value={ticket.urgency} /></dd></div>
-            <div><dt>{t('assignedQueue')}</dt><dd>{ticket.current_queue ?? t('unassigned')}</dd></div></dl>
+            <div><dt>{t('assignedQueue')}</dt><dd>{ticket.current_queue ?? t('unassigned')}</dd></div>
+            {ticket.routes[0]?.decision.proposed_department && (
+              <div><dt>{t('proposedDepartment')}</dt><dd>{ticket.routes[0].decision.proposed_department}</dd></div>
+            )}</dl>
           {ticket.urgency_reason && <p><strong>{t('urgencyReason')}</strong><br />{ticket.urgency_reason}</p>}
           {Boolean(ticket.restricted) && <Notice>{t('restrictedReview')}</Notice>}
           {ticket.failure_code && <Notice>{t('manualHandlingRequired')} {trLabel(ticket.failure_code)}.</Notice>}
@@ -214,19 +217,39 @@ function Review({ token, id }: { token: string; id: string }) {
 
 function DraftReview({ ticket, token, onUpdate }: { ticket: Detail; token: string; onUpdate: (ticket: Detail) => void }) {
   const draft = ticket.draft
-  const [message, setMessage] = useState(draft?.reply.message ?? '')
-  const [reason, setReason] = useState('')
-  const task = useTask()
   const { t } = useI18n()
+  const [message, setMessage] = useState(draft?.reply.message ?? '')
+  const [reason, setReason] = useState(ticket.status === 'awaiting_review' ? t('defaultApprovalReason') : '')
+  const task = useTask()
   const open = ['manual_review', 'returned', 'awaiting_review'].includes(ticket.status)
   const canEdit = open && ticket.routes.length > 0
   const id = ticket.case_id
+  const cleanMessage = message.replace(/\s*\r?\n\s*/g, ' ').trim()
+  const activeReason = reason.trim() || t('defaultApprovalReason')
 
-  async function perform(name: 'draft' | 'decision', payload: Record<string, unknown>) {
+  async function perform(name: 'draft' | 'decision', payload: Record<string, unknown>, base = ticket) {
     const result = await task.run(() => api<Detail>(`/grievances/${id}/${name}`, {
-      token, ...body({ expected_version: ticket.version, reason: reason.trim(), ...payload }, name === 'draft' ? 'PUT' : 'POST'),
+      token, ...body({ expected_version: base.version, reason: activeReason, ...payload }, name === 'draft' ? 'PUT' : 'POST'),
     }))
     if (result) onUpdate(result.data)
+    return result?.data
+  }
+
+  async function approveOneClick() {
+    let latest = ticket
+    if (canEdit && cleanMessage && (latest.status !== 'awaiting_review' || !draft || cleanMessage !== draft.reply.message.trim())) {
+      const saved = await perform('draft', { message: cleanMessage }, latest)
+      if (!saved) return
+      latest = saved
+    }
+    const latestDraft = latest.draft
+    if (!latestDraft) return
+    await perform('decision', {
+      decision: 'approved',
+      route_revision: latestDraft.route_revision,
+      draft_revision: latestDraft.revision,
+      draft_sha256: latestDraft.digest,
+    }, latest)
   }
 
   async function decide(decision: string) {
@@ -247,15 +270,15 @@ function DraftReview({ ticket, token, onUpdate }: { ticket: Detail; token: strin
       && <Notice>{t('pendingDraftWordingHint')}</Notice>}
     {ticket.status === 'returned' && <Notice>{t('returnedEditHint')}</Notice>}
     {open && <>
-      <label className="field"><span>{t('reasonForAction')}</span><input value={reason} maxLength={500} onChange={event => setReason(event.target.value)} /></label>
-      {canEdit && <div><button type="button" className="button" disabled={task.pending || !message.trim() || !reason.trim() || message.trim() === draft?.reply.message.trim()}
-        onClick={() => void perform('draft', { message: message.trim() })}>{t('saveDraft')}</button></div>}
+      <label className="field"><span>{t('reasonForAction')}</span><input value={reason} maxLength={500} placeholder={t('defaultApprovalReason')} onChange={event => setReason(event.target.value)} /></label>
       <div className="button-row">
-        <button type="button" className="button button-primary" disabled={task.pending || !reason.trim() || !draft || ticket.status !== 'awaiting_review' || message.trim() !== draft.reply.message.trim()}
-          onClick={() => void decide('approved')}>{t('approveReply')}</button>
-        <button type="button" className="button" disabled={task.pending || !reason.trim()}
+        <button type="button" className="button button-primary" disabled={task.pending || (!draft && (!canEdit || !cleanMessage))}
+          onClick={() => void approveOneClick()}>{t('approveReply')}</button>
+        {canEdit && <button type="button" className="button" disabled={task.pending || !cleanMessage || cleanMessage === draft?.reply.message.trim()}
+          onClick={() => void perform('draft', { message: cleanMessage })}>{t('saveDraft')}</button>}
+        <button type="button" className="button" disabled={task.pending}
           onClick={() => void decide('returned')}>{t('returnForEdits')}</button>
-        <button type="button" className="button button-danger" disabled={task.pending || !reason.trim()}
+        <button type="button" className="button button-danger" disabled={task.pending}
           onClick={() => void decide('rejected')}>{t('reject')}</button>
       </div>
     </>}

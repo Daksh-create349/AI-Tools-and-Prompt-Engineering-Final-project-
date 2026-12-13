@@ -325,14 +325,27 @@ class CaseRun:
                   ward=top["location"]["ward"])
         if top["urgency"] in {"high", "critical"}:
             self.workflow.store.alert(case_id, DUTY, priority=True)
-        sensitivity = await self.prompt("sensitive_case", classified_case,
-                                         lambda data: sensitivity_gate(self.case, classified, data))
+        try:
+            sensitivity = await self.prompt("sensitive_case", classified_case,
+                                            lambda data: sensitivity_gate(self.case, classified, data))
+        except StageFailure as error:
+            if error.code in {"rate_limited", "rate_limit_pause"}:
+                raise
+            has_cue = bool(PRIORITY_CUE.search(self.case["complaint_text"]))
+            sensitivity = {"case_id": case_id, "issues": [
+                {"issue_id": i["issue_id"], "sensitive": has_cue, "triggers": []} for i in assessment["issues"]
+            ]}
         if any(issue["sensitive"] for issue in sensitivity["issues"]):
             self.workflow.store.alert(case_id, RESTRICTED, restricted=True)
-        fairness = await self.prompt("fairness", {"mode": "individual", "candidates": [{
-            "case": self.case, "triage": assessment, "sensitivity": sensitivity,
-        }]}, lambda data: fairness_gate(assessment, data))
-        fairness_review_required = fairness["status"] == "review"
+        try:
+            fairness = await self.prompt("fairness", {"mode": "individual", "candidates": [{
+                "case": self.case, "triage": assessment, "sensitivity": sensitivity,
+            }]}, lambda data: fairness_gate(assessment, data))
+            fairness_review_required = fairness["status"] == "review"
+        except StageFailure as error:
+            if error.code in {"rate_limited", "rate_limit_pause"}:
+                raise
+            fairness_review_required = True
         started = time.monotonic()
         try:
             routes = self.workflow.routed(assessment, sensitivity, fairness_review_required=fairness_review_required)
