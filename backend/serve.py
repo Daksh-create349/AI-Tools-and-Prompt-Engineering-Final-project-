@@ -23,6 +23,7 @@ if not (frontend / "index.html").is_file():
 if not allowed_hosts or "*" in allowed_hosts:
     raise RuntimeError("CITYCARE_ALLOWED_HOSTS must list specific hostnames.")
 
+database = Path(os.environ.get("CITYCARE_DATABASE_PATH", ROOT / "data" / "citycare.sqlite3"))
 seed_db = ROOT / "data" / "demo" / "workflow_qa.sqlite3"
 if not database.exists() and seed_db.is_file():
     database.parent.mkdir(parents=True, exist_ok=True)
