@@ -20,3 +20,5 @@ frontend/dist/
 **/.DS_Store
 **/.npmrc
 **/*.sqlite*
+!data/demo/
+!data/demo/workflow_qa.sqlite3
