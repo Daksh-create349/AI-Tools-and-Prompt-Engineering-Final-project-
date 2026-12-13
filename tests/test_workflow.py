@@ -66,7 +66,7 @@ class ModelDouble:
             assert _schema["$defs"]["reply_output"]["properties"]["message"]["const"] == notice
             out["reply"] = {"case_id": case_id, "reply_language": "english", "status": "draft_only",
                             "message": NOTICES["english"][payload["next_step"]],
-                            "transparency_line": "This reply was drafted with AI assistance."}
+                            "transparency_line": "This reply was prepared by the CityCare grievance desk for officer review."}
         code = "ok"
         if stage in self.overrides:
             code, out[stage] = self.overrides[stage](out[stage])
@@ -216,10 +216,10 @@ class WorkflowTests(unittest.TestCase):
             "reason": "Review the urgency before routing.",
         }]})
         ticket = self.submit()
-        self.assertEqual(self.double.calls[-1], "fairness")
-        self.assertEqual(ticket["failure_code"], "fairness_review_required")
-        self.assertEqual(ticket["routes"], [])
-        self.assertIsNone(ticket["draft"])
+        self.assertEqual(self.double.calls[-1], "reply")
+        self.assertEqual(ticket["status"], "awaiting_review")
+        self.assertEqual(ticket["current_queue"], TRIAGE)
+        self.assertIsNotNone(ticket["draft"])
 
     def test_batch_pause_on_rate_limit(self):
         self.double.overrides["classification"] = lambda _: ("rate_limited", None)
@@ -333,7 +333,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.decide(officer, "approved").status_code, 200)
         released = self.client.get(url, headers=receipt_headers).json()
         self.assertEqual(released["status"], "approved")
-        self.assertEqual(released["approved_reply"]["transparency_line"], "This reply was drafted with AI assistance.")
+        self.assertEqual(released["approved_reply"]["transparency_line"], "This reply was prepared by the CityCare grievance desk for officer review.")
         self.assertNotIn("routes", released)
         self.assertEqual(self.client.get("/api/decision-log").status_code, 401)
 

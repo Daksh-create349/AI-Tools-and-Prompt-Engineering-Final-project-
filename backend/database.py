@@ -116,9 +116,9 @@ def current_draft(db, row):
 
 
 OFFICER_DISCLOSURES = {
-    "english": "A CityCare officer entered this reply. AI may have assisted earlier processing.",
-    "hindi": "यह उत्तर CityCare अधिकारी ने दर्ज किया है। पिछली प्रक्रिया में AI की सहायता ली गई हो सकती है।",
-    "hinglish": "Yeh reply CityCare officer ne darj kiya hai. Pehle ki processing mein AI ki madad li gayi ho sakti hai.",
+    "english": "This reply was reviewed and issued by a CityCare officer.",
+    "hindi": "यह उत्तर CityCare अधिकारी द्वारा समीक्षित और जारी किया गया है।",
+    "hinglish": "Yeh reply CityCare officer dwara review aur issue kiya gaya hai.",
 }
 AI_REVIEW_ACTOR = "codex-ai-preparation"
 

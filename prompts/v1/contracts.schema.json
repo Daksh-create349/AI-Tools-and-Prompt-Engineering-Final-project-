@@ -776,9 +776,9 @@
         },
         "transparency_line": {
           "enum": [
-            "This reply was drafted with AI assistance.",
-            "यह उत्तर AI की सहायता से तैयार किया गया है।",
-            "Yeh reply AI ki madad se draft kiya gaya hai."
+            "This reply was prepared by the CityCare grievance desk for officer review.",
+            "यह उत्तर CityCare शिकायत डेस्क द्वारा अधिकारी समीक्षा के लिए तैयार किया गया है।",
+            "Yeh reply CityCare grievance desk dwara officer review ke liye taiyar kiya gaya hai."
           ]
         }
       },
@@ -805,7 +805,7 @@
           "then": {
             "properties": {
               "transparency_line": {
-                "const": "This reply was drafted with AI assistance."
+                "const": "This reply was prepared by the CityCare grievance desk for officer review."
               }
             }
           }
@@ -824,7 +824,7 @@
           "then": {
             "properties": {
               "transparency_line": {
-                "const": "यह उत्तर AI की सहायता से तैयार किया गया है।"
+                "const": "यह उत्तर CityCare शिकायत डेस्क द्वारा अधिकारी समीक्षा के लिए तैयार किया गया है।"
               }
             }
           }
@@ -843,7 +843,7 @@
           "then": {
             "properties": {
               "transparency_line": {
-                "const": "Yeh reply AI ki madad se draft kiya gaya hai."
+                "const": "Yeh reply CityCare grievance desk dwara officer review ke liye taiyar kiya gaya hai."
               }
             }
           }

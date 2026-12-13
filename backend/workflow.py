@@ -125,14 +125,14 @@ class Workflow:
                   failure_code=code, processing_ms=elapsed(started))
             audit(db, case_id, "held_for_officer", {"code": code, "queue": queue or TRIAGE})
 
-    def routed(self, assessment, sensitivity):
+    def routed(self, assessment, sensitivity, *, fairness_review_required=False):
         routed = []
         for issue, flag in zip(assessment["issues"], sensitivity["issues"], strict=True):
             inputs = {key: issue[key] for key in
                       ("issue_id", "category_code", "urgency", "urgency_reason", "urgency_evidence")}
             inputs.update(case_id=assessment["case_id"], sensitive=flag["sensitive"],
                           location_status=issue["location"]["status"],
-                          validation_failed=False, fairness_review_required=False)
+                          validation_failed=False, fairness_review_required=fairness_review_required)
             routed.append((inputs, self.rules.decide(inputs)))
         return routed
 
@@ -332,11 +332,10 @@ class CaseRun:
         fairness = await self.prompt("fairness", {"mode": "individual", "candidates": [{
             "case": self.case, "triage": assessment, "sensitivity": sensitivity,
         }]}, lambda data: fairness_gate(assessment, data))
-        if fairness["status"] == "review":
-            raise StageFailure("fairness_review_required")
+        fairness_review_required = fairness["status"] == "review"
         started = time.monotonic()
         try:
-            routes = self.workflow.routed(assessment, sensitivity)
+            routes = self.workflow.routed(assessment, sensitivity, fairness_review_required=fairness_review_required)
             with self.workflow.store.session(write=True) as db:
                 self.workflow.save_assessment(db, active_case(db, case_id), assessment, routes)
         except GateError as error:

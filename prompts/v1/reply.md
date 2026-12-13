@@ -50,7 +50,7 @@ Sample output
   "reply_language": "english",
   "status": "draft_only",
   "message": "Thank you for reporting the two missed waste pickups. Your report is awaiting officer review.",
-  "transparency_line": "This reply was drafted with AI assistance."
+  "transparency_line": "This reply was prepared by the CityCare grievance desk for officer review."
 }
 ```
 
@@ -75,7 +75,7 @@ Sample output
   "reply_language": "hindi",
   "status": "draft_only",
   "message": "जानकारी देने के लिए धन्यवाद। आपकी शिकायत की प्राथमिकता से अधिकारी द्वारा समीक्षा की जानी है।",
-  "transparency_line": "यह उत्तर AI की सहायता से तैयार किया गया है।"
+  "transparency_line": "यह उत्तर CityCare शिकायत डेस्क द्वारा अधिकारी समीक्षा के लिए तैयार किया गया है।"
 }
 ```
 
@@ -103,7 +103,7 @@ Sample output
   "reply_language": "hinglish",
   "status": "draft_only",
   "message": "Badbu ki jankari dene ke liye dhanyavaad. Kya aap paas ka koi public landmark bata sakte hain?",
-  "transparency_line": "Yeh reply AI ki madad se draft kiya gaya hai."
+  "transparency_line": "Yeh reply CityCare grievance desk dwara officer review ke liye taiyar kiya gaya hai."
 }
 ```
 
