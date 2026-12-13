@@ -1,6 +1,7 @@
 """Same-origin serving entry point for a hosted CityCare preview."""
 
 import os
+import shutil
 from pathlib import Path
 
 from fastapi import Request
@@ -22,7 +23,12 @@ if not (frontend / "index.html").is_file():
 if not allowed_hosts or "*" in allowed_hosts:
     raise RuntimeError("CITYCARE_ALLOWED_HOSTS must list specific hostnames.")
 
-app = create_app(docs_enabled=False)
+seed_db = ROOT / "data" / "demo" / "workflow_qa.sqlite3"
+if not database.exists() and seed_db.is_file():
+    database.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(seed_db, database)
+
+app = create_app(database, docs_enabled=False)
 
 
 @app.middleware("http")

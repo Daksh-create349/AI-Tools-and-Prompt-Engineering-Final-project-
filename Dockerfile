@@ -18,6 +18,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt \
 COPY backend/ backend/
 COPY prompts/ prompts/
 COPY data/routing_rules.csv data/routing_rules.csv
+COPY data/demo/workflow_qa.sqlite3 data/demo/workflow_qa.sqlite3
 COPY evaluation/evaluation_manifest.csv evaluation/model_connection_checks.csv evaluation/
 COPY evaluation/operations/ evaluation/operations/
 COPY --from=frontend /build/dist frontend/dist
