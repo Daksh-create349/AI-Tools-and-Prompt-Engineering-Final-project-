@@ -220,6 +220,8 @@ const STRINGS = {
     lastUpdated: 'Last updated',
     officerApprovedReply: 'Officer-approved reply',
     noApprovedReplyYet: 'An approved reply is not available for this ticket yet.',
+    processingPublicBanner: 'Analyzing and routing your grievance… This page refreshes automatically.',
+    processingAutoBanner: 'AI processing in progress… Updating automatically.',
 
     // Officer Auth & Nav
     officerAccessTitle: 'Officer access',
@@ -517,6 +519,8 @@ const STRINGS = {
     lastUpdated: 'अंतिम अद्यतन',
     officerApprovedReply: 'अधिकारी-स्वीकृत उत्तर',
     noApprovedReplyYet: 'इस टिकट के लिए अभी स्वीकृत उत्तर उपलब्ध नहीं है।',
+    processingPublicBanner: 'आपकी शिकायत का विश्लेषण और रूटिंग हो रही है… यह पृष्ठ स्वतः रीफ़्रेश होगा।',
+    processingAutoBanner: 'AI प्रसंस्करण जारी है… स्वतः अपडेट हो रहा है।',
 
     // Officer Auth & Nav
     officerAccessTitle: 'अधिकारी प्रवेश',

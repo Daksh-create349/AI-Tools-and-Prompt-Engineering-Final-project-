@@ -107,19 +107,23 @@ export const body = (value: unknown, method = 'POST') => ({ method, body: JSON.s
 export function useQuery<T>(path: string | null, token?: string) {
   type State = { data?: T; total?: number; loading: boolean; error?: string }
   const [state, setState] = useState<State>({ loading: Boolean(path) })
-  const [reloadCount, setReload] = useState(0)
+  const [reloadState, setReload] = useState({ count: 0, silent: false })
   useEffect(() => {
     if (!path) return
     const controller = new AbortController()
-    setState({ loading: true })
+    setState(old => (reloadState.silent && old.data !== undefined ? old : { loading: true }))
     api<T>(path, { token, signal: controller.signal }).then(result => {
       if (!controller.signal.aborted) setState({ ...result, loading: false })
     }).catch(error => {
       if (!controller.signal.aborted) setState({ loading: false, error: error.message })
     })
     return () => controller.abort()
-  }, [path, token, reloadCount])
-  return { ...state, reload: () => setReload(count => count + 1) }
+  }, [path, token, reloadState])
+  return {
+    ...state,
+    reload: () => setReload(s => ({ count: s.count + 1, silent: false })),
+    silentReload: () => setReload(s => ({ count: s.count + 1, silent: true })),
+  }
 }
 
 export function useTask() {

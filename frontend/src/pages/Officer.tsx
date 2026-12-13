@@ -1,5 +1,5 @@
-import { Activity, ArrowLeft, ArrowRight, ChartNoAxesColumn, ClipboardList, Files, LayoutDashboard, LockKeyhole, LogOut, Scale, SearchCheck } from 'lucide-react'
-import { useState } from 'react'
+import { Activity, ArrowLeft, ArrowRight, ChartNoAxesColumn, ClipboardList, Files, LayoutDashboard, LoaderCircle, LockKeyhole, LogOut, Scale, SearchCheck } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { api, body, dateTime, languages, statuses, urgencies, useQuery, useTask } from '../api'
 import type { Analytics, Detail, Ticket } from '../api'
 import { useI18n } from '../i18n'
@@ -88,6 +88,13 @@ function Overview({ token }: { token: string }) {
   const stats = useQuery<Analytics>('/analytics', token)
   const recent = useQuery<Ticket[]>('/grievances?limit=5', token)
   const { t, trLabel } = useI18n()
+  const hasPending = ((stats.data?.counts.status?.queued ?? 0) + (stats.data?.counts.status?.processing ?? 0)) > 0
+    || Boolean(recent.data?.some(item => item.status === 'queued' || item.status === 'processing'))
+  useEffect(() => {
+    if (!hasPending) return
+    const timer = window.setInterval(() => { stats.silentReload(); recent.silentReload() }, 4000)
+    return () => window.clearInterval(timer)
+  }, [hasPending])
   return <>
     <PageTitle title={t('officerDashboard')} description={t('officerDashboardDesc')}>
       <a className="text-button" href="#/officer/urgency">{t('viewUrgencyAnalytics')} <ArrowRight size={15} /></a>
@@ -100,6 +107,7 @@ function Overview({ token }: { token: string }) {
     ].map(([title, value]) => <div className="metric" key={String(title)}><span>{title}</span><strong>{value}</strong></div>)}</div>}
     <section className="panel"><div className="panel-heading"><h2>{t('recentTickets')}</h2><a className="text-button" href="#/officer/tickets">{t('viewQueue')} <ArrowRight size={15} /></a></div>
       <QueryState {...recent} retry={recent.reload} />
+      {hasPending && <div className="processing-banner" role="status"><LoaderCircle size={17} className="spin" aria-hidden="true" /><span>{t('processingAutoBanner')}</span></div>}
       {recent.data && <QueueTable tickets={recent.data} />}
     </section>
   </>
@@ -120,6 +128,12 @@ function Queue({ token }: { token: string }) {
   if (pendingFollowUps) params.set('follow_up_pending', 'true')
   if (urgency) params.set('urgency', urgency)
   const tickets = useQuery<Ticket[]>(`/grievances?${params}`, token)
+  const queuePending = Boolean(tickets.data?.some(item => item.status === 'queued' || item.status === 'processing'))
+  useEffect(() => {
+    if (!queuePending) return
+    const timer = window.setInterval(() => tickets.silentReload(), 4000)
+    return () => window.clearInterval(timer)
+  }, [queuePending])
 
   return <>
     <PageTitle title={t('ticketQueueTitle')} description={t('ticketQueueDesc')}>
@@ -136,6 +150,7 @@ function Queue({ token }: { token: string }) {
       <label className="check-field follow-up-filter"><input type="checkbox" checked={pendingFollowUps}
         onChange={event => { setPendingFollowUps(event.target.checked); setPage(0) }} />{t('followUpPendingFilter')}</label>
       <QueryState {...tickets} retry={tickets.reload} />
+      {queuePending && <div className="processing-banner" role="status"><LoaderCircle size={17} className="spin" aria-hidden="true" /><span>{t('processingAutoBanner')}</span></div>}
       {tickets.data && <><QueueTable tickets={tickets.data} />
         <Pager page={page} size={size} total={tickets.total ?? 0} change={setPage} /></>}
     </section>
@@ -148,6 +163,20 @@ function Review({ token, id }: { token: string; id: string }) {
   const ticket = updated ?? request.data
   const task = useTask()
   const { t, trLabel } = useI18n()
+  const isPending = ticket?.status === 'queued' || ticket?.status === 'processing'
+
+  useEffect(() => {
+    if (!ticket || !isPending) return
+    const timer = window.setInterval(async () => {
+      try {
+        const res = await api<Detail>(`/grievances/${id}`, { token })
+        setUpdated(res.data)
+      } catch {
+        // Ignore transient poll errors; reload button remains available.
+      }
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [id, token, isPending])
 
   return <>
     <a className="text-button back-link" href="#/officer/tickets"><ArrowLeft size={16} /> {t('backToQueue')}</a>
@@ -168,6 +197,7 @@ function Review({ token, id }: { token: string; id: string }) {
               <div><dt>{t('proposedDepartment')}</dt><dd>{ticket.routes[0].decision.proposed_department}</dd></div>
             )}</dl>
           {ticket.urgency_reason && <p><strong>{t('urgencyReason')}</strong><br />{ticket.urgency_reason}</p>}
+          {isPending && <div className="processing-banner" role="status"><LoaderCircle size={17} className="spin" aria-hidden="true" /><span>{t('processingAutoBanner')}</span></div>}
           {Boolean(ticket.restricted) && <Notice>{t('restrictedReview')}</Notice>}
           {ticket.failure_code && <Notice>{t('manualHandlingRequired')} {trLabel(ticket.failure_code)}.</Notice>}
           {ticket.status === 'queued' && <button type="button" className="button button-primary" disabled={task.pending} onClick={async () => {

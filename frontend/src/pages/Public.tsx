@@ -1,5 +1,5 @@
-import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, Globe, MapPin, Search, ShieldCheck } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, ClipboardCheck, ClipboardList, FilePlus2, Globe, LoaderCircle, MapPin, Search, ShieldCheck } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { api, body, languages, saveFile, useQuery, useTask, dateTime } from '../api'
 import type { DraftReply, FollowUp, Receipt } from '../api'
 import { useI18n } from '../i18n'
@@ -150,6 +150,23 @@ export function Track() {
   const [ticket, setTicket] = useState<PublicTicket>()
   const task = useTask()
   const { t, trLabel } = useI18n()
+  const isPending = ticket?.status === 'queued' || ticket?.status === 'processing'
+
+  useEffect(() => {
+    if (!ticket || !isPending) return
+    const targetId = ticket.case_id
+    const key = trackingKey.trim()
+    const timer = window.setInterval(async () => {
+      try {
+        const res = await api<PublicTicket>(`/public/grievances/${encodeURIComponent(targetId)}`,
+          { headers: { 'X-Tracking-Key': key } })
+        setTicket(res.data)
+      } catch {
+        // Ignore transient poll errors; user can still refresh manually.
+      }
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [ticket?.case_id, isPending, trackingKey])
 
   return <div className="shell public-page">
     <PageTitle title={t('trackTitle')} description={t('trackDesc')} />
@@ -175,6 +192,7 @@ export function Track() {
       <div className="panel-heading"><h2>{ticket.case_id}</h2>{ticket.status === 'returned' ? <Badge value="awaiting_review" /> : <Badge value={ticket.status} />}</div>
       <dl className="definition-grid"><div><dt>{t('registered')}</dt><dd>{dateTime(ticket.created_at)}</dd></div>
         <div><dt>{t('lastUpdated')}</dt><dd>{dateTime(ticket.updated_at)}</dd></div><div><dt>{t('languageLabel')}</dt><dd>{trLabel(ticket.language)}</dd></div></dl>
+      {isPending && <div className="processing-banner" role="status"><LoaderCircle size={17} className="spin" aria-hidden="true" /><span>{t('processingPublicBanner')}</span></div>}
       {ticket.approved_reply ? <div className="reply-preview"><h3>{t('officerApprovedReply')}</h3>
         <p>{ticket.approved_reply.message}</p>{ticket.approved_reply.transparency_line && <small>{ticket.approved_reply.transparency_line}</small>}</div>
         : <p className="muted">{t('noApprovedReplyYet')}</p>}
